@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Inscription Karaoké - DJICE</title>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet">
     
@@ -18,7 +18,7 @@
             --gold-main: #D4AF37;
             --gold-light: #F3E5AB;
             --bg-dark: #07030a;
-            --card-bg: rgba(22, 10, 30, 0.9);
+            --card-bg: rgba(22, 10, 30, 0.92);
             --border-glow: rgba(212, 175, 55, 0.35);
             --text-main: #ffffff;
             --text-sub: #c9b3d8;
@@ -74,7 +74,7 @@
             width: 100%;
             display: flex;
             justify-content: flex-end;
-            margin-bottom: 5px;
+            margin-bottom: 8px;
         }
 
         .dj-access-btn {
@@ -105,7 +105,6 @@
             text-transform: uppercase;
             letter-spacing: 1px;
             text-align: center;
-            margin-top: -5px;
         }
 
         .subtitle {
@@ -223,8 +222,8 @@
             border: 1px solid var(--border-glow);
             border-radius: 20px;
             width: 100%;
-            max-width: 450px;
-            max-height: 85vh;
+            max-width: 520px;
+            max-height: 88vh;
             display: flex;
             flex-direction: column;
             padding: 20px;
@@ -248,7 +247,27 @@
             background: none;
             border: none;
             color: #fff;
-            font-size: 20px;
+            font-size: 22px;
+            cursor: pointer;
+        }
+
+        .dj-toolbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 12px;
+            flex-wrap: wrap;
+        }
+
+        .next-btn {
+            background: rgba(212, 175, 55, 0.2);
+            border: 1px solid var(--gold-main);
+            color: var(--gold-light);
+            padding: 6px 12px;
+            border-radius: 10px;
+            font-size: 12px;
+            font-weight: 600;
             cursor: pointer;
         }
 
@@ -261,18 +280,36 @@
         }
 
         .queue-item {
-            background: rgba(0, 0, 0, 0.4);
-            border: 1px solid rgba(212, 175, 55, 0.15);
+            background: rgba(0, 0, 0, 0.45);
+            border: 1px solid rgba(212, 175, 55, 0.18);
             border-radius: 12px;
-            padding: 12px 15px;
+            padding: 12px 14px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .queue-item.status-en_cours {
+            border-color: var(--gold-main);
+            background: rgba(156, 39, 176, 0.2);
+            box-shadow: 0 0 12px rgba(212, 175, 55, 0.18);
+        }
+
+        .queue-item.status-chante {
+            opacity: 0.65;
+        }
+
+        .item-top {
             display: flex;
             justify-content: space-between;
-            align-items: center;
+            align-items: flex-start;
+            gap: 10px;
         }
 
         .item-info {
             display: flex;
             flex-direction: column;
+            gap: 2px;
         }
 
         .item-singer {
@@ -284,21 +321,72 @@
         .item-song {
             font-size: 13px;
             color: #fff;
+            font-weight: 600;
         }
 
         .item-artist {
-            font-size: 11px;
+            font-size: 12px;
             color: var(--text-sub);
+        }
+
+        .status-badge {
+            font-size: 11px;
+            font-weight: 700;
+            padding: 3px 8px;
+            border-radius: 8px;
+            white-space: nowrap;
+        }
+
+        .badge-en_attente {
+            background: rgba(255, 255, 255, 0.1);
+            color: var(--text-sub);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .badge-en_cours {
+            background: rgba(212, 175, 55, 0.22);
+            color: var(--gold-light);
+            border: 1px solid var(--gold-main);
+        }
+
+        .badge-chante {
+            background: rgba(76, 175, 80, 0.2);
+            color: #a5d6a7;
+            border: 1px solid rgba(76, 175, 80, 0.4);
+        }
+
+        .item-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .action-btn {
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(212, 175, 55, 0.25);
+            color: #fff;
+            padding: 5px 9px;
+            border-radius: 8px;
+            font-size: 11px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .action-btn.active-stage {
+            background: linear-gradient(135deg, var(--purple-main), var(--purple-light));
+            border-color: var(--gold-main);
         }
 
         .delete-btn {
             background: rgba(211, 47, 47, 0.2);
             border: 1px solid #d32f2f;
             color: #ff8a80;
-            padding: 6px 10px;
+            padding: 5px 9px;
             border-radius: 8px;
-            font-size: 12px;
+            font-size: 11px;
+            font-weight: 600;
             cursor: pointer;
+            margin-left: auto;
         }
 
         .pin-container {
@@ -368,9 +456,12 @@
             </div>
 
             <div id="djDashboard" style="display: none; height: 100%; flex-direction: column;">
-                <div style="display: flex; justify-content: space-between; margin-bottom: 10px;">
+                <div class="dj-toolbar">
                     <span style="font-size: 13px; color: var(--gold-light);" id="countText">0 Inscription(s)</span>
-                    <button onclick="changePIN()" style="background: none; border: none; color: var(--text-sub); font-size: 12px; cursor: pointer; text-decoration: underline;">Changer PIN</button>
+                    <div style="display: flex; gap: 8px; align-items: center;">
+                        <button class="next-btn" onclick="advanceQueue()">⏭️ Suivant</button>
+                        <button onclick="changePIN()" style="background: none; border: none; color: var(--text-sub); font-size: 12px; cursor: pointer; text-decoration: underline;">Changer PIN</button>
+                    </div>
                 </div>
                 <div class="queue-list" id="queueContainer">
                     <!-- Liste des chansons -->
@@ -390,21 +481,26 @@
             appId: "1:812333736473:web:de365d955cfacafeb04088"
         };
 
-        // Initialisation de Firebase
         firebase.initializeApp(firebaseConfig);
-        
-        // Connexion explicite à l'URL exacte us-central1 de votre base de données
         const database = firebase.app().database("https://karaoke-djice-default-rtdb.firebaseio.com");
         const songsRef = database.ref('karaoke_queue');
 
         let currentType = 'Solo';
         let djPIN = localStorage.getItem('dj_pin') || '1234';
+        let latestEntries = [];
+        let isQueueListening = false;
+
+        const STATUS_LABELS = {
+            en_attente: '⏳ En attente',
+            en_cours: '🎤 Sur scène',
+            chante: '✅ Chanté'
+        };
 
         function selectType(type, element) {
             currentType = type;
             const buttons = document.querySelectorAll('.type-btn');
             buttons.forEach(btn => btn.classList.remove('active'));
-            if(element) element.classList.add('active');
+            if (element) element.classList.add('active');
 
             const partnerGroup = document.getElementById('partnerGroup');
             const nameLabel = document.getElementById('nameLabel');
@@ -447,6 +543,7 @@
                 singer: singerText,
                 song: songTitle,
                 artist: artistName,
+                status: 'en_attente',
                 time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
                 timestamp: Date.now()
             };
@@ -494,11 +591,15 @@
         }
 
         function listenToQueue() {
+            if (isQueueListening) return;
+            isQueueListening = true;
+
             songsRef.on('value', (snapshot) => {
                 const data = snapshot.val();
                 const container = document.getElementById('queueContainer');
-                
+
                 if (!data) {
+                    latestEntries = [];
                     document.getElementById('countText').textContent = '0 Inscription(s)';
                     container.innerHTML = '<p style="text-align: center; color: var(--text-sub); font-size: 13px; margin-top: 20px;">Aucune inscription pour le moment.</p>';
                     return;
@@ -506,24 +607,62 @@
 
                 const entries = Object.keys(data).map(key => ({
                     firebaseKey: key,
+                    status: data[key].status || 'en_attente',
                     ...data[key]
                 }));
 
                 entries.sort((a, b) => a.timestamp - b.timestamp);
+                latestEntries = entries;
 
-                document.getElementById('countText').textContent = `${entries.length} Inscription(s)`;
+                const waitingCount = entries.filter(item => item.status === 'en_attente').length;
+                const liveItem = entries.find(item => item.status === 'en_cours');
+                document.getElementById('countText').textContent = `${entries.length} Inscription(s) • ${waitingCount} en attente${liveItem ? ' • 1 sur scène' : ''}`;
 
-                container.innerHTML = entries.map((item, index) => `
-                    <div class="queue-item">
-                        <div class="item-info">
-                            <span class="item-singer">#${index + 1} ${item.singer} <small style="font-weight: normal; color: var(--text-sub);">(${item.time})</small></span>
-                            <span class="item-song">🎵 ${item.song}</span>
-                            <span class="item-artist">👤 ${item.artist}</span>
+                container.innerHTML = entries.map((item, index) => {
+                    const statusKey = ['en_attente', 'en_cours', 'chante'].includes(item.status) ? item.status : 'en_attente';
+                    return `
+                        <div class="queue-item status-${statusKey}">
+                            <div class="item-top">
+                                <div class="item-info">
+                                    <span class="item-singer">#${index + 1} ${item.singer} <small style="font-weight: normal; color: var(--text-sub);">(${item.time})</small></span>
+                                    <span class="item-song">🎵 ${item.song}</span>
+                                    <span class="item-artist">👤 ${item.artist}</span>
+                                </div>
+                                <span class="status-badge badge-${statusKey}">${STATUS_LABELS[statusKey]}</span>
+                            </div>
+                            <div class="item-actions">
+                                <button class="action-btn ${statusKey === 'en_attente' ? 'active-stage' : ''}" onclick="setStatus('${item.firebaseKey}', 'en_attente')">⏳ En attente</button>
+                                <button class="action-btn ${statusKey === 'en_cours' ? 'active-stage' : ''}" onclick="setStatus('${item.firebaseKey}', 'en_cours')">🎤 Sur scène</button>
+                                <button class="action-btn ${statusKey === 'chante' ? 'active-stage' : ''}" onclick="setStatus('${item.firebaseKey}', 'chante')">✅ Chanté</button>
+                                <button class="delete-btn" onclick="deleteEntry('${item.firebaseKey}')">Supprimer</button>
+                            </div>
                         </div>
-                        <button class="delete-btn" onclick="deleteEntry('${item.firebaseKey}')">Supprimer</button>
-                    </div>
-                `).join('');
+                    `;
+                }).join('');
             });
+        }
+
+        function setStatus(firebaseKey, newStatus) {
+            database.ref('karaoke_queue/' + firebaseKey).update({ status: newStatus });
+        }
+
+        function advanceQueue() {
+            if (!latestEntries.length) return;
+
+            const updates = {};
+            const currentLive = latestEntries.find(item => item.status === 'en_cours');
+            const nextWaiting = latestEntries.find(item => item.status === 'en_attente' && (!currentLive || item.firebaseKey !== currentLive.firebaseKey));
+
+            if (currentLive) {
+                updates[currentLive.firebaseKey + '/status'] = 'chante';
+            }
+            if (nextWaiting) {
+                updates[nextWaiting.firebaseKey + '/status'] = 'en_cours';
+            }
+
+            if (Object.keys(updates).length > 0) {
+                songsRef.update(updates);
+            }
         }
 
         function deleteEntry(firebaseKey) {
