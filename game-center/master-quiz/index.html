@@ -1406,9 +1406,9 @@
             }
         });
         function handleGameCenterMode(data) {
-            if (!isProjection || !fromGameCenter || !data || !['home','wheel','scores'].includes(data.mode)) return;
+            if (!isProjection || !fromGameCenter || !data || !['home','wheel','scores','blind-test'].includes(data.mode)) return;
             const url = new URL('../',location.href);
-            url.searchParams.set('ecran','1'); url.searchParams.set('v','stable2');
+            url.searchParams.set('ecran','1'); url.searchParams.set('v',data.mode==='blind-test'?'blind1':'stable2');
             location.replace(url.href);
         }
         // Double transport: même si BroadcastChannel est bloqué, le stockage local synchronise le plateau.
