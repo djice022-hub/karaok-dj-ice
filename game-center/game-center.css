@@ -13,3 +13,10 @@
 .quiz-symbol{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#f7dda4,#bd9254);border:2px solid #fff0c8;color:#21172a;font-size:30px;font-weight:850;box-shadow:0 4px 16px #000b}
 @media(min-width:1181px){.cards{grid-template-columns:repeat(4,minmax(0,1fr));gap:15px}.card-content{padding:18px}.future-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(min-width:521px) and (max-width:1180px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* Master Quiz dans l'écran public du Game Center */
+body.public-mode.quiz-projection{overflow:hidden;margin:0;padding:0;background:#100e14;min-height:100vh}
+body.public-mode.quiz-projection .topbar,body.public-mode.quiz-projection footer{display:none!important}
+body.public-mode.quiz-projection #main{width:100%;max-width:none!important;margin:0!important;padding:0!important}
+.quiz-projection-panel{width:100%;height:100vh;height:100dvh;animation:none!important;margin:0;padding:0}
+#master-quiz-frame{display:block;width:100%;height:100%;border:0;background:#100e14}
