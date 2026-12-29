@@ -11,7 +11,7 @@
   const validText=(s,max)=>typeof s==='string'?s.trim().slice(0,max):'';
   function sanitize(raw){
     const s=base();if(!raw||typeof raw!=='object')return s;
-    s.event=validText(raw.event,60)||s.event;if(['home','wheel','scores'].includes(raw.mode))s.mode=raw.mode;
+    s.event=validText(raw.event,60)||s.event;if(['home','wheel','scores','master-quiz'].includes(raw.mode))s.mode=raw.mode;
     const c=Array.isArray(raw.challenges)?raw.challenges.map(v=>validText(v,60)).filter(Boolean).slice(0,12):[];
     if(c.length>=2)s.challenges=c;
     if(Array.isArray(raw.teams)){s.teams=raw.teams.filter(x=>x&&typeof x.id==='string'&&validText(x.name,35)).slice(0,MAX_TEAMS).map(x=>({id:x.id.slice(0,80),name:validText(x.name,35),points:Number.isFinite(x.points)?Math.max(0,Math.min(MAX_POINTS,Math.round(x.points))):0}));}
@@ -22,7 +22,9 @@
   }
   let storageAvailable=true;
   function read(){try{const raw=localStorage.getItem(KEY);return raw?sanitize(JSON.parse(raw)):base();}catch(e){storageAvailable=false;return base();}}
-  let state=read(), toastTimer, spinTimer, lastPage='', lastNames='', lastEvent='', lastRotation=null, lastTeams='';
+  let state=read();
+  if(isPublic && new URLSearchParams(location.search).get('jeu')==='master-quiz')state.mode='master-quiz';
+  let toastTimer, spinTimer, lastPage='', lastNames='', lastEvent='', lastRotation=null, lastTeams='';
   let sync=null;
   try{if(typeof BroadcastChannel==='function')sync=new BroadcastChannel('djice-game-center-v1');}catch{}
   function announce(message){$('toast').hidden=false;$('toast').textContent=message;clearTimeout(toastTimer);toastTimer=setTimeout(()=>{$('toast').hidden=true},3500)}
@@ -80,9 +82,17 @@
     $('reset-scores').disabled=!state.teams.some(t=>t.points>0);
   }
   function render(){
-    const active=isPublic&&state.mode==='home'?'welcome':state.mode;
-    if(lastPage!==active){for(const id of ['home','wheel','scores','welcome'])$(id+'-panel').hidden=id!==active;lastPage=active;}
-    document.querySelectorAll('.nav-button[data-page]').forEach(n=>{const on=n.dataset.page===state.mode;n.classList.toggle('active',on);n.setAttribute('aria-current',on?'page':'false');});
+    const active=isPublic?(state.mode==='home'?'welcome':state.mode):(state.mode==='master-quiz'?'home':state.mode);
+    if(lastPage!==active){
+      for(const id of ['home','wheel','scores','welcome','master-quiz'])$(id+'-panel').hidden=id!==active;
+      const frame=$('master-quiz-frame');
+      const quizScreen=isPublic&&active==='master-quiz';
+      document.body.classList.toggle('quiz-projection',quizScreen);
+      if(quizScreen){if(!frame.hasAttribute('src'))frame.src='master-quiz/?projection=1&from=game-center&v=projection1';}
+      else if(frame.hasAttribute('src'))frame.removeAttribute('src');
+      lastPage=active;
+    }
+    document.querySelectorAll('.nav-button[data-page]').forEach(n=>{const on=n.dataset.page===(state.mode==='master-quiz'?'home':state.mode);n.classList.toggle('active',on);n.setAttribute('aria-current',on?'page':'false');});
     if(lastEvent!==state.event){$('event-name').value=state.event;$('display-event').textContent=state.event;lastEvent=state.event;}
     renderWheel();renderTeams();
   }
@@ -102,6 +112,10 @@
   else{
     document.querySelectorAll('[data-page]').forEach(n=>n.addEventListener('click',()=>page(n.dataset.page)));
     $('event-form').addEventListener('submit',e=>{e.preventDefault();const name=validText($('event-name').value,60);if(!name){announce('Indique le nom de l’événement.');return;}state.event=name;write();announce('Événement enregistré.');});
+    $('launch-master-quiz').addEventListener('click',()=>{
+      state.mode='master-quiz';
+      write();
+    });
     $('open-display').addEventListener('click',()=>{
       const u=new URL(location.href);u.search='?ecran=1';u.hash='';
       const opened=window.open(u.href,'djice-game-center-public');if(opened){try{opened.opener=null;opened.focus()}catch{}announce('Écran public ouvert. Place-le sur le vidéoprojecteur.');}else announce('Le navigateur a bloqué l’ouverture. Autorise les fenêtres de ce site.');
