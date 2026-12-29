@@ -6,8 +6,8 @@
 <meta name="description" content="Les animations et jeux de soirée DJ ICE.">
 <meta name="theme-color" content="#101014">
 <link rel="icon" href="https://djice022-hub.github.io/dj-ice/logo.webp">
-<link rel="stylesheet" href="game-center.css?v=2">
-<script defer src="game-center.js?v=1"></script>
+<link rel="stylesheet" href="game-center.css?v=3">
+<script defer src="game-center.js?v=2"></script>
 </head>
 <body>
 <header class="topbar">
@@ -55,7 +55,7 @@
       </article>
       <article class="game-card">
         <div class="card-art quiz-art" aria-hidden="true"><div class="quiz-board"><div></div><div></div><div></div><div></div><div></div><div></div></div><div class="quiz-symbol">?</div><div class="art-grid"></div></div>
-        <div class="card-content"><p class="category">QUIZ · PLATEAU TV</p><h3>Master Quiz</h3><p>Questions, buzzers, points et manche finale avec régie animateur.</p><a class="button primary card-button" href="master-quiz/">Lancer le Master Quiz <span aria-hidden="true">→</span></a></div>
+        <div class="card-content"><p class="category">QUIZ · PLATEAU TV</p><h3>Master Quiz</h3><p>Questions, buzzers, points et manche finale avec régie animateur.</p><a class="button primary card-button" id="launch-master-quiz" href="master-quiz/?from=game-center#host-window">Lancer le Master Quiz <span aria-hidden="true">→</span></a></div>
       </article>
     </div>
   </section>
@@ -83,6 +83,9 @@
   <div class="game-heading"><div><button class="back-link" data-page="home">← Retour aux jeux</button><h1>Le <em>classement.</em></h1><p>Garde le score de tous tes jeux et défis d'équipe.</p></div><button id="reset-scores" class="button secondary">Remettre à zéro</button></div>
   <div class="game-layout scores-layout"><div class="panel stage score-stage"><h2>Classement des équipes</h2><div id="leaderboard" class="leaderboard"></div></div>
     <aside class="panel game-settings"><h2>Gérer les équipes</h2><form id="team-form"><label for="team-name">Nom de l'équipe</label><div class="event-input"><input id="team-name" maxlength="35" placeholder="Table 1" required><button class="button primary" type="submit">Ajouter</button></div><p id="team-status" role="status" class="form-status"></p></form><div id="team-controls" class="team-controls"></div></aside></div>
+</section>
+<section id="master-quiz-panel" class="page quiz-projection-panel" aria-label="Master Quiz – écran public" hidden>
+  <iframe id="master-quiz-frame" title="Master Quiz – plateau public" allow="fullscreen" allowfullscreen></iframe>
 </section>
 <section id="welcome-panel" class="page display-welcome" hidden><img src="https://djice022-hub.github.io/dj-ice/logo.webp" alt="DJ ICE"><h1 id="display-event">Soirée DJ ICE</h1><p>Les jeux vont bientôt commencer !</p></section>
 </main>
