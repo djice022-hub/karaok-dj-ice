@@ -84,12 +84,12 @@
   function render(){
     const active=isPublic?(state.mode==='home'?'welcome':state.mode):(state.mode==='master-quiz'?'home':state.mode);
     if(lastPage!==active){
-      for(const id of ['home','wheel','scores','welcome','master-quiz'])$(id+'-panel').hidden=id!==active;
-      const frame=$('master-quiz-frame');
+      for(const id of ['home','wheel','scores','welcome','master-quiz']){const panel=$(id+'-panel');if(panel)panel.hidden=id!==active;}
       const quizScreen=isPublic&&active==='master-quiz';
-      document.body.classList.toggle('quiz-projection',quizScreen);
-      if(quizScreen){if(!frame.hasAttribute('src'))frame.src='master-quiz/?projection=1&from=game-center&v=projection1';}
-      else if(frame.hasAttribute('src'))frame.removeAttribute('src');
+      if(quizScreen){
+        location.replace(new URL('master-quiz/?projection=1&from=game-center&v=stable2',location.href).href);
+        lastPage=active;return;
+      }
       lastPage=active;
     }
     document.querySelectorAll('.nav-button[data-page]').forEach(n=>{const on=n.dataset.page===(state.mode==='master-quiz'?'home':state.mode);n.classList.toggle('active',on);n.setAttribute('aria-current',on?'page':'false');});
@@ -112,12 +112,12 @@
   else{
     document.querySelectorAll('[data-page]').forEach(n=>n.addEventListener('click',()=>page(n.dataset.page)));
     $('event-form').addEventListener('submit',e=>{e.preventDefault();const name=validText($('event-name').value,60);if(!name){announce('Indique le nom de l’événement.');return;}state.event=name;write();announce('Événement enregistré.');});
-    $('launch-master-quiz').addEventListener('click',()=>{
+    $('launch-master-quiz')?.addEventListener('click',()=>{
       state.mode='master-quiz';
       write();
     });
     $('open-display').addEventListener('click',()=>{
-      const u=new URL(location.href);u.search='?ecran=1';u.hash='';
+      const u=new URL(location.href);u.search='?ecran=1&v=stable2';u.hash='';
       const opened=window.open(u.href,'djice-game-center-public');if(opened){try{opened.opener=null;opened.focus()}catch{}announce('Écran public ouvert. Place-le sur le vidéoprojecteur.');}else announce('Le navigateur a bloqué l’ouverture. Autorise les fenêtres de ce site.');
     });
     $('spin').addEventListener('click',startSpin);
