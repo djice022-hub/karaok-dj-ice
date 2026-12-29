@@ -15,6 +15,11 @@
     <link href="https://fonts.googleapis.com/css2?family=Teko:wght@600;700&family=Montserrat:wght@500;700;800;900&family=Share+Tech+Mono&display=swap" rel="stylesheet">
 
     <style>
+        /* Protection minimale lorsque le CDN Tailwind est indisponible. */
+        .hidden { display:none!important; }
+        body.mq-projection:not(.mq-host) #regie-control-panel,
+        body.mq-projection:not(.mq-host) #host-tabs-container,
+        body.mq-projection:not(.mq-host) #view-questions { display:none!important; }
         body {
             font-family: 'Montserrat', sans-serif;
             user-select: none;
@@ -340,7 +345,7 @@
 
             <!-- Boutons d'Action Animateur -->
             <div class="mq-header-actions flex items-center gap-2">
-                <a id="mq-return-game-center" href="../" class="p-2 px-3 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-semibold text-slate-300" title="Retour au Game Center"><i class="fa-solid fa-arrow-left mr-1"></i> Game Center</a>
+                <a id="mq-return-game-center" href="../?v=stable2" class="p-2 px-3 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-semibold text-slate-300" title="Retour au Game Center"><i class="fa-solid fa-arrow-left mr-1"></i> Game Center</a>
                 <button id="btn-open-regie" aria-label="Régie Animateur (2nd Écran)" onclick="openHostWindow()" class="p-2 px-3 rounded-lg bg-gradient-to-r from-amber-500 to-yellow-500 hover:from-amber-400 hover:to-yellow-400 text-slate-950 font-extrabold text-xs flex items-center gap-2 shadow-lg transition active:scale-95">
                     <i class="fa-solid fa-window-restore text-slate-950"></i>
                     <span class="hidden md:inline">🎙️ Régie Animateur (2nd Écran)</span>
@@ -682,10 +687,13 @@
 
     <!-- LOGIQUE JAVASCRIPT COMPLET -->
     <script>
-        const broadcast = new BroadcastChannel('djice_master_quiz_v4');
+        const QUIZ_STATE_KEY = 'djice_master_quiz_state_v5';
+        let broadcast = null;
+        try { broadcast = new BroadcastChannel('djice_master_quiz_v5'); } catch(e) {}
+        let storedQuizState = false;
         const isProjection = new URLSearchParams(location.search).get('projection') === '1';
         const fromGameCenter = new URLSearchParams(location.search).get('from') === 'game-center';
-        let isHostWindow = window.location.hash === '#host-window';
+        let isHostWindow = !isProjection && window.location.hash === '#host-window';
 
         let audioCtx = null;
         let effectsEnabled = true;
@@ -855,9 +863,10 @@
 
         function openQuizPublicScreen() {
             const saved = publishGameCenterMode('master-quiz');
-            const url = new URL('../', location.href);
-            url.searchParams.set('ecran','1');
-            if (!saved) url.searchParams.set('jeu','master-quiz');
+            const url = new URL('./', location.href);
+            url.searchParams.set('projection','1');
+            url.searchParams.set('from','game-center');
+            url.searchParams.set('v','stable2');
             const screen = window.open(url.href,'djice-game-center-public');
             if (screen) { try { screen.opener = null; screen.focus(); } catch(e) {} }
             else alert("Le navigateur a bloqué l'ouverture de l’écran public. Autorise les fenêtres de ce site.");
@@ -865,7 +874,7 @@
 
         function openHostWindow() {
             const url = new URL(location.href);
-            url.searchParams.delete('projection'); url.hash = 'host-window';
+            url.searchParams.delete('projection'); url.searchParams.set('v','stable2'); url.hash = 'host-window';
             window.open(url.href, 'MasterQuizRegie', 'width=1200,height=800');
         }
 
@@ -1345,17 +1354,55 @@
             renderFinalRows();
         }
 
+        function validQuizState(state) {
+            return state && state.currentQuestion && Array.isArray(state.currentQuestion.answers) &&
+                state.teamA && state.teamB && Array.isArray(state.finalData) &&
+                QUIZ_VIEWS.includes(state.activeView);
+        }
+        function receiveState(state) {
+            if (!isHostWindow && validQuizState(state)) { gameState = state; updateUI(); }
+        }
+        function restoreQuizState() {
+            try {
+                const state = JSON.parse(localStorage.getItem(QUIZ_STATE_KEY));
+                if (validQuizState(state)) { gameState = state; return true; }
+            } catch(e) {}
+            return false;
+        }
         function syncState() {
-            broadcast.postMessage({kind:'state', state:gameState});
+            if (!isHostWindow) return;
+            try { localStorage.setItem(QUIZ_STATE_KEY, JSON.stringify(gameState)); storedQuizState = true; } catch(e) {}
+            try { broadcast?.postMessage({kind:'state', state:gameState}); } catch(e) {}
         }
 
-        broadcast.onmessage = (event) => {
+        if (broadcast) broadcast.onmessage = (event) => {
             const msg = event.data;
             if (!msg || typeof msg !== 'object') return;
-            if (msg.kind === 'request-state') { if (msg.fromHost !== isHostWindow) syncState(); return; }
+            if (msg.kind === 'request-state') { if (isHostWindow) syncState(); return; }
             if (msg.kind === 'buzz' && ['A','B'].includes(msg.team)) { buzzIn(msg.team, true); return; }
-            if (msg.kind === 'state' && msg.state && msg.state.currentQuestion && Array.isArray(msg.state.currentQuestion.answers) && msg.state.teamA && msg.state.teamB && Array.isArray(msg.state.finalData)) { gameState = msg.state; updateUI(); }
+            if (msg.kind === 'state') receiveState(msg.state);
         };
+        // Une seule régie pilote le plateau. L'écran public ne renvoie jamais un ancien état.
+        window.addEventListener('storage', (event) => {
+            if (event.key === QUIZ_STATE_KEY && event.newValue) {
+                try { receiveState(JSON.parse(event.newValue)); } catch(e) {}
+            }
+            if (event.key === 'djice-game-center-v1' && event.newValue) {
+                try { handleGameCenterMode(JSON.parse(event.newValue)); } catch(e) {}
+            }
+        });
+        function handleGameCenterMode(data) {
+            if (!isProjection || !fromGameCenter || !data || !['home','wheel','scores'].includes(data.mode)) return;
+            const url = new URL('../',location.href);
+            url.searchParams.set('ecran','1'); url.searchParams.set('v','stable2');
+            location.replace(url.href);
+        }
+        // Double transport: même si BroadcastChannel est bloqué, le stockage local synchronise le plateau.
+        let hubChannel = null;
+        try {
+            hubChannel = new BroadcastChannel('djice-game-center-v1');
+            hubChannel.onmessage = event => handleGameCenterMode(event.data);
+        } catch(e) {}
 
         window.addEventListener('keydown', (e) => {
             if (e.repeat || e.ctrlKey || e.metaKey || e.altKey || /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName) || e.target.isContentEditable) return;
@@ -1364,7 +1411,7 @@
         });
 
         function buzzIn(team, remote = false) {
-            if (!remote) { playSoundBuzzer(); broadcast.postMessage({kind:'buzz', team}); }
+            if (!remote) { playSoundBuzzer(); try { broadcast?.postMessage({kind:'buzz', team}); } catch(e) {} }
             const banner = document.getElementById('buzzer-banner');
             const card = document.getElementById('buzzer-banner-card');
             const winnerText = document.getElementById('buzzer-winner-name');
@@ -1393,9 +1440,11 @@
             }
         });
         if (isHostWindow && fromGameCenter) publishGameCenterMode('master-quiz');
+        restoreQuizState();
         checkHostWindowMode();
         updateUI();
-        broadcast.postMessage({kind:'request-state', fromHost:isHostWindow});
+        if (isHostWindow) syncState();
+        else try { broadcast?.postMessage({kind:'request-state'}); } catch(e) {}
     </script>
 </body>
 </html>
