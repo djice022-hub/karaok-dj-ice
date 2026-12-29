@@ -81,6 +81,49 @@
         ::-webkit-scrollbar-track { background: #0f172a; }
         ::-webkit-scrollbar-thumb { background: #334155; border-radius: 4px; }
         ::-webkit-scrollbar-thumb:hover { background: #475569; }
+
+        /* Présentation DJ ICE : accueil et règles du jeu */
+        .mq-host-tabs { flex-wrap: wrap; gap: 3px; max-width: 100%; }
+        .mq-host-tabs button { white-space: nowrap; }
+        .mq-screen { width: 100%; }
+        .mq-show { position: relative; overflow: hidden; isolation: isolate; border: 1px solid #6f5639; border-radius: 24px; background: radial-gradient(ellipse at 82% 18%, #522f583a, transparent 53%), radial-gradient(ellipse at 17% 90%, #d2a35c16, transparent 48%), #15121c; color: #faf6f0; box-shadow: 0 25px 80px #0005; }
+        .mq-show::before { content: ''; pointer-events: none; position: absolute; z-index: -1; width: min(60vw, 700px); aspect-ratio: 1; border-radius: 50%; border: 1px solid #d5b87422; right: -15%; top: -43%; box-shadow: 0 0 0 36px #d5b8740b, 0 0 0 72px #d5b87408, 0 0 0 108px #d5b87405; }
+        .mq-welcome { padding: clamp(24px, 4vw, 56px); text-align: center; display: flex; flex-direction: column; align-items: center; min-height: min(650px, 73vh); justify-content: center; }
+        .mq-logo { width: clamp(74px, 8vw, 120px); aspect-ratio: 1; object-fit: contain; border-radius: 50%; border: 1px solid #b1916175; box-shadow: 0 0 48px #c79d6033; background: #101015; padding: 6px; margin-bottom: 20px; }
+        .mq-eyebrow { color: #e6bf7c; letter-spacing: .24em; font-weight: 850; font-size: clamp(11px, 1.1vw, 15px); text-transform: uppercase; }
+        .mq-welcome h2 { margin: 10px 0 5px; font-family: 'Montserrat', sans-serif; font-size: clamp(42px, 7.5vw, 104px); line-height: .96; letter-spacing: -.065em; font-weight: 900; text-transform: uppercase; color: #f0cd89; text-shadow: 0 5px 35px #d7a86226; overflow-wrap: anywhere; max-width: 100%; }
+        .mq-intro-copy { margin: 15px 0 24px; font-size: clamp(15px, 1.8vw, 23px); color: #c1b6ca; font-weight: 500; }
+        .mq-features { width: min(100%, 950px); display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 12px; }
+        .mq-feature { display: flex; align-items: center; text-align: left; gap: 13px; padding: 15px; border: 1px solid #4e3e52; border-radius: 14px; background: #211b2abf; min-width: 0; }
+        .mq-feature i, .mq-rule-symbol { flex: 0 0 auto; display: grid; place-items: center; width: 43px; height: 43px; border-radius: 11px; background: #3a2b3f; color: #e8c181; font-size: 19px; }
+        .mq-feature strong { display: block; font-size: clamp(12px,1.3vw,16px); font-weight: 800; }
+        .mq-feature span { display: block; margin-top: 3px; font-size: clamp(11px,1.05vw,13px); color: #b7adbf; }
+        .mq-wait { margin: 27px 0 0; display: inline-flex; gap: 10px; align-items: center; color: #f0cd89; font-size: clamp(14px,1.5vw,18px); font-weight: 750; }
+        .mq-wait::before { content: ''; width: 8px; height: 8px; background: #e8c181; border-radius: 50%; box-shadow: 0 0 14px #efcc7e88; }
+        .mq-rule-show { padding: clamp(20px,3vw,38px); }
+        .mq-rules-header { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 20px; }
+        .mq-rules-header h2 { margin: 5px 0 0; font-size: clamp(32px,4vw,57px); font-family: 'Montserrat',sans-serif; font-weight: 850; line-height: 1.03; letter-spacing: -.045em; }
+        .mq-rules-header h2 em { font-family: Georgia,serif; color: #e6bf7c; font-weight: 400; }
+        .mq-mini-logo { width: 70px; height: 70px; object-fit: contain; border-radius: 50%; background: #121016; border: 1px solid #b1916175; padding: 4px; flex-shrink: 0; }
+        .mq-rules-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 14px; }
+        .mq-rule { padding: clamp(14px,1.65vw,22px); border-radius: 13px; border: 1px solid #4e4155; background: linear-gradient(145deg,#241e2e,#1b1823); min-width: 0; }
+        .mq-rule-head { display:flex; align-items: center; gap: 12px; margin-bottom: 10px; }
+        .mq-rule-symbol { width: 40px; height: 40px; }
+        .mq-rule-step { display: block; font-size: 10px; font-weight: 800; letter-spacing: .12em; color: #e5bf7d; margin-bottom: 3px; }
+        .mq-rule h3 { font-weight: 800; font-size: clamp(16px,1.8vw,22px); letter-spacing: -.025em; line-height: 1.17; }
+        .mq-rule p { font-size: clamp(13px,1.37vw,17px); line-height: 1.5; color: #d3cad9; margin: 5px 0; }
+        .mq-rule strong { color: #f3d498; font-weight: 800; }
+        .mq-rounds { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap: 10px; margin: 15px 0 0; }
+        .mq-round { display: flex; align-items:center; gap: 12px; border: 1px solid #554637; border-radius: 11px; background: #2b2327; padding: 10px 13px; }
+        .mq-round b { color:#e7c181; font-size: clamp(21px,2.1vw,29px); line-height: 1; font-family: 'Teko',sans-serif; white-space: nowrap; }
+        .mq-round strong { display:block; font-size: clamp(11px,1.25vw,15px); }
+        .mq-round span { display:block; font-size: 11px; color:#bfb5c5; }
+        .mq-rule-footer { display:flex; align-items:center; justify-content:space-between; margin: 15px 0 0; color:#c8b9cf; font-size:13px; gap:14px; }
+        .mq-rule-footer strong { color:#e6bf7c; }
+        @media (max-width: 760px) { .mq-welcome { min-height: 0; } .mq-features { grid-template-columns: 1fr; } .mq-feature { padding: 12px; } .mq-rules-grid { grid-template-columns: 1fr; } .mq-rounds { grid-template-columns: 1fr; } .mq-rule-footer { flex-wrap: wrap; } .mq-rules-header { margin-bottom: 15px; } .mq-mini-logo{width:53px;height:53px;} }
+        @media (max-height: 820px) and (min-width: 761px) { .mq-welcome { padding: 27px; min-height: 0; } .mq-logo { width: 85px; margin-bottom: 12px; } .mq-welcome h2 { font-size: clamp(42px,6.1vw,88px); } .mq-rule-show { padding: 20px 24px; } .mq-rules-header { margin-bottom: 14px; } .mq-rules-header h2 { font-size: 42px; } .mq-rule { padding: 13px 15px; } .mq-rule p { font-size: 14px; } .mq-rule-head { margin-bottom: 6px; } .mq-rounds { margin-top: 10px; } .mq-round { padding: 8px 12px; } .mq-rule-footer { margin-top: 9px; } }
+        @media (prefers-reduced-motion: reduce) { .mq-show * { animation: none !important; } }
+
     </style>
 </head>
 <body class="h-full tv-background text-slate-100 flex flex-col justify-between overflow-x-hidden">
@@ -101,7 +144,13 @@
             </div>
 
             <!-- Onglets Animateur (Régie) -->
-            <div id="host-tabs-container" class="hidden items-center bg-slate-950/80 p-1 rounded-xl border border-slate-800 text-sm">
+            <div id="host-tabs-container" class="mq-host-tabs hidden items-center bg-slate-950/80 p-1 rounded-xl border border-slate-800 text-sm">
+                <button id="tab-welcome" onclick="switchView('welcome')" class="px-3.5 py-1.5 rounded-lg font-bold transition-all bg-amber-500 text-slate-950 shadow-md">
+                    <i class="fa-solid fa-house mr-1"></i> Accueil
+                </button>
+                <button id="tab-rules" onclick="switchView('rules')" class="px-3.5 py-1.5 rounded-lg font-bold transition-all text-slate-400 hover:text-white">
+                    <i class="fa-solid fa-list-check mr-1"></i> Règles
+                </button>
                 <button id="tab-plateau" onclick="switchView('plateau')" class="px-3.5 py-1.5 rounded-lg font-bold transition-all bg-amber-500 text-slate-950 shadow-md">
                     <i class="fa-solid fa-tv mr-1.5"></i> Plateau TV
                 </button>
@@ -121,6 +170,7 @@
                     <span class="hidden md:inline">🎙️ Régie Animateur (2nd Écran)</span>
                 </button>
 
+                <button id="quiz-fullscreen" onclick="toggleQuizFullscreen()" title="Plein écran" aria-label="Activer le plein écran" class="p-2 px-3 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-semibold text-slate-300"><i class="fa-solid fa-expand"></i><span class="hidden sm:inline ml-1">Plein écran</span></button>
                 <div class="h-6 w-px bg-slate-800 mx-1"></div>
 
                 <button onclick="toggleSoundtrack()" id="bgm-btn" class="p-2 px-3 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-semibold flex items-center gap-2 text-slate-300 transition">
@@ -133,8 +183,59 @@
     <!-- MAIN CONTAINER -->
     <main class="flex-grow max-w-7xl w-full mx-auto p-4 md:p-6 flex flex-col justify-center my-auto" id="main-container">
 
+        <!-- ACCUEIL : présentation pilotable depuis la régie -->
+        <section id="view-welcome" class="mq-screen" aria-label="Accueil du Master Quiz">
+            <div class="mq-show mq-welcome">
+                <img class="mq-logo" src="https://djice022-hub.github.io/dj-ice/logo.webp" alt="Logo DJ ICE">
+                <div class="mq-eyebrow">Bienvenue à tous</div>
+                <h2 id="mq-welcome-name">Le Master Quiz</h2>
+                <p class="mq-intro-copy">Préparez vos buzzers, réunissez votre équipe et jouez !</p>
+                <div class="mq-features">
+                    <div class="mq-feature"><i class="fa-solid fa-bolt" aria-hidden="true"></i><div><strong>Duels au buzzer</strong><span>Réflexe et rapidité</span></div></div>
+                    <div class="mq-feature"><i class="fa-solid fa-people-group" aria-hidden="true"></i><div><strong>Esprit d'équipe</strong><span>Réfléchissez ensemble</span></div></div>
+                    <div class="mq-feature"><i class="fa-solid fa-stopwatch" aria-hidden="true"></i><div><strong>Finale chrono</strong><span>20 secondes de défi</span></div></div>
+                </div>
+                <p class="mq-wait">Le jeu va bientôt commencer</p>
+            </div>
+        </section>
+
+        <!-- RÈGLES : contenu de la présentation fournie par DJ ICE -->
+        <section id="view-rules" class="mq-screen hidden" aria-label="Règles du Master Quiz">
+            <div class="mq-show mq-rule-show">
+                <div class="mq-rules-header"><div><div class="mq-eyebrow">Le Master Quiz</div><h2>Les règles <em>du jeu.</em></h2></div><img class="mq-mini-logo" src="https://djice022-hub.github.io/dj-ice/logo.webp" alt="DJ ICE"></div>
+                <div class="mq-rules-grid">
+                    <article class="mq-rule">
+                        <div class="mq-rule-head"><span class="mq-rule-symbol"><i class="fa-solid fa-bolt" aria-hidden="true"></i></span><div><span class="mq-rule-step">Étape 1</span><h3>Le face-à-face</h3></div></div>
+                        <p>Un candidat de chaque équipe s'affronte au buzzer sur la question.</p>
+                        <p>Trouvez la <strong>réponse nº 1</strong> pour prendre la main immédiatement. Une meilleure réponse que celle de votre adversaire vous permet de garder la main.</p>
+                    </article>
+                    <article class="mq-rule">
+                        <div class="mq-rule-head"><span class="mq-rule-symbol"><i class="fa-solid fa-brain" aria-hidden="true"></i></span><div><span class="mq-rule-step">Étape 2</span><h3>La phase de jeu</h3></div></div>
+                        <p>L'équipe qui a la main tente de révéler tout le tableau sans se concerter.</p>
+                        <p>Chaque bonne réponse rapporte ses points à la <strong>cagnotte</strong>. Chaque erreur coûte une <strong>faute</strong>.</p>
+                    </article>
+                    <article class="mq-rule">
+                        <div class="mq-rule-head"><span class="mq-rule-symbol"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i></span><div><span class="mq-rule-step">Après 3 fautes</span><h3>Le vol de points</h3></div></div>
+                        <p>Après trois fautes, l'équipe perd la main. L'équipe adverse se concerte et propose <strong>une seule réponse</strong>.</p>
+                        <p>Si elle figure au tableau, elle remporte tous les points de la cagnotte.</p>
+                    </article>
+                    <article class="mq-rule">
+                        <div class="mq-rule-head"><span class="mq-rule-symbol"><i class="fa-solid fa-stopwatch" aria-hidden="true"></i></span><div><span class="mq-rule-step">Étape finale</span><h3>La grande finale chrono</h3></div></div>
+                        <p>L'équipe en tête envoie deux joueurs répondre à cinq questions en <strong>20 secondes</strong>. Le second ne peut pas répéter les réponses du premier.</p>
+                        <p>Objectif : atteindre <strong>200 points</strong> cumulés !</p>
+                    </article>
+                </div>
+                <div class="mq-rounds" aria-label="Multiplicateurs des manches">
+                    <div class="mq-round"><b>×1</b><div><strong>Manches 1 et 2</strong><span>Points normaux</span></div></div>
+                    <div class="mq-round"><b>×2</b><div><strong>Manche 3</strong><span>Points doublés</span></div></div>
+                    <div class="mq-round"><b>×3</b><div><strong>Manche 4</strong><span>Points triplés</span></div></div>
+                </div>
+                <div class="mq-rule-footer"><strong>Bonne chance à toutes les équipes !</strong><span>Animation DJ ICE</span></div>
+            </div>
+        </section>
+
         <!-- VUE 1: PLATEAU TV & PANNEAU DE CONTRÔLE RÉGIE -->
-        <div id="view-plateau" class="space-y-6">
+        <div id="view-plateau" class="space-y-6 hidden">
 
             <!-- Panneau Fixe de Contrôle (Actif uniquement sur la Régie 2nd écran) -->
             <div id="regie-control-panel" class="hidden bg-slate-900/90 border border-amber-500/50 rounded-2xl p-4 shadow-2xl space-y-4">
@@ -153,16 +254,11 @@
                 <!-- Multiplicateur Manche (x1, x2, x3) -->
                 <div>
                     <div class="text-[11px] font-bold text-slate-400 uppercase tracking-wider mb-2">Multiplicateur de Manche</div>
-                    <div class="grid grid-cols-3 gap-2">
-                        <button id="btn-mult-1" onclick="setMultiplier(1)" class="py-2 bg-amber-500 text-slate-950 font-black rounded-xl text-xs uppercase shadow transition">
-                            Manche 1 (x1)
-                        </button>
-                        <button id="btn-mult-2" onclick="setMultiplier(2)" class="py-2 bg-slate-800 text-slate-300 hover:bg-slate-700 font-black rounded-xl text-xs uppercase transition">
-                            Manche 2 (x2)
-                        </button>
-                        <button id="btn-mult-3" onclick="setMultiplier(3)" class="py-2 bg-slate-800 text-slate-300 hover:bg-slate-700 font-black rounded-xl text-xs uppercase transition">
-                            Manche 3 (x3)
-                        </button>
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-2">
+                        <button id="btn-round-1" onclick="setRound(1)" class="py-2 bg-amber-500 text-slate-950 font-black rounded-xl text-xs uppercase shadow transition">Manche 1 (x1)</button>
+                        <button id="btn-round-2" onclick="setRound(2)" class="py-2 bg-slate-800 text-slate-300 hover:bg-slate-700 font-black rounded-xl text-xs uppercase transition">Manche 2 (x1)</button>
+                        <button id="btn-round-3" onclick="setRound(3)" class="py-2 bg-slate-800 text-slate-300 hover:bg-slate-700 font-black rounded-xl text-xs uppercase transition">Manche 3 (x2)</button>
+                        <button id="btn-round-4" onclick="setRound(4)" class="py-2 bg-slate-800 text-slate-300 hover:bg-slate-700 font-black rounded-xl text-xs uppercase transition">Manche 4 (x3)</button>
                     </div>
                 </div>
 
@@ -540,7 +636,8 @@
         }
 
         let gameState = {
-            activeView: 'plateau',
+            activeView: 'welcome',
+            publicView: 'welcome',
             title: "Le Master Quiz",
             teamA: { name: "Équipe A", score: 0 },
             teamB: { name: "Équipe B", score: 0 },
@@ -548,6 +645,7 @@
             strikes: 0,
             currentQuestion: freshQuestion(presetQuestions[0]),
             roundTitle: "Manche 1",
+            round: 1,
             multiplier: 1,
             finalTimer: 20,
             finalData: Array(5).fill(null).map(() => ({
@@ -573,34 +671,42 @@
             }
         }
 
+        const QUIZ_VIEWS = ['welcome','rules','plateau','questions','finale'];
         function switchView(view) {
+            if (!QUIZ_VIEWS.includes(view)) return;
             gameState.activeView = view;
+            if (view !== 'questions') gameState.publicView = view;
             updateViewDOM();
             syncState();
         }
 
         function updateViewDOM() {
-            const view = !isHostWindow && gameState.activeView === 'questions' ? 'plateau' : gameState.activeView;
-
-            document.getElementById('view-plateau').classList.add('hidden');
-            document.getElementById('view-questions').classList.add('hidden');
-            document.getElementById('view-finale').classList.add('hidden');
-
-            document.getElementById('tab-plateau').className = "px-3.5 py-1.5 rounded-lg font-bold transition-all text-slate-400 hover:text-white";
-            document.getElementById('tab-questions').className = "px-3.5 py-1.5 rounded-lg font-bold transition-all text-slate-400 hover:text-white";
-            document.getElementById('tab-finale').className = "px-3.5 py-1.5 rounded-lg font-bold transition-all text-slate-400 hover:text-white";
-
-            if (view === 'plateau') {
-                document.getElementById('view-plateau').classList.remove('hidden');
-                document.getElementById('tab-plateau').className = "px-3.5 py-1.5 rounded-lg font-bold transition-all bg-amber-500 text-slate-950 shadow-md";
-            } else if (view === 'questions') {
-                document.getElementById('view-questions').classList.remove('hidden');
-                document.getElementById('tab-questions').className = "px-3.5 py-1.5 rounded-lg font-bold transition-all bg-amber-500 text-slate-950 shadow-md";
-            } else if (view === 'finale') {
-                document.getElementById('view-finale').classList.remove('hidden');
-                document.getElementById('tab-finale').className = "px-3.5 py-1.5 rounded-lg font-bold transition-all bg-amber-500 text-slate-950 shadow-md";
+            const publicView = gameState.publicView && gameState.publicView !== 'questions' && QUIZ_VIEWS.includes(gameState.publicView)
+                ? gameState.publicView : (gameState.activeView === 'questions' ? 'plateau' : gameState.activeView);
+            const view = isHostWindow ? gameState.activeView : publicView;
+            for (const id of QUIZ_VIEWS) {
+                const active = id === view;
+                document.getElementById('view-' + id).classList.toggle('hidden', !active);
+                const tab = document.getElementById('tab-' + id);
+                if (tab) {
+                    const selected = id === gameState.activeView;
+                    tab.className = "px-3.5 py-1.5 rounded-lg font-bold transition-all " + (selected ? "bg-amber-500 text-slate-950 shadow-md" : "text-slate-400 hover:text-white");
+                    if (selected) tab.setAttribute('aria-current','page'); else tab.removeAttribute('aria-current');
+                }
             }
         }
+
+        async function toggleQuizFullscreen() {
+            try {
+                if (document.fullscreenElement) await document.exitFullscreen();
+                else if (document.documentElement.requestFullscreen) await document.documentElement.requestFullscreen();
+                else alert('Plein écran non disponible. Utilisez F11.');
+            } catch (e) { alert('Plein écran non disponible. Utilisez F11.'); }
+        }
+        document.addEventListener('fullscreenchange', () => {
+            const btn = document.getElementById('quiz-fullscreen');
+            if (btn) btn.setAttribute('aria-label', document.fullscreenElement ? 'Quitter le plein écran' : 'Activer le plein écran');
+        });
 
         function nextQuestion() {
             if (presetQuestions.length <= 1) {
@@ -865,9 +971,11 @@
             });
         }
 
-        function setMultiplier(val) {
-            gameState.multiplier = val;
-            gameState.roundTitle = `Manche ${val}`;
+        function setRound(round) {
+            if (![1,2,3,4].includes(round)) return;
+            gameState.round = round;
+            gameState.multiplier = [1,1,2,3][round - 1];
+            gameState.roundTitle = 'Manche ' + round;
             updateUI();
             syncState();
         }
@@ -977,6 +1085,7 @@
             document.getElementById('score-team-a').textContent = gameState.teamA.score;
             document.getElementById('score-team-b').textContent = gameState.teamB.score;
             document.getElementById('game-title-display').childNodes[0].nodeValue = gameState.title + ' ';
+            document.getElementById('mq-welcome-name').textContent = gameState.title;
             document.getElementById('team-a-name-display').childNodes[0].nodeValue = gameState.teamA.name + ' ';
             document.getElementById('team-b-name-display').childNodes[0].nodeValue = gameState.teamB.name + ' ';
             document.getElementById('round-bank').textContent = gameState.roundBank;
@@ -987,10 +1096,10 @@
 
             document.getElementById('final-timer').textContent = gameState.finalTimer;
 
-            [1, 2, 3].forEach(m => {
-                const btn = document.getElementById(`btn-mult-${m}`);
+            [1, 2, 3, 4].forEach(m => {
+                const btn = document.getElementById(`btn-round-${m}`);
                 if (btn) {
-                    if (gameState.multiplier === m) {
+                    if (gameState.round === m) {
                         btn.className = "py-2 bg-amber-500 text-slate-950 font-black rounded-xl text-xs uppercase shadow transition";
                     } else {
                         btn.className = "py-2 bg-slate-800 text-slate-300 hover:bg-slate-700 font-black rounded-xl text-xs uppercase transition";
