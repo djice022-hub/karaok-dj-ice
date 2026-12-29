@@ -6,8 +6,8 @@
 <meta name="description" content="Les animations et jeux de soirée DJ ICE.">
 <meta name="theme-color" content="#101014">
 <link rel="icon" href="https://djice022-hub.github.io/dj-ice/logo.webp">
-<link rel="stylesheet" href="game-center.css?v=stable2">
-<script defer src="game-center.js?v=stable2"></script>
+<link rel="stylesheet" href="game-center.css?v=blind1">
+<script defer src="game-center.js?v=blind1"></script>
 </head>
 <body>
 <header class="topbar">
@@ -57,12 +57,15 @@
         <div class="card-art quiz-art" aria-hidden="true"><div class="quiz-board"><div></div><div></div><div></div><div></div><div></div><div></div></div><div class="quiz-symbol">?</div><div class="art-grid"></div></div>
         <div class="card-content"><p class="category">QUIZ · PLATEAU TV</p><h3>Master Quiz</h3><p>Questions, buzzers, points et manche finale avec régie animateur.</p><a class="button primary card-button" id="launch-master-quiz" href="master-quiz/?from=game-center&v=stable2#host-window">Lancer le Master Quiz <span aria-hidden="true">→</span></a></div>
       </article>
+      <article class="game-card">
+        <div class="card-art blind-art" aria-hidden="true"><div class="blind-record"><b>♫</b></div><div class="blind-wave"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="art-grid"></div></div>
+        <div class="card-content"><p class="category">MUSIQUE · ÉQUIPES</p><h3>Blind Test</h3><p>Fais deviner tes extraits, révèle les réponses et compte les points.</p><a class="button primary card-button" id="launch-blind-test" href="blind-test/?from=game-center&amp;v=blind1#host-window">Lancer le Blind Test <span aria-hidden="true">→</span></a></div>
+      </article>
     </div>
   </section>
   <section class="future" aria-labelledby="future-title">
     <div class="section-title"><h2 id="future-title">Prochains jeux</h2></div>
     <div class="future-grid">
-      <article><span class="future-icon">♫</span><div><h3>Blind Test</h3><p>Reconnaissance musicale</p></div><small>À venir</small></article>
       <article><span class="future-icon">▦</span><div><h3>Bingo musical</h3><p>Grilles à compléter</p></div><small>À venir</small></article>
       <article><span class="future-icon">♡</span><div><h3>Quiz des mariés</h3><p>Questions sur le couple</p></div><small>À venir</small></article>
     </div>
@@ -86,6 +89,9 @@
 </section>
 <section id="master-quiz-panel" class="page quiz-projection-panel" aria-label="Master Quiz – écran public" hidden>
   <div class="display-welcome"><h1>Master Quiz</h1><p>Ouverture du plateau…</p><a class="button primary" href="master-quiz/?projection=1&amp;from=game-center&amp;v=stable2">Ouvrir le plateau</a></div>
+</section>
+<section id="blind-test-panel" class="page quiz-projection-panel" aria-label="Blind Test – écran public" hidden>
+  <div class="display-welcome"><h1>Blind Test</h1><p>Ouverture du jeu…</p><a class="button primary" href="blind-test/?projection=1&amp;from=game-center&amp;v=blind1">Ouvrir le Blind Test</a></div>
 </section>
 <section id="welcome-panel" class="page display-welcome" hidden><img src="https://djice022-hub.github.io/dj-ice/logo.webp" alt="DJ ICE"><h1 id="display-event">Soirée DJ ICE</h1><p>Les jeux vont bientôt commencer !</p></section>
 </main>
