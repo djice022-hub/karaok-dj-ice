@@ -124,17 +124,184 @@
         @media (max-height: 820px) and (min-width: 761px) { .mq-welcome { padding: 27px; min-height: 0; } .mq-logo { width: 85px; margin-bottom: 12px; } .mq-welcome h2 { font-size: clamp(42px,6.1vw,88px); } .mq-rule-show { padding: 20px 24px; } .mq-rules-header { margin-bottom: 14px; } .mq-rules-header h2 { font-size: 42px; } .mq-rule { padding: 13px 15px; } .mq-rule p { font-size: 14px; } .mq-rule-head { margin-bottom: 6px; } .mq-rounds { margin-top: 10px; } .mq-round { padding: 8px 12px; } .mq-rule-footer { margin-top: 9px; } }
         @media (prefers-reduced-motion: reduce) { .mq-show * { animation: none !important; } }
 
+
+        /* DJ ICE Game Center — plateau, régie et finale */
+        :root { --mq-bg: #100e14; --mq-panel: #1c1822; --mq-panel-2:#251f2d; --mq-border:#413649; --mq-gold:#e9c485; --mq-gold-light:#f7dca7; --mq-muted:#b6adbf; --mq-a:#87bfdc; --mq-b:#e2a2cf; }
+        html { background:var(--mq-bg)!important; }
+        body.tv-background { color:#f8f4ef!important; background:radial-gradient(ellipse at 75% 4%,#302038 0,transparent 46%),radial-gradient(ellipse at 10% 100%,#322419 0,transparent 38%),var(--mq-bg)!important; box-shadow:none; min-height:100vh; height:auto; }
+        body { font-family:'Montserrat',system-ui,sans-serif; }
+        .gold-glow,.blue-glow,.red-glow { text-shadow:none; }
+        .mq-header { background:#15121beF!important; border-bottom:1px solid #453747!important; padding:11px 22px; box-shadow:0 12px 30px #0002; }
+        .mq-header-inner { max-width:1510px!important; gap:13px 20px; }
+        .mq-header-brand { min-width:0; flex-shrink:0; }
+        .mq-header-logo { width:48px; height:48px; object-fit:contain; background:#0f0d13; border-radius:12px; border:1px solid #b1916145; }
+        #game-title-display { background:none!important; color:var(--mq-gold)!important; font-size:clamp(16px,1.8vw,23px); letter-spacing:.04em; font-weight:850; line-height:1.13; }
+        #header-subtitle { color:#bdb2c5!important; font-size:10px; letter-spacing:.13em; margin-top:3px; }
+        .mq-header-actions { flex-wrap:wrap; gap:6px; justify-content:flex-end; }
+        .mq-header-actions a,.mq-header-actions button { padding:9px 13px!important; min-height:39px; border:1px solid #4b3b4e!important; border-radius:9px!important; color:#e4dae8!important; background:#211b28!important; font-size:11px; font-weight:750; box-shadow:none!important; }
+        .mq-header-actions a:hover,.mq-header-actions button:hover { border-color:#a88c65!important; background:#322738!important; }
+        .mq-header-actions #btn-open-regie { background:linear-gradient(112deg,#f5d69c,#d8aa64)!important; color:#20170f!important; border-color:#efcc90!important; }
+        .mq-host-tabs { padding:5px!important; background:#100e16!important; border:1px solid #3e3345!important; border-radius:11px!important; gap:4px; }
+        .mq-host-tabs button { font-size:12px; min-height:35px; padding:8px 11px!important; color:#aa9eb5; }
+        .mq-host-tabs button[aria-current="page"] { color:#22170d!important; background:linear-gradient(112deg,#f3d49a,#d6ac6c)!important; box-shadow:none!important; }
+        .mq-host-tabs button:not([aria-current="page"]):hover { color:#f1e7f2!important; background:#302638; }
+        #main-container { max-width:1510px!important; padding:clamp(18px,3vw,38px) clamp(16px,3vw,44px); justify-content:center; min-width:0; }
+        .mq-host #main-container { justify-content:flex-start; }
+        .mq-host .mq-header-inner { max-width:1660px!important; }
+        .mq-host #main-container { max-width:1660px!important; }
+        #view-plateau { min-width:0; }
+        #view-plateau> * { margin-top:0!important; margin-bottom:0!important; }
+        .mq-arena { display:grid; gap:clamp(12px,1.7vw,22px); min-width:0; max-width:1260px; width:100%; margin:0 auto!important; }
+        .mq-scorebar { display:grid!important; grid-template-columns:minmax(0,1fr) minmax(0,1.04fr) minmax(0,1fr)!important; gap:14px; align-items:stretch; }
+        .mq-scorebar>div { grid-column:auto!important; min-width:0; }
+        #card-team-a,#card-team-b,.mq-bank-card { padding:clamp(11px,1.6vw,22px)!important; border:1px solid #4c4055!important; border-radius:18px!important; background:linear-gradient(135deg,#242230,#16141e)!important; box-shadow:0 15px 34px #0003!important; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:7px; }
+        #card-team-a { border-color:#486776!important; }
+        #card-team-b { border-color:#73506e!important; background:linear-gradient(135deg,#302334,#18141e)!important; }
+        #card-team-a>div:first-child { background:linear-gradient(90deg,transparent,#87bfdc,transparent)!important; height:2px!important; }
+        #card-team-b>div:first-child { background:linear-gradient(90deg,transparent,#e0a0c9,transparent)!important; height:2px!important; }
+        #team-a-name-display,#team-b-name-display { width:100%; font-size:clamp(12px,1.4vw,16px)!important; letter-spacing:.08em; color:var(--mq-a)!important; }
+        #team-b-name-display { color:var(--mq-b)!important; }
+        #score-team-a,#score-team-b,#round-bank { font-family:'Teko','Montserrat',sans-serif; font-size:clamp(46px,6.1vw,90px)!important; font-weight:700; font-variant-numeric:tabular-nums; line-height:.82; color:#f4f4f8!important; margin:4px 0 0!important; letter-spacing:.015em; }
+        #score-team-a { color:#c8e8fd!important; } #score-team-b { color:#f5cce6!important; }
+        #card-team-a button,#card-team-b button { width:100%; max-width:230px; background:#243c50!important; color:#cde7fb!important; border:1px solid #4e829d!important; min-height:37px; border-radius:9px; box-shadow:none!important; font-size:clamp(10px,1vw,13px); padding:7px!important; margin:0!important; }
+        #card-team-b button { background:#4d2a46!important; color:#f1c8e7!important; border-color:#975b85!important; }
+        #card-team-a button:hover { background:#33536b!important; } #card-team-b button:hover { background:#633957!important; }
+        .mq-bank-card { border:1px solid #ad8b59!important; background:radial-gradient(ellipse at 50% 1%,#5f432c55,transparent 75%),#211a1b!important; gap:5px!important; justify-content:center; }
+        .mq-round-pill { border:1px solid #7d613d!important; color:#f6d69d!important; background:#3a2b20!important; padding:5px 10px!important; line-height:1.25; border-radius:8px!important; font-size:clamp(10px,.95vw,12px)!important; }
+        #multiplier-badge { background:#eac383!important; color:#2b1d10!important; font-size:11px!important; padding:2px 6px!important; }
+        .mq-bank-value { background:transparent!important; border:0!important; padding:3px!important; box-shadow:none!important; margin:0!important; width:100%; max-width:none!important; }
+        .mq-bank-value>div:first-child { color:#d5b885!important; font-size:clamp(9px,.9vw,13px)!important; letter-spacing:.1em; }
+        #round-bank { font-size:clamp(52px,6.7vw,100px)!important; color:#f4ca83!important; }
+        .mq-question { border:1px solid #63503d!important; background:linear-gradient(110deg,#261f2b,#211a29 57%,#35242c)!important; border-radius:18px!important; padding:clamp(17px,2.4vw,31px)!important; box-shadow:0 10px 24px #0002!important; position:relative; }
+        .mq-question::before { content:''; position:absolute; width:38px; height:3px; background:#e5bc7b; border-radius:3px; top:-1px; left:calc(50% - 19px); }
+        #question-category { font-size:clamp(10px,1vw,12px)!important; font-weight:800; letter-spacing:.16em!important; color:#dfbd82!important; }
+        #question-text { font-size:clamp(21px,2.45vw,35px)!important; font-weight:780; letter-spacing:-.025em!important; margin:8px 0 0; line-height:1.27; color:#f7f2f0!important; overflow-wrap:anywhere; }
+        #board-grid { width:100%; max-width:none!important; gap:clamp(9px,1.3vw,16px)!important; }
+        .mq-answer { width:100%; display:block; min-width:0; height:clamp(65px,7vw,92px); padding:0; border:0; background:none; text-align:left; border-radius:14px; position:relative; }
+        .mq-answer .card-inner { width:100%; height:100%; border-radius:14px; }
+        .mq-answer .card-front { border:1px solid #62516e!important; border-radius:14px!important; background:linear-gradient(116deg,#33283e 0,#211b2c 60%,#28202f)!important; box-shadow:0 7px 19px #0003,inset 0 1px 0 #ffffff09!important; gap:14px; padding:12px 18px!important; color:#e8c99a!important; }
+        .mq-answer .card-front:hover { border-color:#a68865!important; background:linear-gradient(116deg,#423349,#292130)!important; }
+        .mq-answer-index { display:grid; place-items:center; min-width:44px; height:44px; border-radius:11px; border:1px solid #977b61; background:linear-gradient(140deg,#49362e,#2b2332); color:#f4d296; font-family:'Teko',sans-serif; font-size:30px; line-height:1; font-weight:700; }
+        .mq-answer-mask { flex:1; min-width:0; height:7px; background:repeating-linear-gradient(90deg,#9f87ad40 0px,#9f87ad40 14px,transparent 14px,transparent 23px); border-radius:5px; max-width:180px; }
+        .mq-answer .card-back { border:1px solid #d5ab68!important; border-radius:14px!important; background:linear-gradient(115deg,#4c3824,#30232b 70%,#432d33)!important; box-shadow:0 6px 25px #c7974540,inset 0 0 22px #dce1ad0c!important; color:#fff1d2!important; padding:11px 14px!important; gap:12px; }
+        .mq-answer-text { flex:1; min-width:0; font-size:clamp(16px,2vw,27px); font-weight:800; letter-spacing:-.02em; text-overflow:ellipsis; overflow:hidden; }
+        .mq-answer-points { color:#24180b!important; font-size:clamp(22px,3vw,40px)!important; min-width:67px; text-align:center; font-weight:700; background:linear-gradient(130deg,#f7dda4,#d6ab68)!important; border:1px solid #ead3ac!important; border-radius:9px!important; line-height:1; padding:7px 9px!important; display:inline-flex; gap:4px; align-items:baseline; justify-content:center; white-space:nowrap; }
+        .mq-answer-points small { font-family:'Montserrat',sans-serif; font-size:8px; font-weight:850; }
+        .mq-faults { border:1px solid #3e3448; border-radius:13px; background:#1b1721; padding:9px!important; }
+        .mq-faults>div:first-child { color:#c6b8cf!important; }
+        #strike-container { gap:8px; }
+        .strike-box { width:42px!important; height:42px!important; border-radius:9px!important; font-size:25px!important; }
+        .strike-box:not(.strike-anim) { border:1px solid #5b475d!important; background:#292130!important; color:#8d7890!important; }
+        .strike-box.strike-anim { background:#7c2d3e!important; border:1px solid #df8291!important; color:#ffe7eb!important; box-shadow:0 0 20px #c145573d!important; }
+        /* Régie : commandes fixes à gauche et aperçu à droite */
+        #regie-control-panel { background:linear-gradient(155deg,#25202c,#17141d)!important; border:1px solid #5e4d44!important; border-radius:18px!important; box-shadow:0 15px 34px #0003!important; padding:18px!important; min-width:0; }
+        #regie-control-panel>div:first-child { flex-wrap:wrap; row-gap:8px; padding-bottom:12px; border-color:#443645!important; }
+        #regie-control-panel>div:first-child>span { font-size:14px; letter-spacing:.025em; color:var(--mq-gold)!important; }
+        #regie-control-panel>div:first-child>div { flex-wrap:wrap; gap:8px; }
+        #regie-bank-val { color:#d1bb97!important; }
+        #regie-control-panel .grid { min-width:0; }
+        #regie-control-panel label,#regie-control-panel .text-slate-400 { color:#bcb0c5!important; }
+        #regie-control-panel button { border-radius:9px!important; min-height:36px; box-shadow:none!important; font-size:11px; line-height:1.3; }
+        #regie-control-panel button[class~="bg-amber-500"],#save-q-btn { color:#21190e!important; background:linear-gradient(120deg,#f3d197,#d2a567)!important; border:1px solid #e8c180!important; box-shadow:none!important; }
+        #regie-control-panel button[class~="bg-slate-800"],#regie-answers-list button:not([class~="border-amber-500/40"]) { background:#302637!important; border:1px solid #4d3e54!important; color:#e2d7e8!important; }
+        #regie-control-panel button:not(:disabled):hover { filter:brightness(1.13); }
+        #regie-answers-list button[class~="border-amber-500/40"] { background:#403323!important; border:1px solid #a07c4f!important; color:#f1d6a2!important; }
+        #regie-answers-list button>span:last-child { white-space:nowrap; color:#e8c17d!important; font-size:18px!important; }
+        #regie-answers-list button>span:first-child { text-overflow:ellipsis; overflow:hidden; white-space:nowrap; min-width:0; text-align:left; }
+        #regie-control-panel button[onclick="awardBankTo('A')"]{background:#304d64!important;border:1px solid #668fa9!important;color:#e0f0ff!important;}
+        #regie-control-panel button[onclick="awardBankTo('B')"]{background:#57324f!important;border:1px solid #9a668a!important;color:#ffe0f4!important;}
+        #regie-control-panel button[onclick="addStrike()"]{background:#542834!important;border:1px solid #aa5a69!important;color:#ffd9df!important;}
+        .mq-host #view-plateau:not(.hidden) { display:grid; grid-template-columns:minmax(330px,0.72fr) minmax(0,1.28fr); gap:18px; align-items:start; }
+        .mq-host #regie-control-panel>div:nth-child(3) { grid-template-columns:minmax(0,1fr)!important; gap:14px!important; }
+        .mq-host #regie-control-panel>div:nth-child(2)>div:nth-child(2) { grid-template-columns:repeat(2,minmax(0,1fr))!important; }
+        .mq-host .mq-arena { gap:11px; }
+        .mq-host .mq-scorebar { gap:8px; }
+        .mq-host #card-team-a,.mq-host #card-team-b,.mq-host .mq-bank-card { padding:11px 8px!important; border-radius:13px!important; gap:6px!important; }
+        .mq-host #score-team-a,.mq-host #score-team-b,.mq-host #round-bank { font-size:clamp(35px,4vw,57px)!important; }
+        .mq-host #team-a-name-display,.mq-host #team-b-name-display { font-size:11px!important; }
+        .mq-host #card-team-a button,.mq-host #card-team-b button { min-height:30px; font-size:10px; }
+        .mq-host .mq-question { padding:16px!important; }
+        .mq-host #question-text { font-size:clamp(17px,2vw,27px)!important; }
+        .mq-host .mq-answer { height:64px; }
+        .mq-host .mq-answer-index { width:34px; min-width:34px; height:34px; font-size:25px; }
+        .mq-host .mq-answer .card-front,.mq-host .mq-answer .card-back { padding:9px 10px!important; gap:8px; }
+        .mq-host .mq-answer-text { font-size:clamp(13px,1.65vw,20px); }
+        .mq-host .mq-answer-points { min-width:43px; font-size:24px!important; padding:5px 6px!important; }
+        /* Banque de questions */
+        #view-questions:not(.hidden) { display:grid; grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr); gap:18px; align-items:start; }
+        #view-questions>div { margin:0!important; }
+        .mq-form-card,.mq-library-card { background:linear-gradient(150deg,#241e2a,#18151e)!important; border:1px solid #4d3d50!important; border-radius:18px!important; box-shadow:0 15px 32px #0003!important; padding:22px!important; min-width:0; }
+        .mq-form-card h3,.mq-library-card h3 { color:#ebc687!important; font-weight:800; font-size:18px!important; letter-spacing:-.02em; }
+        .mq-form-card label { color:#cfc2d5!important; font-size:11px!important; }
+        #new-q-answers-container { grid-template-columns:minmax(0,1fr)!important; }
+        #new-q-answers-container>div { background:#211b29!important; border:1px solid #46384e!important; padding:8px!important; }
+        #view-questions input,#view-finale input { border:1px solid #54435b!important; background:#121017!important; color:#f7f1f5!important; border-radius:8px!important; min-width:0; outline:none; padding:8px 10px!important; font-size:13px!important; }
+        #view-questions input:focus,#view-finale input:focus { border-color:#c49c64!important; box-shadow:0 0 0 2px #c49c641f; }
+        .mq-form-card input[type=number] { width:74px!important; flex-shrink:0; }
+        .mq-library-card table { min-width:460px; }
+        .mq-library-card thead { background:#15121b!important; color:#cbbacb!important; font-size:10px!important; }
+        .mq-library-card td { border-color:#3a3042!important; padding:12px 8px!important; font-size:12px; overflow-wrap:anywhere; }
+        .mq-library-card th { padding:11px 8px!important; }
+        .mq-library-card td button { white-space:nowrap; margin:2px 0; }
+        .mq-library-card td button[class~="bg-amber-500"] { background:#e1b977!important; color:#25190c!important; }
+        .mq-library-card .divide-y>tr { border-color:#3a3042!important; }
+        /* Finale */
+        .mq-finale-shell { border:1px solid #816441!important; background:radial-gradient(ellipse at 4% 5%,#503c3b75,transparent 50%),linear-gradient(150deg,#251d2c,#18141d)!important; border-radius:22px!important; box-shadow:0 20px 60px #0004!important; padding:clamp(18px,3vw,34px)!important; }
+        .mq-finale-shell>div { margin-top:0!important; }
+        .mq-finale-head h2 { font-size:clamp(32px,4vw,58px)!important; font-weight:850; color:#f7f1eb!important; text-transform:none!important; letter-spacing:-.05em; line-height:1.05; }
+        .mq-finale-head h2 em { font-family:Georgia,serif; font-weight:400; color:var(--mq-gold); }
+        .mq-finale-head p { color:#ccbcd5!important; font-size:clamp(12px,1.2vw,17px)!important; margin-top:10px!important; line-height:1.5; }
+        .mq-finale-clock { margin:15px 0!important; }
+        .mq-timer-ring { --time-pct:100%; width:clamp(144px,18vw,220px)!important; height:clamp(144px,18vw,220px)!important; border:0!important; border-radius:50%!important; position:relative; background:conic-gradient(#f2cc8b var(--time-pct),#4a384e 0)!important; flex-direction:column; gap:2px; box-shadow:0 0 38px #ebbb7033!important; }
+        .mq-timer-ring::before { content:''; position:absolute; inset:8px; border-radius:50%; background:radial-gradient(ellipse at 50% 0,#322434,#17131e); border:1px solid #6c5266; }
+        .mq-timer-ring.mq-timer-urgent { background:conic-gradient(#f08a91 var(--time-pct),#4a384e 0)!important; }
+        #final-timer { position:relative; z-index:1; color:#f3d197!important; font-size:clamp(62px,8vw,112px)!important; font-family:'Teko','Montserrat',sans-serif; line-height:.85; font-variant-numeric:tabular-nums; }
+        .mq-timer-unit { position:relative; z-index:1; font-size:10px; letter-spacing:.15em; color:#c9b9ce; font-weight:800; }
+        .mq-finale-answers { max-width:none!important; width:100%; min-width:0; border:1px solid #5a4655!important; background:#1b1622!important; padding:clamp(12px,2vw,22px)!important; border-radius:15px!important; overflow-x:auto; }
+        .mq-final-grid-head,.mq-final-row { grid-template-columns:minmax(32px,.42fr) minmax(0,2fr) minmax(0,2fr) minmax(37px,.5fr)!important; gap:8px!important; }
+        .mq-final-grid-head>div,.mq-final-row>div { grid-column:auto!important; min-width:0; }
+        .mq-final-grid-head { font-size:11px!important; color:#dcbc83!important; border-color:#4b3a4b!important; }
+        .mq-final-row { background:#262031!important; border:1px solid #47384e!important; padding:8px!important; min-height:54px; }
+        .mq-final-row>div:nth-child(2),.mq-final-row>div:nth-child(3) { min-width:0; overflow:hidden; gap:6px; }
+        .mq-final-row>div:nth-child(2)>span:first-child,.mq-final-row>div:nth-child(3)>span:first-child { white-space:normal; overflow-wrap:anywhere; font-size:clamp(12px,1.2vw,18px); font-weight:700; }
+        .mq-final-row>div:nth-child(2)>span:nth-child(2),.mq-final-row>div:nth-child(3)>span:nth-child(2) { white-space:nowrap; flex-shrink:0; color:#f4d39a!important; }
+        .mq-final-row>div:nth-child(2),.mq-final-row>div:nth-child(3) { background:#1c1724!important; border-color:#513c56!important; border-radius:8px!important; }
+        .mq-final-row input[type=number] { flex:0 0 60px; width:60px!important; padding:7px 3px!important; }
+        .mq-final-row input[type=text] { flex:1; min-width:0; padding:7px!important; }
+        .mq-final-row button { min-width:32px; border:1px solid #625068!important; border-radius:7px!important; background:#382b40; color:#f9e3b4; font-weight:700; }
+        .mq-final-row button[class~="bg-emerald-600"] { background:#365744!important; color:#cbf0d4!important; border-color:#60886a!important; }
+        #final-total-score-tv { color:#efcb8b!important; font-size:clamp(30px,3.8vw,50px)!important; line-height:1; white-space:nowrap; }
+        .mq-progress { height:8px; background:#3b303f; border-radius:8px; overflow:hidden; border:1px solid #554455; }
+        .mq-progress>div { width:0; height:100%; border-radius:8px; background:linear-gradient(90deg,#c59b5e,#f5d99e); transition:width .25s ease; }
+        #final-controls-regie button { border-radius:9px!important; min-height:40px; box-shadow:none!important; border:1px solid #63516a; }
+        body:not(.mq-host) #final-controls-regie { display:none!important; }
+        body:not(.mq-host) .mq-final-row>div:nth-child(2),body:not(.mq-host) .mq-final-row>div:nth-child(3) { padding:10px!important; }
+        body:not(.mq-host) .mq-final-row { min-height:62px; }
+        @media(min-width:1050px) { body:not(.mq-host) .mq-finale-shell { display:grid; grid-template-columns:minmax(235px,.6fr) minmax(0,1.55fr); grid-template-rows:auto 1fr; gap:16px 27px; align-items:center; }
+        body:not(.mq-host) .mq-finale-head { grid-column:1; grid-row:1; align-self:end; }
+        body:not(.mq-host) .mq-finale-clock { grid-column:1; grid-row:2; align-self:start; }
+        body:not(.mq-host) .mq-finale-answers { grid-column:2; grid-row:1 / 3; } }
+        /* Finitions */
+        #buzzer-banner-card { border:1px solid #e4c891!important; border-radius:15px!important; color:#fff8ea!important; box-shadow:0 16px 40px #0007!important; }
+        #buzzer-banner-card[class~="bg-blue-600"] { background:linear-gradient(110deg,#304b62,#294253)!important; border-color:#a0d4ee!important; }
+        #buzzer-banner-card[class~="bg-red-600"] { background:linear-gradient(110deg,#714565,#503046)!important; border-color:#efb9e0!important; }
+        footer { background:#15121b!important; border-color:#392e40!important; color:#9d90a6!important; padding:12px 24px!important; }
+        button:focus-visible, a:focus-visible, input:focus-visible { outline:2px solid #e8c384!important; outline-offset:3px; }
+        @media(max-width:1180px) { .mq-host .mq-header-inner{gap:9px;} .mq-host .mq-host-tabs{order:3; flex-basis:100%; justify-content:center;} #view-questions:not(.hidden){grid-template-columns:1fr;} .mq-host #view-plateau:not(.hidden){grid-template-columns:minmax(290px,.78fr) minmax(0,1.22fr);} }
+        @media(max-width:850px) { .mq-header-inner { justify-content:center!important; } .mq-header-brand{margin-right:auto;} .mq-header-actions{justify-content:flex-end;} .mq-host #view-plateau:not(.hidden){grid-template-columns:1fr;} .mq-host #regie-control-panel>div:nth-child(3){grid-template-columns:repeat(2,minmax(0,1fr))!important;} .mq-host #regie-control-panel>div:nth-child(2)>div:nth-child(2){grid-template-columns:repeat(4,minmax(0,1fr))!important;} .mq-host .mq-arena{max-width:100%;} .mq-final-row,.mq-final-grid-head{min-width:420px;} .mq-host .mq-final-row,.mq-host .mq-final-grid-head{min-width:660px;} .mq-finale-answers{max-width:100%!important;} }
+        @media(max-width:540px) { .mq-header{padding:10px 12px;} .mq-header-inner{justify-content:flex-start!important;gap:8px;} .mq-header-logo{width:37px;height:37px;} .mq-header-actions{width:100%;justify-content:flex-start;gap:5px;} .mq-header-actions button,.mq-header-actions a{padding:7px 9px!important;min-height:33px;font-size:10px;} #game-title-display{font-size:17px;} #main-container{padding:14px 12px;} .mq-arena{gap:12px;} .mq-scorebar{gap:5px;} #card-team-a,#card-team-b,.mq-bank-card{padding:9px 5px!important;border-radius:12px!important;gap:4px!important;} #score-team-a,#score-team-b,#round-bank{font-size:42px!important;} #team-a-name-display,#team-b-name-display{font-size:10px!important;letter-spacing:0;} .mq-round-pill{padding:4px 5px!important;font-size:9px!important;letter-spacing:0!important;} #multiplier-badge{font-size:9px!important;margin-left:2px!important;padding:1px 3px!important;} #card-team-a button,#card-team-b button{font-size:9px!important;min-height:30px!important;padding:5px!important;} .mq-bank-value>div:first-child{font-size:8px!important;letter-spacing:0;} .mq-question{padding:14px!important;} #question-text{font-size:20px!important;} .mq-answer{height:61px;} .mq-answer-index{width:36px;height:36px;min-width:36px;font-size:25px;} .mq-answer-points{min-width:48px;font-size:25px!important;} .mq-answer-text{font-size:17px;} .mq-answer .card-front,.mq-answer .card-back{padding:9px 11px!important;} .mq-host #regie-control-panel>div:nth-child(3){grid-template-columns:1fr!important;} .mq-host #regie-control-panel>div:nth-child(2)>div:nth-child(2){grid-template-columns:repeat(2,minmax(0,1fr))!important;} .mq-host .mq-host-tabs{justify-content:flex-start;} .mq-host-tabs button{font-size:11px!important;min-height:31px;} .mq-form-card,.mq-library-card{padding:15px!important;} .mq-finale-shell{padding:14px!important;} .mq-finale-answers{padding:10px!important;} .mq-final-row,.mq-final-grid-head{min-width:335px;} .mq-host .mq-final-row,.mq-host .mq-final-grid-head{min-width:600px;} footer{padding:12px!important;} }
+        @media(max-height:780px) and (min-width:900px) { body:not(.mq-host) #main-container{padding-top:18px;padding-bottom:18px;} body:not(.mq-host) .mq-arena{gap:11px;} body:not(.mq-host) #card-team-a,body:not(.mq-host) #card-team-b,body:not(.mq-host) .mq-bank-card{padding:12px!important;} body:not(.mq-host) #score-team-a,body:not(.mq-host) #score-team-b,body:not(.mq-host) #round-bank{font-size:64px!important;} body:not(.mq-host) .mq-answer{height:69px;} body:not(.mq-host) .mq-question{padding:16px!important;} body:not(.mq-host) .mq-finale-shell{padding:20px!important;} body:not(.mq-host) .mq-final-row{min-height:48px;} }
+        @media(prefers-reduced-motion:reduce){.card-inner,.mq-progress>div{transition:none!important;} .strike-anim,#buzzer-banner-card{animation:none!important;}}
+
     </style>
 </head>
 <body class="h-full tv-background text-slate-100 flex flex-col justify-between overflow-x-hidden">
 
     <!-- HEADER -->
-    <header class="bg-slate-900/80 border-b border-amber-500/30 px-4 py-3 backdrop-blur-md sticky top-0 z-40">
-        <div class="max-w-7xl mx-auto flex flex-wrap justify-between items-center gap-4">
-            <div class="flex items-center gap-3">
-                <div class="w-10 h-10 rounded-full bg-gradient-to-tr from-amber-600 via-yellow-400 to-amber-200 flex items-center justify-center text-slate-950 font-black text-2xl shadow-lg shadow-amber-500/20">
-                    <i class="fa-solid fa-trophy text-lg"></i>
-                </div>
+    <header class="mq-header bg-slate-900/80 border-b border-amber-500/30 px-4 py-3 backdrop-blur-md sticky top-0 z-40">
+        <div class="mq-header-inner max-w-7xl mx-auto flex flex-wrap justify-between items-center gap-4">
+            <div class="mq-header-brand flex items-center gap-3">
+                <img class="mq-header-logo" src="https://djice022-hub.github.io/dj-ice/logo.webp" alt="Logo DJ ICE">
                 <div>
                     <h1 onclick="renameGameTitle()" id="game-title-display" class="text-2xl font-black tracking-wider uppercase bg-gradient-to-r from-amber-200 via-yellow-400 to-amber-500 bg-clip-text text-transparent leading-none gold-glow cursor-pointer hover:opacity-80 transition" title="Cliquer pour modifier">
                         Le Master Quiz <i class="fa-solid fa-pen text-xs opacity-40 ml-1 text-amber-300"></i>
@@ -163,9 +330,9 @@
             </div>
 
             <!-- Boutons d'Action Animateur -->
-            <div class="flex items-center gap-2">
+            <div class="mq-header-actions flex items-center gap-2">
                 <a href="../" class="p-2 px-3 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-semibold text-slate-300" title="Retour au Game Center"><i class="fa-solid fa-arrow-left mr-1"></i> Game Center</a>
-                <button id="btn-open-regie" onclick="openHostWindow()" class="p-2 px-3 rounded-lg bg-gradient-to-r from-amber-500 to-yellow-500 hover:from-amber-400 hover:to-yellow-400 text-slate-950 font-extrabold text-xs flex items-center gap-2 shadow-lg transition active:scale-95">
+                <button id="btn-open-regie" aria-label="Régie Animateur (2nd Écran)" onclick="openHostWindow()" class="p-2 px-3 rounded-lg bg-gradient-to-r from-amber-500 to-yellow-500 hover:from-amber-400 hover:to-yellow-400 text-slate-950 font-extrabold text-xs flex items-center gap-2 shadow-lg transition active:scale-95">
                     <i class="fa-solid fa-window-restore text-slate-950"></i>
                     <span class="hidden md:inline">🎙️ Régie Animateur (2nd Écran)</span>
                 </button>
@@ -173,7 +340,7 @@
                 <button id="quiz-fullscreen" onclick="toggleQuizFullscreen()" title="Plein écran" aria-label="Activer le plein écran" class="p-2 px-3 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-semibold text-slate-300"><i class="fa-solid fa-expand"></i><span class="hidden sm:inline ml-1">Plein écran</span></button>
                 <div class="h-6 w-px bg-slate-800 mx-1"></div>
 
-                <button onclick="toggleSoundtrack()" id="bgm-btn" class="p-2 px-3 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-semibold flex items-center gap-2 text-slate-300 transition">
+                <button onclick="toggleSoundtrack()" id="bgm-btn" aria-label="Activer ou couper les effets sonores" class="p-2 px-3 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-semibold flex items-center gap-2 text-slate-300 transition">
                     <i class="fa-solid fa-music text-amber-400" id="bgm-icon"></i> <span id="bgm-text" class="hidden sm:inline">Effets ON</span>
                 </button>
             </div>
@@ -300,8 +467,9 @@
                 </div>
             </div>
 
+            <div class="mq-arena">
             <!-- Barre Supérieure: Scores & Cagnotte -->
-            <div class="grid grid-cols-12 gap-4 items-center">
+            <div class="mq-scorebar grid grid-cols-12 gap-4 items-center">
                 <!-- Équipe A -->
                 <div id="card-team-a" class="col-span-4 md:col-span-3 bg-slate-900/90 border-2 border-blue-500/50 rounded-2xl p-3 md:p-4 text-center shadow-xl relative overflow-hidden transition-all duration-300">
                     <div class="absolute top-0 left-0 w-full h-1 bg-blue-500"></div>
@@ -315,13 +483,13 @@
                 </div>
 
                 <!-- Cagnotte Centrale -->
-                <div class="col-span-4 md:col-span-6 text-center space-y-2">
-                    <div class="inline-block px-4 py-1 rounded-full bg-amber-500/10 border border-amber-500/40 text-amber-400 font-bold text-xs uppercase tracking-widest">
+                <div class="mq-bank-card col-span-4 md:col-span-6 text-center space-y-2">
+                    <div class="mq-round-pill inline-block px-4 py-1 rounded-full bg-amber-500/10 border border-amber-500/40 text-amber-400 font-bold text-xs uppercase tracking-widest">
                         <span id="round-title-display">Manche 1</span> 
                         <span id="multiplier-badge" class="ml-1 bg-amber-500 text-slate-950 px-2 py-0.5 rounded text-xs font-black">x1</span>
                     </div>
                     
-                    <div class="bg-slate-950/90 border-4 border-amber-500 rounded-2xl p-3 max-w-xs mx-auto shadow-2xl shadow-amber-500/20 relative">
+                    <div class="mq-bank-value bg-slate-950/90 border-4 border-amber-500 rounded-2xl p-3 max-w-xs mx-auto shadow-2xl shadow-amber-500/20 relative">
                         <div class="text-[10px] font-bold text-amber-400/80 tracking-widest uppercase">Cagnotte Manche</div>
                         <div class="text-4xl md:text-6xl font-black font-teko text-amber-400 gold-glow leading-none" id="round-bank">0</div>
                     </div>
@@ -341,7 +509,7 @@
             </div>
 
             <!-- Intitulé Question -->
-            <div class="bg-gradient-to-r from-slate-900 via-slate-800 to-slate-900 border border-slate-700/80 rounded-2xl p-4 md:p-5 text-center shadow-xl relative">
+            <div class="mq-question bg-gradient-to-r from-slate-900 via-slate-800 to-slate-900 border border-slate-700/80 rounded-2xl p-4 md:p-5 text-center shadow-xl relative">
                 <div class="text-xs text-amber-400 font-extrabold uppercase tracking-widest mb-1" id="question-category">
                     Sondage auprès des joueurs
                 </div>
@@ -356,7 +524,7 @@
             </div>
 
             <!-- Affichage des Fautes (Strikes 1-2-3) -->
-            <div class="flex justify-center items-center gap-4 py-2">
+            <div class="mq-faults flex justify-center items-center gap-4 py-2">
                 <div class="text-xs font-bold text-slate-400 uppercase tracking-widest mr-2">Fautes :</div>
                 <div id="strike-container" class="flex gap-3">
                     <div class="strike-box w-12 h-12 md:w-14 md:h-14 bg-slate-900 border-2 border-slate-800 rounded-xl flex items-center justify-center text-2xl font-black text-slate-600 font-teko">1</div>
@@ -365,12 +533,13 @@
                 </div>
             </div>
 
+            </div>
         </div>
 
         <!-- VUE 2: BANQUE DE QUESTIONS (Régie Animateur) -->
         <div id="view-questions" class="hidden space-y-6">
             <!-- Formulaire de Création / Modification de Question -->
-            <div class="bg-slate-900/90 border border-amber-500/40 rounded-2xl p-5 shadow-2xl space-y-4">
+            <div class="mq-form-card bg-slate-900/90 border border-amber-500/40 rounded-2xl p-5 shadow-2xl space-y-4">
                 <div class="flex justify-between items-center">
                     <h3 id="form-title" class="text-lg font-bold text-amber-400 flex items-center gap-2">
                         <i class="fa-solid fa-plus-circle"></i> Créer une nouvelle question
@@ -381,7 +550,7 @@
                 </div>
                 
                 <div>
-                    <label class="block text-xs font-bold text-slate-400 uppercase mb-1">Intitulé de la question</label>
+                    <label for="new-q-title" class="block text-xs font-bold text-slate-400 uppercase mb-1">Intitulé de la question</label>
                     <input type="text" id="new-q-title" placeholder="Ex: Que fait-on au réveil ?" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-2 text-sm text-white focus:outline-none focus:border-amber-500">
                 </div>
 
@@ -410,7 +579,7 @@
             </div>
 
             <!-- Liste des Questions -->
-            <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-5 shadow-2xl space-y-4">
+            <div class="mq-library-card bg-slate-900/90 border border-slate-800 rounded-2xl p-5 shadow-2xl space-y-4">
                 <div class="flex justify-between items-center border-b border-slate-800 pb-3">
                     <h3 class="text-lg font-bold text-amber-400 flex items-center gap-2">
                         <i class="fa-solid fa-folder-open"></i> Liste des Questions Disponibles
@@ -438,34 +607,33 @@
 
         <!-- VUE 3: LA MANCHE FINALE (Régie Animateur & TV Synchronisé) -->
         <div id="view-finale" class="hidden space-y-6">
-            <div class="bg-slate-900/90 border-2 border-amber-500/80 rounded-3xl p-6 shadow-2xl space-y-6 text-center relative overflow-hidden">
-                <div class="space-y-1">
-                    <span class="px-3 py-1 rounded-full bg-red-500/20 text-red-400 border border-red-500/40 text-xs font-black tracking-widest uppercase">Épreuve Ultime</span>
-                    <h2 class="text-3xl font-black text-amber-400 gold-glow uppercase">La Manche Finale (Face au Chrono)</h2>
+            <div class="mq-finale-shell bg-slate-900/90 border-2 border-amber-500/80 rounded-3xl p-6 shadow-2xl space-y-6 text-center relative overflow-hidden">
+                <div class="mq-finale-head space-y-1">
+                    <h2 class="text-3xl font-black text-amber-400 gold-glow uppercase">La grande <em>finale.</em></h2>
                     <p class="text-xs text-slate-400">Objectif : Cumuler 200 Points en 20 Secondes !</p>
                 </div>
 
                 <!-- Chronomètre & Contrôles -->
-                <div class="flex flex-col items-center justify-center my-4 gap-3">
-                    <div class="w-28 h-28 rounded-full bg-slate-950 border-4 border-amber-500 flex items-center justify-center shadow-xl shadow-amber-500/20">
-                        <span id="final-timer" class="text-5xl font-black font-mono-tech text-amber-400">20</span>
+                <div class="mq-finale-clock flex flex-col items-center justify-center my-4 gap-3">
+                    <div id="mq-timer-ring" class="mq-timer-ring w-28 h-28 rounded-full bg-slate-950 border-4 border-amber-500 flex items-center justify-center shadow-xl shadow-amber-500/20">
+                        <span id="final-timer" class="text-5xl font-black font-mono-tech text-amber-400">20</span><span class="mq-timer-unit">SECONDES</span>
                     </div>
-                    <div id="final-controls-regie" class="flex gap-2">
+                    <div id="final-controls-regie" class="flex flex-wrap justify-center gap-2">
                         <button onclick="startFinalTimer()" class="px-4 py-2 bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs uppercase rounded-lg shadow">
-                            <i class="fa-solid fa-play mr-1"></i> Start
+                            <i class="fa-solid fa-play mr-1"></i> Démarrer
                         </button>
                         <button onclick="pauseFinalTimer()" class="px-4 py-2 bg-amber-600 hover:bg-amber-500 text-white font-bold text-xs uppercase rounded-lg shadow">
                             <i class="fa-solid fa-pause mr-1"></i> Pause
                         </button>
                         <button onclick="resetFinalTimer()" class="px-4 py-2 bg-slate-800 hover:bg-slate-700 text-slate-300 font-bold text-xs uppercase rounded-lg shadow">
-                            <i class="fa-solid fa-rotate-left mr-1"></i> Reset (20s)
+                            <i class="fa-solid fa-rotate-left mr-1"></i> Réinitialiser (20s)
                         </button>
                     </div>
                 </div>
 
                 <!-- Saisie / Affichage des 5 Questions de la Finale -->
-                <div class="max-w-4xl mx-auto bg-slate-950 rounded-2xl p-5 border border-slate-800 space-y-4 text-left">
-                    <div class="grid grid-cols-12 gap-2 border-b border-slate-800 pb-2 text-xs font-bold uppercase tracking-wider text-amber-400 text-center">
+                <div class="mq-finale-answers max-w-4xl mx-auto bg-slate-950 rounded-2xl p-5 border border-slate-800 space-y-4 text-left">
+                    <div class="mq-final-grid-head grid grid-cols-12 gap-2 border-b border-slate-800 pb-2 text-xs font-bold uppercase tracking-wider text-amber-400 text-center">
                         <div class="col-span-1">N°</div>
                         <div class="col-span-5">Candidat 1</div>
                         <div class="col-span-5">Candidat 2</div>
@@ -480,6 +648,7 @@
                         <span class="text-sm font-bold text-slate-300">TOTAL CUMULÉ FINALE :</span>
                         <span id="final-total-score-tv" class="text-3xl md:text-5xl font-black font-teko text-amber-400 gold-glow">0 / 200 PTS</span>
                     </div>
+                    <div class="mq-progress" id="mq-final-progress" role="progressbar" aria-label="Objectif de la finale : 200 points" aria-valuemin="0" aria-valuemax="200" aria-valuenow="0"><div></div></div>
                 </div>
             </div>
         </div>
@@ -503,7 +672,7 @@
 
     <!-- LOGIQUE JAVASCRIPT COMPLET -->
     <script>
-        const broadcast = new BroadcastChannel('djice_master_quiz_v1');
+        const broadcast = new BroadcastChannel('djice_master_quiz_v3');
         let isHostWindow = window.location.hash === '#host-window';
 
         let audioCtx = null;
@@ -722,13 +891,19 @@
         }
 
         /* --- MANCHE FINALE (CHRONO & TABLEAU) --- */
+        function updateFinalTimerDisplay() {
+            const seconds = Math.max(0, Math.min(20, Number(gameState.finalTimer) || 0));
+            document.getElementById('final-timer').textContent = seconds;
+            document.getElementById('mq-timer-ring').style.setProperty('--time-pct', (seconds * 5) + '%');
+            document.getElementById('mq-timer-ring').classList.toggle('mq-timer-urgent', seconds <= 5);
+        }
         function startFinalTimer() {
             if (timerInterval) return;
             initAudioContext();
             timerInterval = setInterval(() => {
                 if (gameState.finalTimer > 0) {
                     gameState.finalTimer--;
-                    document.getElementById('final-timer').textContent = gameState.finalTimer;
+                    updateFinalTimerDisplay();
                     syncState();
                 } else {
                     pauseFinalTimer();
@@ -778,7 +953,7 @@
                 if (row.c2Rev) total += parseInt(row.c2Pts) || 0;
 
                 const div = document.createElement('div');
-                div.className = "grid grid-cols-12 gap-2 items-center bg-slate-900/60 p-2 rounded-xl border border-slate-800";
+                div.className = "mq-final-row grid grid-cols-12 gap-2 items-center bg-slate-900/60 p-2 rounded-xl border border-slate-800";
 
                 if (isHostWindow) {
                     div.innerHTML = `
@@ -832,6 +1007,10 @@
             });
 
             document.getElementById('final-total-score-tv').textContent = `${total} / 200 PTS`;
+            const progress = Math.max(0, Math.min(200, total));
+            const progressEl = document.getElementById("mq-final-progress");
+            progressEl.setAttribute("aria-valuenow", String(progress));
+            progressEl.firstElementChild.style.width = (progress / 2) + "%";
         }
 
         /* --- FONCTIONS DE MODIFICATION & GESTION DES QUESTIONS --- */
@@ -986,8 +1165,10 @@
             grid.innerHTML = '';
 
             gameState.currentQuestion.answers.forEach((ans, index) => {
-                const card = document.createElement('div');
-                card.className = "h-16 card-perspective cursor-pointer";
+                const card = document.createElement('button');
+                card.type = 'button';
+                card.className = "mq-answer card-perspective cursor-pointer";
+                card.setAttribute('aria-label', ans.revealed ? 'Réponse ' + (index + 1) + ' : ' + ans.text + ', ' + ans.points * gameState.multiplier + ' points' : 'Révéler la réponse ' + (index + 1));
                 card.onclick = () => revealAnswer(index);
 
                 const displayedPoints = ans.points * gameState.multiplier;
@@ -995,12 +1176,13 @@
                 card.innerHTML = `
                     <div class="card-inner ${ans.revealed ? 'is-flipped' : ''}">
                         <div class="card-front px-4 flex justify-between items-center font-bold text-lg text-blue-200">
-                            <span>${index + 1}</span>
-                            <i class="fa-solid fa-star text-xs opacity-40"></i>
+                            <span class="mq-answer-index">${index + 1}</span>
+                            <span class="mq-answer-mask" aria-hidden="true"></span>
+                            <i class="fa-solid fa-lock text-xs opacity-40" aria-hidden="true"></i>
                         </div>
                         <div class="card-back px-4 flex justify-between items-center font-bold text-lg text-amber-100">
-                            <span class="truncate">${escapeHTML(ans.text)}</span>
-                            <span class="bg-amber-950/60 px-3 py-1 rounded border border-amber-400/40 font-teko text-2xl text-amber-300">${displayedPoints}</span>
+                            <span class="mq-answer-text">${ans.revealed ? escapeHTML(ans.text) : ''}</span>
+                            <span class="mq-answer-points bg-amber-950/60 px-3 py-1 rounded border border-amber-400/40 font-teko text-2xl text-amber-300">${ans.revealed ? displayedPoints + ' <small>PTS</small>' : ''}</span>
                         </div>
                     </div>
                 `;
@@ -1094,7 +1276,7 @@
             const multBadge = document.getElementById('multiplier-badge');
             multBadge.textContent = `x${gameState.multiplier}`;
 
-            document.getElementById('final-timer').textContent = gameState.finalTimer;
+            updateFinalTimerDisplay();
 
             [1, 2, 3, 4].forEach(m => {
                 const btn = document.getElementById(`btn-round-${m}`);
@@ -1160,6 +1342,7 @@
             setTimeout(() => banner.classList.add('opacity-0'), 2500);
         }
 
+        document.body.classList.toggle('mq-host', isHostWindow);
         checkHostWindowMode();
         updateUI();
         broadcast.postMessage({kind:'request-state', fromHost:isHostWindow});
