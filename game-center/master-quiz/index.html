@@ -293,6 +293,15 @@
         @media(max-height:780px) and (min-width:900px) { body:not(.mq-host) #main-container{padding-top:18px;padding-bottom:18px;} body:not(.mq-host) .mq-arena{gap:11px;} body:not(.mq-host) #card-team-a,body:not(.mq-host) #card-team-b,body:not(.mq-host) .mq-bank-card{padding:12px!important;} body:not(.mq-host) #score-team-a,body:not(.mq-host) #score-team-b,body:not(.mq-host) #round-bank{font-size:64px!important;} body:not(.mq-host) .mq-answer{height:69px;} body:not(.mq-host) .mq-question{padding:16px!important;} body:not(.mq-host) .mq-finale-shell{padding:20px!important;} body:not(.mq-host) .mq-final-row{min-height:48px;} }
         @media(prefers-reduced-motion:reduce){.card-inner,.mq-progress>div{transition:none!important;} .strike-anim,#buzzer-banner-card{animation:none!important;}}
 
+        /* Dans l'écran public du Game Center, aucune commande animateur */
+        body.mq-projection .mq-header-actions a,
+        body.mq-projection #btn-open-regie,
+        body.mq-projection #mq-open-public,
+        body.mq-projection #bgm-btn,
+        body.mq-projection .mq-header-actions>div { display:none!important; }
+        body.mq-projection footer { display:none!important; }
+        body.mq-projection .mq-header { position:relative; }
+        body.mq-projection .mq-header-brand { pointer-events:none; }
     </style>
 </head>
 <body class="h-full tv-background text-slate-100 flex flex-col justify-between overflow-x-hidden">
@@ -331,12 +340,13 @@
 
             <!-- Boutons d'Action Animateur -->
             <div class="mq-header-actions flex items-center gap-2">
-                <a href="../" class="p-2 px-3 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-semibold text-slate-300" title="Retour au Game Center"><i class="fa-solid fa-arrow-left mr-1"></i> Game Center</a>
+                <a id="mq-return-game-center" href="../" class="p-2 px-3 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-semibold text-slate-300" title="Retour au Game Center"><i class="fa-solid fa-arrow-left mr-1"></i> Game Center</a>
                 <button id="btn-open-regie" aria-label="Régie Animateur (2nd Écran)" onclick="openHostWindow()" class="p-2 px-3 rounded-lg bg-gradient-to-r from-amber-500 to-yellow-500 hover:from-amber-400 hover:to-yellow-400 text-slate-950 font-extrabold text-xs flex items-center gap-2 shadow-lg transition active:scale-95">
                     <i class="fa-solid fa-window-restore text-slate-950"></i>
                     <span class="hidden md:inline">🎙️ Régie Animateur (2nd Écran)</span>
                 </button>
 
+                <button id="mq-open-public" onclick="openQuizPublicScreen()" aria-label="Écran public" class="hidden p-2 px-3 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-semibold text-slate-300"><i class="fa-solid fa-display mr-1"></i> Écran public</button>
                 <button id="quiz-fullscreen" onclick="toggleQuizFullscreen()" title="Plein écran" aria-label="Activer le plein écran" class="p-2 px-3 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-semibold text-slate-300"><i class="fa-solid fa-expand"></i><span class="hidden sm:inline ml-1">Plein écran</span></button>
                 <div class="h-6 w-px bg-slate-800 mx-1"></div>
 
@@ -672,7 +682,9 @@
 
     <!-- LOGIQUE JAVASCRIPT COMPLET -->
     <script>
-        const broadcast = new BroadcastChannel('djice_master_quiz_v3');
+        const broadcast = new BroadcastChannel('djice_master_quiz_v4');
+        const isProjection = new URLSearchParams(location.search).get('projection') === '1';
+        const fromGameCenter = new URLSearchParams(location.search).get('from') === 'game-center';
         let isHostWindow = window.location.hash === '#host-window';
 
         let audioCtx = null;
@@ -825,8 +837,35 @@
 
         let timerInterval = null;
 
+        function publishGameCenterMode(mode) {
+            let state = {};
+            let stored = false;
+            try {
+                const previous = JSON.parse(localStorage.getItem('djice-game-center-v1'));
+                if (previous && typeof previous === 'object' && !Array.isArray(previous)) state = previous;
+            } catch (e) {}
+            state.mode = mode;
+            try { localStorage.setItem('djice-game-center-v1', JSON.stringify(state)); stored = true; } catch (e) {}
+            try {
+                const channel = new BroadcastChannel('djice-game-center-v1');
+                channel.postMessage(state); channel.close();
+            } catch (e) {}
+            return stored;
+        }
+
+        function openQuizPublicScreen() {
+            const saved = publishGameCenterMode('master-quiz');
+            const url = new URL('../', location.href);
+            url.searchParams.set('ecran','1');
+            if (!saved) url.searchParams.set('jeu','master-quiz');
+            const screen = window.open(url.href,'djice-game-center-public');
+            if (screen) { try { screen.opener = null; screen.focus(); } catch(e) {} }
+            else alert("Le navigateur a bloqué l'ouverture de l’écran public. Autorise les fenêtres de ce site.");
+        }
+
         function openHostWindow() {
-            const url = new URL(location.href); url.hash = 'host-window';
+            const url = new URL(location.href);
+            url.searchParams.delete('projection'); url.hash = 'host-window';
             window.open(url.href, 'MasterQuizRegie', 'width=1200,height=800');
         }
 
@@ -836,6 +875,7 @@
                 document.getElementById('host-tabs-container').classList.remove('hidden');
                 document.getElementById('host-tabs-container').classList.add('flex');
                 document.getElementById('btn-open-regie').classList.add('hidden');
+                document.getElementById('mq-open-public').classList.remove('hidden');
                 document.getElementById('regie-control-panel').classList.remove('hidden');
             }
         }
@@ -1343,6 +1383,16 @@
         }
 
         document.body.classList.toggle('mq-host', isHostWindow);
+        document.body.classList.toggle('mq-projection', isProjection && !isHostWindow);
+        document.getElementById('mq-return-game-center').addEventListener('click', () => {
+            if (isHostWindow) {
+                try {
+                    const data = JSON.parse(localStorage.getItem('djice-game-center-v1'));
+                    if (fromGameCenter || data?.mode === 'master-quiz') publishGameCenterMode('home');
+                } catch(e) { if (fromGameCenter) publishGameCenterMode('home'); }
+            }
+        });
+        if (isHostWindow && fromGameCenter) publishGameCenterMode('master-quiz');
         checkHostWindowMode();
         updateUI();
         broadcast.postMessage({kind:'request-state', fromHost:isHostWindow});
