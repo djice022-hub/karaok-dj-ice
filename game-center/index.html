@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DJ ICE Game Center</title>
+<meta name="description" content="Les animations et jeux de soirée DJ ICE.">
+<meta name="theme-color" content="#101014">
+<link rel="icon" href="https://djice022-hub.github.io/dj-ice/logo.webp">
+<link rel="stylesheet" href="game-center.css?v=1">
+<script defer src="game-center.js?v=1"></script>
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="./" aria-label="DJ ICE Game Center"><img src="https://djice022-hub.github.io/dj-ice/logo.webp" alt="Logo DJ ICE"><span><strong>DJ ICE</strong><small>GAME CENTER</small></span></a>
+  <nav class="navigation" aria-label="Navigation">
+    <button class="nav-button active" data-page="home">Mes jeux</button>
+    <button class="nav-button" data-page="scores">Scores</button>
+  </nav>
+  <div class="top-actions">
+    <button id="open-display" class="button secondary" type="button"><span class="screen-icon" aria-hidden="true"></span> Écran public</button>
+    <button id="fullscreen" class="button secondary fullscreen-button" type="button" aria-label="Activer le plein écran"><span aria-hidden="true" class="expand-icon">⛶</span><span class="fs-label">Plein écran</span></button>
+  </div>
+</header>
+<main id="main">
+<section id="home-panel" class="page">
+  <div class="hero">
+    <div class="hero-content">
+      <div class="hero-kicker"><span class="gold-dot"></span> ANIMATIONS DJ ICE</div>
+      <h1>Place au <em>jeu.</em></h1>
+      <p>Un seul espace pour faire jouer, chanter et vibrer tes invités.</p>
+      <form class="event-form" id="event-form"><label for="event-name">Nom de l'événement</label><div class="event-input"><input id="event-name" maxlength="60" placeholder="Soirée DJ ICE" required><button class="button primary" type="submit">Enregistrer</button></div></form>
+      <div class="local-info"><span class="online-dot"></span> Session enregistrée sur cet appareil</div>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <div class="art-glow"></div><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+      <div class="disc disc-back"></div><div class="disc disc-front"><div class="disc-ring"><div class="disc-center"><img src="https://djice022-hub.github.io/dj-ice/logo.webp" alt=""></div></div></div>
+      <div class="spark s1"></div><div class="spark s2"></div><div class="spark s3"></div><div class="spark s4"></div>
+      <div class="eq"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    </div>
+  </div>
+  <section class="library" aria-labelledby="games-title">
+    <div class="section-title"><h2 id="games-title">Mes animations</h2><span>Prêtes à lancer</span></div>
+    <div class="cards">
+      <article class="game-card">
+        <div class="card-art karaoke-art" aria-hidden="true"><div class="art-light"></div><div class="microphone"><div class="mic-head"></div><div class="mic-stem"></div></div><div class="music-note n1">♪</div><div class="music-note n2">♫</div><div class="art-grid"></div></div>
+        <div class="card-content"><p class="category">CHANT · EN LIGNE</p><h3>Karaoké</h3><p>Inscriptions des chanteurs et gestion de la file d'attente.</p><a class="button primary card-button" href="https://djice022-hub.github.io/karaok-dj-ice/" target="_blank" rel="noopener">Ouvrir le karaoké <span aria-hidden="true">↗</span></a></div>
+      </article>
+      <article class="game-card">
+        <div class="card-art wheel-art" aria-hidden="true"><div class="mini-wheel"><div></div></div><div class="mini-pointer"></div><div class="art-grid"></div></div>
+        <div class="card-content"><p class="category">DÉFIS · SUR PLACE</p><h3>Roue des défis</h3><p>Personnalise tes défis et laisse le hasard animer la soirée.</p><button class="button primary card-button" data-page="wheel">Lancer la roue <span aria-hidden="true">→</span></button></div>
+      </article>
+      <article class="game-card">
+        <div class="card-art score-art" aria-hidden="true"><div class="podium"><div><b>2</b></div><div><b>1</b><span>✦</span></div><div><b>3</b></div></div><div class="art-grid"></div></div>
+        <div class="card-content"><p class="category">ÉQUIPES · CLASSEMENT</p><h3>Tableau des scores</h3><p>Attribue les points aux équipes et affiche leur classement.</p><button class="button primary card-button" data-page="scores">Ouvrir les scores <span aria-hidden="true">→</span></button></div>
+      </article>
+    </div>
+  </section>
+  <section class="future" aria-labelledby="future-title">
+    <div class="section-title"><h2 id="future-title">Prochains jeux</h2></div>
+    <div class="future-grid">
+      <article><span class="future-icon">?</span><div><h3>Master Quiz</h3><p>Questions et chronomètre</p></div><small>À venir</small></article>
+      <article><span class="future-icon">♫</span><div><h3>Blind Test</h3><p>Reconnaissance musicale</p></div><small>À venir</small></article>
+      <article><span class="future-icon">▦</span><div><h3>Bingo musical</h3><p>Grilles à compléter</p></div><small>À venir</small></article>
+      <article><span class="future-icon">♡</span><div><h3>Quiz des mariés</h3><p>Questions sur le couple</p></div><small>À venir</small></article>
+    </div>
+  </section>
+</section>
+<section id="wheel-panel" class="page" hidden>
+  <div class="game-heading"><div><button class="back-link" data-page="home">← Retour aux jeux</button><h1>Roue des <em>défis.</em></h1><p>Fais tourner la roue pour choisir un défi au hasard.</p></div></div>
+  <div class="game-layout">
+    <div class="panel stage wheel-stage">
+      <div class="wheel-wrap"><div class="wheel-pointer" aria-hidden="true"></div><div id="wheel-disc" class="wheel-disc"><div id="wheel-labels"></div><div class="wheel-hub">ICE</div></div></div>
+      <div id="wheel-result" class="wheel-result" role="status" aria-live="polite">À qui le tour ?</div>
+      <button id="spin" class="button primary large">Faire tourner la roue</button>
+    </div>
+    <aside class="panel game-settings"><h2>Personnaliser les défis</h2><p>Entre de 2 à 12 défis, un par ligne. Chaque défi a la même chance de sortir.</p><form id="wheel-form"><label for="challenge-input">Liste des défis</label><textarea id="challenge-input" rows="10" maxlength="750" required></textarea><div class="form-actions"><button class="button primary" type="submit">Enregistrer les défis</button><button type="button" id="default-challenges" class="button secondary">Liste par défaut</button></div><p id="wheel-form-status" class="form-status" role="status"></p></form></aside>
+  </div>
+</section>
+<section id="scores-panel" class="page" hidden>
+  <div class="game-heading"><div><button class="back-link" data-page="home">← Retour aux jeux</button><h1>Le <em>classement.</em></h1><p>Garde le score de tous tes jeux et défis d'équipe.</p></div><button id="reset-scores" class="button secondary">Remettre à zéro</button></div>
+  <div class="game-layout scores-layout"><div class="panel stage score-stage"><h2>Classement des équipes</h2><div id="leaderboard" class="leaderboard"></div></div>
+    <aside class="panel game-settings"><h2>Gérer les équipes</h2><form id="team-form"><label for="team-name">Nom de l'équipe</label><div class="event-input"><input id="team-name" maxlength="35" placeholder="Table 1" required><button class="button primary" type="submit">Ajouter</button></div><p id="team-status" role="status" class="form-status"></p></form><div id="team-controls" class="team-controls"></div></aside></div>
+</section>
+<section id="welcome-panel" class="page display-welcome" hidden><img src="https://djice022-hub.github.io/dj-ice/logo.webp" alt="DJ ICE"><h1 id="display-event">Soirée DJ ICE</h1><p>Les jeux vont bientôt commencer !</p></section>
+</main>
+<footer><span>DJ ICE · Game Center</span><span>Roue et scores : sauvegarde locale · Écran public sur le même navigateur</span></footer>
+<div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+<noscript><p class="noscript">Active JavaScript pour utiliser les animations.</p></noscript>
+</body></html>
