@@ -814,6 +814,29 @@
             document.getElementById('bgm-btn').setAttribute('aria-pressed', String(effectsEnabled));
         }
 
+        // DJ ICE — pack de 20 questions, barèmes de jeu fictifs (100 points par question).
+        const djiceQuestions20261230 = [
+            {"id":2026123001,"title":"Citez une chose qu'on trouve dans un réfrigérateur.","answers":[{"text":"Lait","points":30,"revealed":false},{"text":"Fromage","points":25,"revealed":false},{"text":"Œufs","points":18,"revealed":false},{"text":"Yaourts","points":12,"revealed":false},{"text":"Beurre","points":9,"revealed":false},{"text":"Charcuterie","points":6,"revealed":false}]},
+            {"id":2026123002,"title":"Citez une excuse pour arriver en retard.","answers":[{"text":"Embouteillages","points":35,"revealed":false},{"text":"Panne de réveil","points":25,"revealed":false},{"text":"Panne de voiture","points":15,"revealed":false},{"text":"Transports en retard","points":12,"revealed":false},{"text":"Oubli de l'heure","points":8,"revealed":false},{"text":"Enfants","points":5,"revealed":false}]},
+            {"id":2026123003,"title":"Citez quelque chose qu'on emporte à la plage.","answers":[{"text":"Serviette","points":30,"revealed":false},{"text":"Maillot de bain","points":24,"revealed":false},{"text":"Crème solaire","points":20,"revealed":false},{"text":"Parasol","points":12,"revealed":false},{"text":"Lunettes de soleil","points":9,"revealed":false},{"text":"Bouteille d'eau","points":5,"revealed":false}]},
+            {"id":2026123004,"title":"Citez un animal que les gens ont peur de croiser.","answers":[{"text":"Serpent","points":32,"revealed":false},{"text":"Araignée","points":28,"revealed":false},{"text":"Lion","points":15,"revealed":false},{"text":"Requin","points":12,"revealed":false},{"text":"Crocodile","points":8,"revealed":false},{"text":"Rat","points":5,"revealed":false}]},
+            {"id":2026123005,"title":"Citez une chose indispensable pour réussir une soirée.","answers":[{"text":"Musique","points":35,"revealed":false},{"text":"Ambiance","points":25,"revealed":false},{"text":"Invités","points":15,"revealed":false},{"text":"Boissons","points":12,"revealed":false},{"text":"Repas","points":8,"revealed":false},{"text":"Lumières","points":5,"revealed":false}]},
+            {"id":2026123006,"title":"Citez une chose qu'on fait avant de dormir.","answers":[{"text":"Se brosser les dents","points":30,"revealed":false},{"text":"Regarder son téléphone","points":25,"revealed":false},{"text":"Mettre son pyjama","points":18,"revealed":false},{"text":"Regarder la télévision","points":12,"revealed":false},{"text":"Lire","points":9,"revealed":false},{"text":"Mettre son réveil","points":6,"revealed":false}]},
+            {"id":2026123007,"title":"Citez un aliment qu'on mange avec les doigts.","answers":[{"text":"Frites","points":30,"revealed":false},{"text":"Pizza","points":25,"revealed":false},{"text":"Sandwich","points":18,"revealed":false},{"text":"Chips","points":13,"revealed":false},{"text":"Hamburger","points":8,"revealed":false},{"text":"Poulet","points":6,"revealed":false}]},
+            {"id":2026123008,"title":"Citez quelque chose qu'on peut perdre facilement.","answers":[{"text":"Clés","points":35,"revealed":false},{"text":"Téléphone","points":25,"revealed":false},{"text":"Portefeuille","points":18,"revealed":false},{"text":"Lunettes","points":12,"revealed":false},{"text":"Bijoux","points":6,"revealed":false},{"text":"Télécommande","points":4,"revealed":false}]},
+            {"id":2026123009,"title":"Citez un cadeau qu'on offre pour un anniversaire.","answers":[{"text":"Argent","points":30,"revealed":false},{"text":"Parfum","points":23,"revealed":false},{"text":"Vêtements","points":18,"revealed":false},{"text":"Chocolats","points":12,"revealed":false},{"text":"Bijoux","points":10,"revealed":false},{"text":"Fleurs","points":7,"revealed":false}]},
+            {"id":2026123010,"title":"Citez une chose qu'on trouve dans une voiture.","answers":[{"text":"Volant","points":30,"revealed":false},{"text":"Sièges","points":25,"revealed":false},{"text":"Autoradio","points":18,"revealed":false},{"text":"Ceinture","points":12,"revealed":false},{"text":"Rétroviseur","points":9,"revealed":false},{"text":"Levier de vitesses","points":6,"revealed":false}]},
+            {"id":2026123011,"title":"Citez quelque chose qui peut gâcher des vacances.","answers":[{"text":"Mauvais temps","points":35,"revealed":false},{"text":"Maladie","points":22,"revealed":false},{"text":"Panne de voiture","points":16,"revealed":false},{"text":"Vol ou perte de bagages","points":12,"revealed":false},{"text":"Retard de transport","points":9,"revealed":false},{"text":"Dispute","points":6,"revealed":false}]},
+            {"id":2026123012,"title":"Citez une activité que l'on fait à un mariage.","answers":[{"text":"Danser","points":32,"revealed":false},{"text":"Manger","points":24,"revealed":false},{"text":"Prendre des photos","points":18,"revealed":false},{"text":"Porter un toast","points":12,"revealed":false},{"text":"Lancer le bouquet","points":9,"revealed":false},{"text":"Faire des jeux","points":5,"revealed":false}]},
+            {"id":2026123013,"title":"Citez un métier où l'on porte un uniforme.","answers":[{"text":"Policier","points":32,"revealed":false},{"text":"Pompier","points":25,"revealed":false},{"text":"Militaire","points":20,"revealed":false},{"text":"Infirmier","points":11,"revealed":false},{"text":"Pilote","points":7,"revealed":false},{"text":"Agent de sécurité","points":5,"revealed":false}]},
+            {"id":2026123014,"title":"Citez une chose qui fait beaucoup de bruit.","answers":[{"text":"Avion","points":28,"revealed":false},{"text":"Moto","points":24,"revealed":false},{"text":"Orage","points":19,"revealed":false},{"text":"Enceintes","points":14,"revealed":false},{"text":"Feu d'artifice","points":9,"revealed":false},{"text":"Aspirateur","points":6,"revealed":false}]},
+            {"id":2026123015,"title":"Citez quelque chose qu'on trouve dans une salle de bain.","answers":[{"text":"Douche","points":30,"revealed":false},{"text":"Lavabo","points":25,"revealed":false},{"text":"Miroir","points":18,"revealed":false},{"text":"Brosse à dents","points":13,"revealed":false},{"text":"Serviette","points":8,"revealed":false},{"text":"Savon","points":6,"revealed":false}]},
+            {"id":2026123016,"title":"Citez une boisson servie lors d'une fête.","answers":[{"text":"Champagne","points":30,"revealed":false},{"text":"Coca-Cola","points":25,"revealed":false},{"text":"Bière","points":18,"revealed":false},{"text":"Jus de fruits","points":12,"revealed":false},{"text":"Eau","points":9,"revealed":false},{"text":"Cocktail","points":6,"revealed":false}]},
+            {"id":2026123017,"title":"Citez une chose qu'on fait quand il pleut.","answers":[{"text":"Sortir un parapluie","points":32,"revealed":false},{"text":"Rester chez soi","points":25,"revealed":false},{"text":"Regarder un film","points":18,"revealed":false},{"text":"Mettre un manteau","points":12,"revealed":false},{"text":"Jouer","points":8,"revealed":false},{"text":"Dormir","points":5,"revealed":false}]},
+            {"id":2026123018,"title":"Citez un objet qui fonctionne avec des piles.","answers":[{"text":"Télécommande","points":35,"revealed":false},{"text":"Jouet","points":22,"revealed":false},{"text":"Lampe torche","points":17,"revealed":false},{"text":"Horloge","points":13,"revealed":false},{"text":"Souris sans fil","points":8,"revealed":false},{"text":"Balance","points":5,"revealed":false}]},
+            {"id":2026123019,"title":"Citez quelque chose qu'un DJ utilise pendant une soirée.","answers":[{"text":"Platine","points":30,"revealed":false},{"text":"Casque","points":25,"revealed":false},{"text":"Enceintes","points":20,"revealed":false},{"text":"Ordinateur","points":12,"revealed":false},{"text":"Microphone","points":9,"revealed":false},{"text":"Jeux de lumière","points":4,"revealed":false}]},
+            {"id":2026123020,"title":"Citez une raison pour laquelle on applaudit.","answers":[{"text":"Spectacle","points":30,"revealed":false},{"text":"Fin d'une chanson","points":23,"revealed":false},{"text":"Victoire","points":18,"revealed":false},{"text":"Discours","points":13,"revealed":false},{"text":"Arrivée des mariés","points":10,"revealed":false},{"text":"Remise d'un prix","points":6,"revealed":false}]}
+        ];
         let defaultQuestions = [
             {
                 id: 1,
@@ -828,11 +851,26 @@
                 ]
             }
         ];
+        defaultQuestions.push(...djiceQuestions20261230);
 
+        // Migration unique : les banques déjà personnalisées gardent leurs propres questions,
+        // leurs modifications et leurs suppressions après l'installation du pack.
         let presetQuestions = defaultQuestions;
         try {
             const saved = JSON.parse(localStorage.getItem('master_quiz_questions'));
-            if (Array.isArray(saved) && saved.length && saved.every(q => q && typeof q.title === 'string' && Array.isArray(q.answers) && q.answers.length)) presetQuestions = saved;
+            const validSaved = Array.isArray(saved) && saved.length && saved.every(q => q && typeof q.title === 'string' && Array.isArray(q.answers) && q.answers.length);
+            if (validSaved) presetQuestions = saved;
+            const migrationKey = 'master_quiz_pack_20261230_installed';
+            if (!localStorage.getItem(migrationKey)) {
+                if (validSaved) {
+                    const titleKey = title => title.trim().toLocaleLowerCase('fr').replace(/[.!?]+$/, '').trim();
+                    const knownTitles = new Set(presetQuestions.map(q => titleKey(q.title)));
+                    const knownIds = new Set(presetQuestions.map(q => String(q.id)));
+                    presetQuestions = [...presetQuestions, ...djiceQuestions20261230.filter(q => !knownIds.has(String(q.id)) && !knownTitles.has(titleKey(q.title)))];
+                }
+                localStorage.setItem('master_quiz_questions', JSON.stringify(presetQuestions));
+                localStorage.setItem(migrationKey, '1');
+            }
         } catch (e) { console.warn('Banque locale non disponible.'); }
         const freshQuestion = q => ({ ...q, answers: q.answers.map(a => ({ text: String(a.text ?? ''), points: Number(a.points) || 0, revealed: false })) });
 
