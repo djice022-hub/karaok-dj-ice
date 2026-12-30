@@ -1,89 +1,121 @@
 'use strict';
-(()=> {
-  const KEY='djice-game-center-v1', MAX_TEAMS=12, MAX_POINTS=999999, SPIN_MS=3800;
-  const DEFAULTS=['Invente un pas de danse','Fais deviner un animal en le mimant','Cite trois villes en cinq secondes','Défi applaudissements','Fais une pose photo originale','Cite trois instruments de musique','Défi danse en duo','Fais rire ton équipe'];
-  const $=id=>document.getElementById(id);
-  const isPublic=new URLSearchParams(location.search).get('ecran')==='1';
-  const base=()=>({event:'Soirée DJ ICE',mode:'home',challenges:[...DEFAULTS],teams:[],rotation:0,spinEnd:0,chosen:''});
-  const validText=(s,max)=>typeof s==='string'?s.trim().slice(0,max):'';
-  function sanitize(raw){
-    const s=base();if(!raw||typeof raw!=='object')return s;
-    s.event=validText(raw.event,60)||s.event;if(['home','master-quiz','blind-test','karaoke','emoji','word'].includes(raw.mode))s.mode=raw.mode;
-    const c=Array.isArray(raw.challenges)?raw.challenges.map(v=>validText(v,60)).filter(Boolean).slice(0,12):[];
-    if(c.length>=2)s.challenges=c;
-    if(Array.isArray(raw.teams)){s.teams=raw.teams.filter(x=>x&&typeof x.id==='string'&&validText(x.name,35)).slice(0,MAX_TEAMS).map(x=>({id:x.id.slice(0,80),name:validText(x.name,35),points:Number.isFinite(x.points)?Math.max(0,Math.min(MAX_POINTS,Math.round(x.points))):0}));}
-    if(Number.isFinite(raw.rotation)&&raw.rotation>=0&&raw.rotation<1e8)s.rotation=raw.rotation;
-    if(Number.isFinite(raw.spinEnd)&&raw.spinEnd>=0&&raw.spinEnd<=Date.now()+SPIN_MS+500)s.spinEnd=raw.spinEnd;
-    if(s.challenges.includes(raw.chosen))s.chosen=raw.chosen;
-    return s;
-  }
-  let storageAvailable=true;
-  function read(){try{const raw=localStorage.getItem(KEY);return raw?sanitize(JSON.parse(raw)):base();}catch(e){storageAvailable=false;return base();}}
-  try{const prior=JSON.parse(localStorage.getItem(KEY));if(prior&&['bingo','months','wheel','scores'].includes(prior.mode))localStorage.setItem(KEY,JSON.stringify({...prior,mode:'home'}));}catch{}
-  let state=read();
-  if(isPublic && new URLSearchParams(location.search).get('jeu')==='master-quiz')state.mode='master-quiz';
-  let toastTimer, lastPage='', lastEvent='';
-  let sync=null;
-  try{if(typeof BroadcastChannel==='function')sync=new BroadcastChannel('djice-game-center-v1');}catch{}
-  function announce(message){$('toast').hidden=false;$('toast').textContent=message;clearTimeout(toastTimer);toastTimer=setTimeout(()=>{$('toast').hidden=true},3500)}
-  function write(){
-    try{localStorage.setItem(KEY,JSON.stringify(state));}
-    catch(e){storageAvailable=false;announce('Sauvegarde locale indisponible : la session ne sera pas conservée après fermeture.');}
-    try{sync?.postMessage(state)}catch{}
-    render();
-  }
-  window.addEventListener('storage',e=>{if(e.key===KEY){state=read();render();}});
-  if(sync)sync.onmessage=e=>{state=sanitize(e.data);render()};
-  function page(id){if(isPublic)return;state.mode=id;write();window.scrollTo({top:0,behavior:'instant'});}
-  function render(){
-    const active=isPublic?(state.mode==='home'?'welcome':state.mode):(['master-quiz','blind-test','karaoke','emoji','word'].includes(state.mode)?'home':state.mode);
-    if(lastPage!==active){
-      for(const id of ['home','welcome','master-quiz','blind-test','karaoke','emoji','word']){const panel=$(id+'-panel');if(panel)panel.hidden=id!==active;}
-      const quizScreen=isPublic&&active==='master-quiz';
-      if(quizScreen){
-        location.replace(new URL('master-quiz/?projection=1&from=game-center&v=party1',location.href).href);
-        lastPage=active;return;
-      }
-      if(isPublic&&active==='blind-test'){
-        location.replace(new URL('blind-test/?projection=1&from=game-center&v=party1',location.href).href);
-        lastPage=active;return;
-      }
-      if(isPublic&&active==='karaoke'){
-        location.replace(new URL('../?projection=1&from=game-center&v=party1',location.href).href);
-        lastPage=active;return;
-      }
-      if(isPublic&&['emoji','word'].includes(active)){
-        location.replace(new URL('party-games/?game='+active+'&projection=1&from=game-center&v=party3',location.href).href);
-        lastPage=active;return;
-      }
-      lastPage=active;
-    }
-    document.querySelectorAll('.nav-button[data-page]').forEach(n=>{const on=n.dataset.page===(['master-quiz','blind-test','karaoke','emoji','word'].includes(state.mode)?'home':state.mode);n.classList.toggle('active',on);n.setAttribute('aria-current',on?'page':'false');});
-    if(lastEvent!==state.event){$('event-name').value=state.event;$('display-event').textContent=state.event;lastEvent=state.event;}
-  }
-  document.body.classList.toggle('public-mode',isPublic);
-  if(isPublic){document.title='Écran public | DJ ICE Game Center';document.querySelector('.brand').href='?ecran=1';}
-  else{
-    document.querySelectorAll('[data-page]').forEach(n=>n.addEventListener('click',()=>page(n.dataset.page)));
-    $('event-form').addEventListener('submit',e=>{e.preventDefault();const name=validText($('event-name').value,60);if(!name){announce('Indique le nom de l’événement.');return;}state.event=name;write();announce('Événement enregistré.');});
-    $('launch-master-quiz')?.addEventListener('click',()=>{
-      state.mode='master-quiz';
-      write();
-    });
-    $('launch-blind-test')?.addEventListener('click',()=>{
-      state.mode='blind-test';write();
-    });
-    for(const mode of ['emoji','word'])$('launch-'+mode)?.addEventListener('click',()=>{state.mode=mode;write();});
-    $('open-display').addEventListener('click',()=>{
-      const u=new URL(location.href);u.search='?ecran=1&v=trim2';u.hash='';
-      const opened=window.open(u.href,'djice-game-center-public');if(opened){try{opened.opener=null;opened.focus()}catch{}announce('Écran public ouvert. Place-le sur le vidéoprojecteur.');}else announce('Le navigateur a bloqué l’ouverture. Autorise les fenêtres de ce site.');
-    });
-  }
-  $('fullscreen').addEventListener('click',async()=>{
-    try{if(document.fullscreenElement)await document.exitFullscreen();else if(document.documentElement.requestFullscreen)await document.documentElement.requestFullscreen();else announce('Le plein écran n’est pas disponible sur cet appareil.');}
-    catch{announce('Plein écran non disponible. Tu peux aussi utiliser la touche F11.');}
-  });
-  document.addEventListener('fullscreenchange',()=>{const on=!!document.fullscreenElement;$('fullscreen').setAttribute('aria-label',on?'Quitter le plein écran':'Activer le plein écran');$('fullscreen').querySelector('.fs-label').textContent=on?'Quitter le plein écran':'Plein écran'});
-  render();
-  if(!storageAvailable&&!isPublic)announce('Le stockage local est bloqué ou illisible. La session sera temporaire.');
+(()=>{
+ const KEY='djice-game-center-v1', PREF='djice-game-center-control-v8', TEAMS='djice-game-center-teams-v8';
+ const $=id=>document.getElementById(id), q=new URLSearchParams(location.search), isPublic=q.get('ecran')==='1';
+ const games={
+  karaoke:{name:'Karaoké',host:'../?regie=1',public:'../?projection=1'},
+  'master-quiz':{name:'Master Quiz',host:'master-quiz/#host-window',public:'master-quiz/?projection=1'},
+  'blind-test':{name:'Blind Test',host:'blind-test/#host-window',public:'blind-test/?projection=1'},
+  emoji:{name:'Quiz des emojis',host:'party-games/?game=emoji',public:'party-games/?game=emoji&projection=1'},
+  word:{name:'Le Mot mystère',host:'party-games/?game=word',public:'party-games/?game=word&projection=1'}
+ };
+ const validGame=key=>Object.prototype.hasOwnProperty.call(games,key);
+ const clean=(v,max=60)=>typeof v==='string'?v.trim().slice(0,max):'';
+ let storageOK=true, toastTimer, active=null, publicGame=null, publicWindow=null, audioCtx=null;
+ function read(key,fallback){try{return JSON.parse(localStorage.getItem(key))??fallback}catch{storageOK=false;return fallback}}
+ function save(key,data){try{localStorage.setItem(key,JSON.stringify(data));return true}catch{storageOK=false;return false}}
+ function normalize(value){const s=value&&typeof value==='object'&&!Array.isArray(value)?value:{};return {...s,event:clean(s.event)||'Soirée DJ ICE',mode:validGame(s.mode)?s.mode:'home',waiting:clean(s.waiting,140)||'Les jeux vont bientôt commencer !'}}
+ let state=normalize(read(KEY,{})), prefs=read(PREF,{});
+ if(!prefs||typeof prefs!=='object')prefs={};
+ let bus=null;try{bus=new BroadcastChannel(KEY)}catch{}
+ function notify(message){$('toast').hidden=false;$('toast').textContent=message;clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').hidden=true,4200)}
+ function publish(patch){state=normalize({...normalize(read(KEY,state)),...patch});if(!save(KEY,state)&&!isPublic)notify('Stockage local indisponible : la reprise des parties peut être impossible.');try{bus?.postMessage(state)}catch{}render()}
+ function receive(raw){state=normalize(raw);render()}
+ if(bus)bus.onmessage=e=>receive(e.data);
+ addEventListener('storage',e=>{if(e.key===KEY)receive(read(KEY,{}))});
+ function gameUrl(key,which,tab){const u=new URL(games[key][which],location.href);u.searchParams.set('from','game-center');u.searchParams.set('gcFrame','1');u.searchParams.set('v','regie8');if(tab)u.searchParams.set('gcTab',tab);return u.href}
+ function render(){
+   if(isPublic){
+     $('display-event').textContent=state.event;$('waiting-text').textContent=state.waiting;
+     const key=validGame(state.mode)?state.mode:null;
+     $('welcome-panel').hidden=!!key;$('public-frame').hidden=!key;
+     if(publicGame!==key){publicGame=key;if(key){$('public-frame').src=gameUrl(key,'public');$('public-frame').title='Écran public – '+games[key].name}else $('public-frame').src='about:blank';}
+     document.body.classList.toggle('live-public',!!key);
+     return;
+   }
+   if(document.activeElement!==$('event-name'))$('event-name').value=state.event;
+   $('waiting-message').value=state.waiting;
+   $('live-label').textContent=validGame(state.mode)?games[state.mode].name:'Écran d’attente';
+   $('home-panel').hidden=!!active;$('control-panel').hidden=!active;
+   $('resume-game').hidden=!validGame(prefs.lastGame);
+   $('resume-game').textContent=validGame(prefs.lastGame)?'Reprendre · '+games[prefs.lastGame].name:'Reprendre';
+   $('broadcast-game').disabled=!active||state.mode===active;
+   for(const b of document.querySelectorAll('[data-switch]')){const on=b.dataset.switch===active;b.classList.toggle('active',on);b.setAttribute('aria-pressed',String(on))}
+   $('game-select').value=active||'';
+ }
+ function openPublic(){
+   if(publicWindow&&!publicWindow.closed){try{publicWindow.focus();notify('Écran public déjà ouvert.');return}catch{}}
+   const u=new URL('./',location.href);u.search='?ecran=1&v=regie8';publicWindow=window.open(u.href,'djice-game-center-public');
+   if(publicWindow){try{publicWindow.focus()}catch{}notify('Écran public ouvert. Place-le sur le vidéoprojecteur.')}
+   else notify('Autorise les fenêtres de ce site dans le navigateur.');
+ }
+ function launch(key,tab=''){
+   if(!validGame(key))return;
+   if(active===key&&!tab){publish({mode:key});return}
+   active=key;prefs.lastGame=key;save(PREF,prefs);
+   $('active-title').textContent=games[key].name;$('host-frame').title='Régie – '+games[key].name;
+   $('host-frame').src=gameUrl(key,'host',tab);
+   publish({mode:key});window.scrollTo(0,0);
+ }
+ function goHome(){active=null;$('host-frame').src='about:blank';publish({mode:'home'});window.scrollTo(0,0)}
+ function showWaiting(){publish({mode:'home'});notify('Écran d’attente affiché. La régie reste ouverte.')}
+ function showActive(){if(active){publish({mode:active});notify('Jeu affiché sur l’écran public.')}}
+ // Bridge for the existing, same-origin game controls, without opening new projections.
+ window.DJICEGameCenter=Object.freeze({openPublic,goHome,showActive,notify});
+ function onMessage(e){if(e.origin!==location.origin||e.source!==$('host-frame').contentWindow)return;if(e.data?.type==='djice-home')goHome()}
+ addEventListener('message',onMessage);
+ async function fullscreen(){try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch{notify('Utilise F11 pour le plein écran.')}}
+ $('fullscreen').onclick=fullscreen;
+ document.addEventListener('fullscreenchange',()=>{$('fullscreen').querySelector('.fs-label').textContent=document.fullscreenElement?'Quitter le plein écran':'Plein écran'});
+ document.body.classList.toggle('public-mode',isPublic);
+ if(isPublic){
+   document.title='Écran public | DJ ICE Game Center';document.querySelector('.brand').href='?ecran=1&v=regie8';render();return;
+ }
+ $('event-form').onsubmit=e=>{e.preventDefault();const name=clean($('event-name').value);if(name){publish({event:name});notify('Nom de l’événement enregistré.')}};
+ $('waiting-form').onsubmit=e=>{e.preventDefault();const text=clean($('waiting-message').value,140);if(!text)return;publish({waiting:text});notify('Message d’attente enregistré.')};
+ $('open-display').onclick=openPublic;$('show-waiting').onclick=showWaiting;$('broadcast-game').onclick=showActive;
+ $('home-nav').onclick=goHome;$('hub-brand').onclick=e=>{e.preventDefault();goHome()};
+ $('resume-game').onclick=()=>launch(prefs.lastGame);
+ $('game-select').onchange=e=>{if(e.target.value)launch(e.target.value)};
+ document.querySelectorAll('[data-switch]').forEach(b=>b.onclick=()=>launch(b.dataset.switch,b.dataset.prepare||''));
+ document.querySelectorAll('[data-launch]').forEach(a=>a.onclick=e=>{if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;e.preventDefault();launch(a.dataset.launch)});
+ function showDialog(id){const d=$(id);if(!d.open)d.showModal()}
+ document.querySelectorAll('[data-dialog]').forEach(b=>b.onclick=()=>{const id=b.dataset.dialog;const parentDialog=b.closest('dialog');if(parentDialog&&parentDialog.id!==id)parentDialog.close();if(id==='team-dialog')fillTeams();showDialog(id)});
+ document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>$(b.dataset.close).close());
+ document.querySelectorAll('[data-prepare]').forEach(b=>b.addEventListener('click',()=>$('questions-dialog').close()));
+ function fillTeams(){
+   const t=read(TEAMS,null), rows=Array.isArray(t?.teams)?t.teams:[{name:'Équipe A',color:'#87bfdc'},{name:'Équipe B',color:'#e0a0c9'}];
+   const parent=$('team-fields');parent.replaceChildren();
+   for(let i=0;i<2;i++){const row=document.createElement('label');row.className='team-field';const name=document.createElement('input'),color=document.createElement('input'),label=document.createElement('span');label.textContent='Équipe '+(i+1);name.id='team-name-'+i;name.maxLength=35;name.required=true;name.value=clean(rows[i]?.name,35)||'Équipe '+(i===0?'A':'B');name.setAttribute('aria-label','Nom de l’équipe '+(i+1));color.id='team-color-'+i;color.type='color';color.value=/^#[0-9a-f]{6}$/i.test(rows[i]?.color)?rows[i].color:(i===0?'#87bfdc':'#e0a0c9');color.setAttribute('aria-label','Couleur de l’équipe '+(i+1));row.append(label,name,color);parent.append(row)}
+ }
+ $('team-form').onsubmit=e=>{e.preventDefault();const teams=[0,1].map(i=>({name:clean($('team-name-'+i).value,35),color:$('team-color-'+i).value}));if(teams.some(t=>!t.name)||teams[0].name.toLowerCase()===teams[1].name.toLowerCase()){$('team-status').textContent='Deux noms différents sont nécessaires.';return}const prior=read(TEAMS,{});if(!save(TEAMS,{revision:Math.max(Date.now(),Number(prior?.revision||0)+1),teams})){$('team-status').textContent='Impossible d’enregistrer sur cet appareil.';return}$('team-dialog').close();notify('Équipes enregistrées. Les jeux les appliqueront à leur prochaine ouverture, sans remettre les points à zéro.')};
+ // Original one-shot cues, only played on the DJ device when explicitly pressed.
+ function tone(type){
+   if(!prefs.sound){notify('Active d’abord les effets sonores.');return}if(Number(prefs.volume)===0)return;
+   try{audioCtx ||= new (window.AudioContext||window.webkitAudioContext)();audioCtx.resume();const t=audioCtx.currentTime;
+   if(type==='applause'){const length=Math.floor(audioCtx.sampleRate*1.3),b=audioCtx.createBuffer(1,length,audioCtx.sampleRate),d=b.getChannelData(0);for(let i=0;i<length;i++){const k=i/audioCtx.sampleRate;d[i]=(Math.random()*2-1)*Math.pow(Math.max(0,Math.sin(k*57+Math.random()*2)),5)*(1-k/1.3)*.45}const src=audioCtx.createBufferSource(),filter=audioCtx.createBiquadFilter(),gain=audioCtx.createGain();src.buffer=b;filter.type='bandpass';filter.frequency.value=1800;filter.Q.value=.75;gain.gain.value=(prefs.volume??.35);src.connect(filter).connect(gain).connect(audioCtx.destination);src.start();return}
+   const shapes={buzzer:[[210,0,.26,'square']],error:[[140,0,.33,'triangle'],[88,.12,.27,'triangle']],correct:[[760,0,.17,'sine']],win:[[520,0,.15,'sine'],[660,.15,.15,'sine'],[880,.3,.28,'sine']]};
+   for(const [hz,offset,duration,wave] of shapes[type]||[]){const o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type=wave;o.frequency.value=hz;g.gain.setValueAtTime(.0001,t+offset);g.gain.exponentialRampToValueAtTime(Math.max(.001,(prefs.volume??.35)*.16),t+offset+.015);g.gain.exponentialRampToValueAtTime(.0001,t+offset+duration);o.connect(g).connect(audioCtx.destination);o.start(t+offset);o.stop(t+offset+duration+.01)}
+   }catch{notify('Sortie audio indisponible.')}
+ }
+ $('sound-enable').checked=prefs.sound===true;$('sound-volume').value=Math.round((prefs.volume??.35)*100);
+ $('sound-enable').onchange=e=>{prefs.sound=e.target.checked;save(PREF,prefs)};
+ $('sound-volume').oninput=e=>{prefs.volume=Number(e.target.value)/100;save(PREF,prefs)};
+ document.querySelectorAll('[data-sound]').forEach(b=>b.onclick=()=>tone(b.dataset.sound));
+ const offlineStatus=$('offline-status'),offlineBtn=$('offline-prepare');
+ function onlineStatus(){document.getElementById('network-status').textContent=navigator.onLine?'En ligne':'Hors connexion';document.getElementById('network-status').classList.toggle('offline',!navigator.onLine)}
+ addEventListener('online',onlineStatus);addEventListener('offline',onlineStatus);onlineStatus();
+ async function prepareOffline(){
+   if(!('serviceWorker' in navigator)||!('caches' in window)){offlineStatus.textContent='Ce navigateur ne permet pas la préparation hors connexion.';return}
+   offlineBtn.disabled=true;offlineStatus.textContent='Téléchargement des jeux et de leurs ressources…';
+   try{const reg=await navigator.serviceWorker.register('./sw.js?v=regie8');await navigator.serviceWorker.ready;const worker=reg.active||reg.waiting||reg.installing;if(!worker)throw Error('Service indisponible');
+     const result=await new Promise((resolve,reject)=>{const channel=new MessageChannel(),timer=setTimeout(()=>reject(Error('Délai dépassé')),90000);channel.port1.onmessage=e=>{clearTimeout(timer);channel.port1.close();resolve(e.data)};worker.postMessage({type:'prepare'},[channel.port2])});
+     if(!result.ok)throw Error('Ressources manquantes : '+result.failed.join(', '));
+     prefs.offlineReady=true;save(PREF,prefs);offlineStatus.textContent='Jeux préparés. Fais un essai sans Internet avant ta prestation. Le karaoké et le QR code nécessitent toujours Internet.';
+   }catch(err){prefs.offlineReady=false;save(PREF,prefs);offlineStatus.textContent='Préparation incomplète. Réessaie en ligne. '+err.message}
+   finally{offlineBtn.disabled=false}
+ }
+ offlineBtn.onclick=prepareOffline;if(prefs.offlineReady)offlineStatus.textContent='Préparation enregistrée sur ce navigateur. Tu peux la renouveler avant une soirée.';
+ function renderHealth(){if(!storageOK)notify('Stockage local bloqué. Les parties ne pourront pas être reprises.')}
+ render();renderHealth();
 })();
