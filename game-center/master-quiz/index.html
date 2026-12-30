@@ -359,7 +359,7 @@
 
             <!-- Boutons d'Action Animateur -->
             <div class="mq-header-actions flex items-center gap-2">
-                <a id="mq-return-game-center" href="../?v=stable2" class="p-2 px-3 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-semibold text-slate-300" title="Retour au Game Center"><i class="fa-solid fa-arrow-left mr-1"></i> Game Center</a>
+                <a id="mq-return-game-center" href="../?v=party1" class="p-2 px-3 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-semibold text-slate-300" title="Retour au Game Center"><i class="fa-solid fa-arrow-left mr-1"></i> Game Center</a>
                 <button id="btn-open-regie" aria-label="Régie Animateur (2nd Écran)" onclick="openHostWindow()" class="p-2 px-3 rounded-lg bg-gradient-to-r from-amber-500 to-yellow-500 hover:from-amber-400 hover:to-yellow-400 text-slate-950 font-extrabold text-xs flex items-center gap-2 shadow-lg transition active:scale-95">
                     <i class="fa-solid fa-window-restore text-slate-950"></i>
                     <span class="hidden md:inline">🎙️ Régie Animateur (2nd Écran)</span>
@@ -1406,9 +1406,9 @@
             }
         });
         function handleGameCenterMode(data) {
-            if (!isProjection || !fromGameCenter || !data || !['home','wheel','scores','blind-test','karaoke','bingo'].includes(data.mode)) return;
+            if (!isProjection || !fromGameCenter || !data || !['home','wheel','scores','blind-test','karaoke','bingo','months','emoji','word'].includes(data.mode)) return;
             const url = new URL('../',location.href);
-            url.searchParams.set('ecran','1'); url.searchParams.set('v',data.mode==='bingo'?'bingo1':data.mode==='karaoke'?'kara2':data.mode==='blind-test'?'blind1':'stable2');
+            url.searchParams.set('ecran','1'); url.searchParams.set('v','party1');
             location.replace(url.href);
         }
         // Double transport: même si BroadcastChannel est bloqué, le stockage local synchronise le plateau.
