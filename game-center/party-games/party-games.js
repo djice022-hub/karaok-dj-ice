@@ -2,7 +2,14 @@
 (()=>{
 const $=id=>document.getElementById(id);
 const query=new URLSearchParams(location.search);
-const modes=['months','emoji','word'],game=modes.includes(query.get('game'))?query.get('game'):'months',isPublic=query.get('projection')==='1',fromHub=query.get('from')==='game-center';
+if(query.get('game')==='months'){
+const retiredQuery=new URLSearchParams(location.search);
+const retiredPublic=retiredQuery.get('projection')==='1';
+try{const k='djice-game-center-v1',previous=JSON.parse(localStorage.getItem(k));if(previous&&['bingo','months'].includes(previous.mode)){const next={...previous,mode:'home'};localStorage.setItem(k,JSON.stringify(next));try{const c=new BroadcastChannel(k);c.postMessage(next);c.close();}catch{}}}catch{}
+location.replace(new URL('../?'+(retiredPublic?'ecran=1&':'')+'v=trim1',location.href).href);
+return;
+}
+const modes=['emoji','word'],game=modes.includes(query.get('game'))?query.get('game'):'emoji',isPublic=query.get('projection')==='1',fromHub=query.get('from')==='game-center';
 const HUB='djice-game-center-v1',STATE='djice-party-'+game+'-public-v1',PREF='djice-party-'+game+'-host-v1';
 const months=['Janvier','Février','Mars','Avril','Mai','Juin','Juillet','Août','Septembre','Octobre','Novembre','Décembre'];
 const defaultMonths=[
@@ -85,8 +92,8 @@ function maskedWord(word,guessed,revealed){return [...word].map(c=>{const f=fold
 function status(msg='',kind=''){$('status').textContent=msg;$('status').className='status '+kind;}
 function notify(id,msg='',kind=''){$(id).textContent=msg;$(id).className='status '+kind;}
 function hubMode(mode){const d=get(HUB)||{};const next={...d,event:s?.event||clean(d.event,60)||'Soirée DJ ICE',mode};save(HUB,next);send(hub,next);}
-function goBack(e){e?.preventDefault();hubMode('home');location.href='../?v=party1';}
-function exitPublic(d){if(!isPublic||!fromHub||!d||d.mode===game)return;if(['home','wheel','scores','master-quiz','blind-test','karaoke','bingo',...modes].includes(d.mode)){location.replace(new URL('../?ecran=1&v=party1',location.href).href);}}
+function goBack(e){e?.preventDefault();hubMode('home');location.href='../?v=trim1';}
+function exitPublic(d){if(!isPublic||!fromHub||!d||d.mode===game)return;if(['home','wheel','scores','master-quiz','blind-test','karaoke','bingo',...modes].includes(d.mode)){location.replace(new URL('../?ecran=1&v=trim1',location.href).href);}}
 function publish(){const data=publicData();storageOK=save(PREF,s)&&save(STATE,data);send(bus,{kind:'state',data});renderHost();if(!storageOK&&!bus)status('La sauvegarde locale est indisponible. Garde cette page ouverte.','error');}
 function setView(v){if(['welcome','rules','game','final'].includes(v)){s.view=v;publish();}}
 function shuffleArray(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
@@ -118,7 +125,7 @@ function fillSettings(){const rows=s.bank.map(x=>isMonths?x.slice(1).join(' | ')
 function parseBankText(){const rows=$('bank-input').value.split(/\r?\n/).map(x=>x.trim()).filter(Boolean).map(x=>x.split('|').map(v=>v.trim()));return parsedBank(isMonths?rows.map((x,i)=>x.length===2?[months[i],...x]:[]):rows);}
 function setTab(tab){selectedTab=tab;$('play-tab').hidden=tab!=='play';$('prepare-tab').hidden=tab!=='prepare';document.querySelectorAll('[data-tab]').forEach(x=>{x.classList.toggle('active',x.dataset.tab===tab);x.setAttribute('aria-pressed',String(x.dataset.tab===tab));});if(tab==='prepare'){fillSettings();notify('bank-status',lock()?'Recommence la partie pour modifier la liste.':'');notify('settings-status',lock()?'Recommence la partie pour modifier les réglages.':'');}}
 function fullscreen(){if(document.fullscreenElement)document.exitFullscreen?.();else document.documentElement.requestFullscreen?.().catch(()=>{});}
-function openPublic(){publish();hubMode(game);const u=new URL(location.href);u.search='?game='+game+'&projection=1&from=game-center&v=party1';u.hash='';const w=window.open(u.href,'djice-game-center-public');if(w){try{w.opener=null;w.focus();}catch{}status('Écran public ouvert. Place la fenêtre sur le vidéoprojecteur.','ok');}else status('Autorise les fenêtres de ce site dans le navigateur.','error');}
+function openPublic(){publish();hubMode(game);const u=new URL(location.href);u.search='?game='+game+'&projection=1&from=game-center&v=party3';u.hash='';const w=window.open(u.href,'djice-game-center-public');if(w){try{w.opener=null;w.focus();}catch{}status('Écran public ouvert. Place la fenêtre sur le vidéoprojecteur.','ok');}else status('Autorise les fenêtres de ce site dans le navigateur.','error');}
 function art(){const v=$('welcome-art');const grid=node('div','poster-'+cfg.art);if(isMonths){months.forEach((m,i)=>{const a=node('span');a.append(node('b','',String(i+1).padStart(2,'0')),node('small','',m==='Juin'?'Juin':m==='Juillet'?'Juil':m.slice(0,3)));grid.append(a);});}else if(isEmoji){['🎤','🧠','🎉','🔍'].forEach(x=>grid.append(node('span','',x)));}else ['M','?','T','?','I','C','E','?','★'].forEach(x=>grid.append(node('span','',x)));v.append(grid);}
 function initPublic(){document.title=cfg.title+' · Écran public DJ ICE';$('public').hidden=false;$('welcome-title').textContent=cfg.poster;$('welcome-desc').textContent=cfg.welcome;$('rules-game').textContent=cfg.title+' DJ ICE';$('rule-note').textContent=cfg.note;for(const [icon,title,desc] of cfg.rules){const card=node('article','rule'),copy=node('div');copy.append(node('h3','',title),node('p','',desc));card.append(node('span','rule-icon',icon),copy);$('rule-grid').append(card);}art();$('public-full').onclick=fullscreen;renderPublic(true);if(fromHub)exitPublic(get(HUB));if(bus){bus.onmessage=e=>{if(e.data?.kind==='state')acceptPublic(e.data.data);};send(bus,{kind:'request'});}if(hub)hub.onmessage=e=>exitPublic(e.data);window.addEventListener('storage',e=>{if(e.key===STATE)acceptPublic(get(STATE));if(e.key===HUB)exitPublic(get(HUB));});setInterval(()=>{if(!bus){acceptPublic(get(STATE));if(fromHub)exitPublic(get(HUB));}tickPublic();},160);}
 function acceptPublic(d){if(!d||d.game!==game||!Number.isFinite(d.stamp)||d.stamp<(pub.stamp||0))return;pub=d;renderPublic();}
