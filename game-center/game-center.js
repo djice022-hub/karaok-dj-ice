@@ -11,7 +11,7 @@
   const validText=(s,max)=>typeof s==='string'?s.trim().slice(0,max):'';
   function sanitize(raw){
     const s=base();if(!raw||typeof raw!=='object')return s;
-    s.event=validText(raw.event,60)||s.event;if(['home','wheel','scores','master-quiz','blind-test','karaoke','bingo','months','emoji','word'].includes(raw.mode))s.mode=raw.mode;
+    s.event=validText(raw.event,60)||s.event;if(['home','wheel','scores','master-quiz','blind-test','karaoke','emoji','word'].includes(raw.mode))s.mode=raw.mode;
     const c=Array.isArray(raw.challenges)?raw.challenges.map(v=>validText(v,60)).filter(Boolean).slice(0,12):[];
     if(c.length>=2)s.challenges=c;
     if(Array.isArray(raw.teams)){s.teams=raw.teams.filter(x=>x&&typeof x.id==='string'&&validText(x.name,35)).slice(0,MAX_TEAMS).map(x=>({id:x.id.slice(0,80),name:validText(x.name,35),points:Number.isFinite(x.points)?Math.max(0,Math.min(MAX_POINTS,Math.round(x.points))):0}));}
@@ -22,6 +22,7 @@
   }
   let storageAvailable=true;
   function read(){try{const raw=localStorage.getItem(KEY);return raw?sanitize(JSON.parse(raw)):base();}catch(e){storageAvailable=false;return base();}}
+  try{const prior=JSON.parse(localStorage.getItem(KEY));if(prior&&['bingo','months'].includes(prior.mode))localStorage.setItem(KEY,JSON.stringify({...prior,mode:'home'}));}catch{}
   let state=read();
   if(isPublic && new URLSearchParams(location.search).get('jeu')==='master-quiz')state.mode='master-quiz';
   let toastTimer, spinTimer, lastPage='', lastNames='', lastEvent='', lastRotation=null, lastTeams='';
@@ -82,9 +83,9 @@
     $('reset-scores').disabled=!state.teams.some(t=>t.points>0);
   }
   function render(){
-    const active=isPublic?(state.mode==='home'?'welcome':state.mode):(['master-quiz','blind-test','karaoke','bingo','months','emoji','word'].includes(state.mode)?'home':state.mode);
+    const active=isPublic?(state.mode==='home'?'welcome':state.mode):(['master-quiz','blind-test','karaoke','emoji','word'].includes(state.mode)?'home':state.mode);
     if(lastPage!==active){
-      for(const id of ['home','wheel','scores','welcome','master-quiz','blind-test','karaoke','bingo','months','emoji','word']){const panel=$(id+'-panel');if(panel)panel.hidden=id!==active;}
+      for(const id of ['home','wheel','scores','welcome','master-quiz','blind-test','karaoke','emoji','word']){const panel=$(id+'-panel');if(panel)panel.hidden=id!==active;}
       const quizScreen=isPublic&&active==='master-quiz';
       if(quizScreen){
         location.replace(new URL('master-quiz/?projection=1&from=game-center&v=party1',location.href).href);
@@ -98,17 +99,13 @@
         location.replace(new URL('../?projection=1&from=game-center&v=party1',location.href).href);
         lastPage=active;return;
       }
-      if(isPublic&&active==='bingo'){
-        location.replace(new URL('bingo-musical/?projection=1&from=game-center&v=party1',location.href).href);
-        lastPage=active;return;
-      }
-      if(isPublic&&['months','emoji','word'].includes(active)){
-        location.replace(new URL('party-games/?game='+active+'&projection=1&from=game-center&v=party1',location.href).href);
+      if(isPublic&&['emoji','word'].includes(active)){
+        location.replace(new URL('party-games/?game='+active+'&projection=1&from=game-center&v=party3',location.href).href);
         lastPage=active;return;
       }
       lastPage=active;
     }
-    document.querySelectorAll('.nav-button[data-page]').forEach(n=>{const on=n.dataset.page===(['master-quiz','blind-test','karaoke','bingo','months','emoji','word'].includes(state.mode)?'home':state.mode);n.classList.toggle('active',on);n.setAttribute('aria-current',on?'page':'false');});
+    document.querySelectorAll('.nav-button[data-page]').forEach(n=>{const on=n.dataset.page===(['master-quiz','blind-test','karaoke','emoji','word'].includes(state.mode)?'home':state.mode);n.classList.toggle('active',on);n.setAttribute('aria-current',on?'page':'false');});
     if(lastEvent!==state.event){$('event-name').value=state.event;$('display-event').textContent=state.event;lastEvent=state.event;}
     renderWheel();renderTeams();
   }
@@ -135,10 +132,9 @@
     $('launch-blind-test')?.addEventListener('click',()=>{
       state.mode='blind-test';write();
     });
-    $('launch-bingo')?.addEventListener('click',()=>{state.mode='bingo';write();});
-    for(const mode of ['months','emoji','word'])$('launch-'+mode)?.addEventListener('click',()=>{state.mode=mode;write();});
+    for(const mode of ['emoji','word'])$('launch-'+mode)?.addEventListener('click',()=>{state.mode=mode;write();});
     $('open-display').addEventListener('click',()=>{
-      const u=new URL(location.href);u.search='?ecran=1&v=party1';u.hash='';
+      const u=new URL(location.href);u.search='?ecran=1&v=trim1';u.hash='';
       const opened=window.open(u.href,'djice-game-center-public');if(opened){try{opened.opener=null;opened.focus()}catch{}announce('Écran public ouvert. Place-le sur le vidéoprojecteur.');}else announce('Le navigateur a bloqué l’ouverture. Autorise les fenêtres de ce site.');
     });
     $('spin').addEventListener('click',startSpin);
