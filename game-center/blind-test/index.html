@@ -10,7 +10,7 @@
 </style></head>
 <body>
 <div id="host" hidden>
-<header class="top"><a href="../?v=blind1" id="back-hub" class="brand"><img src="https://djice022-hub.github.io/dj-ice/logo.webp" alt="Logo DJ ICE"><span><strong>DJ ICE</strong><small>BLIND TEST · RÉGIE</small></span></a><div class="actions"><a href="../?v=blind1" class="btn" id="back-button">← Game Center</a><button type="button" class="btn" id="open-public">Écran public</button><button type="button" class="btn" id="host-fs" aria-label="Activer le plein écran">⛶ Plein écran</button></div></header>
+<header class="top"><a href="../?v=party1" id="back-hub" class="brand"><img src="https://djice022-hub.github.io/dj-ice/logo.webp" alt="Logo DJ ICE"><span><strong>DJ ICE</strong><small>BLIND TEST · RÉGIE</small></span></a><div class="actions"><a href="../?v=party1" class="btn" id="back-button">← Game Center</a><button type="button" class="btn" id="open-public">Écran public</button><button type="button" class="btn" id="host-fs" aria-label="Activer le plein écran">⛶ Plein écran</button></div></header>
 <main class="host-main"><div class="page-head"><div><div class="eyebrow">Animation musicale</div><h1>À vous de <em>deviner.</em></h1><p class="muted">Prends les commandes, lance tes extraits et attribue les points aux équipes.</p></div><span class="round-pill" id="host-round">MORCEAU 0 / 0</span></div>
 <div class="layout"><div class="left">
 <section class="panel"><div class="panel-head"><div><h2>Morceau en cours</h2><p class="muted">Les réponses restent secrètes jusqu'à la révélation.</p></div><span class="round-pill" id="host-phase">EN ATTENTE</span></div>
@@ -60,7 +60,7 @@ const send=(channel,data)=>{try{channel?.postMessage(data);}catch{}};
 const setHubMode=mode=>{const value={...hub(),mode};save(HUB,value);send(hubBus,value);};
 function fullscreen(){try{const p=document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();p?.catch(()=>alert('Utilise F11 pour le plein écran.'));}catch{alert('Utilise F11 pour le plein écran.');}}
 $('public-fs').onclick=fullscreen;$('host-fs').onclick=fullscreen;
-function exitPublic(data){if(!publicMode||!fromHub||!data||!['home','wheel','scores','master-quiz','karaoke','bingo'].includes(data.mode))return;location.replace(new URL('../?ecran=1&v=bingo1',location.href).href);}
+function exitPublic(data){if(!publicMode||!fromHub||!data||!['home','wheel','scores','master-quiz','karaoke','bingo','months','emoji','word'].includes(data.mode))return;location.replace(new URL('../?ecran=1&v=party1',location.href).href);}
 if(hubBus)hubBus.onmessage=e=>exitPublic(e.data);
 window.addEventListener('storage',e=>{if(e.key===HUB&&e.newValue){try{exitPublic(JSON.parse(e.newValue));}catch{}}});
 const defaultTeams=()=>[{id:'a',name:'Équipe A',points:0},{id:'b',name:'Équipe B',points:0}];
