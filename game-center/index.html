@@ -6,16 +6,20 @@
 <meta name="description" content="Les animations et jeux de soirée DJ ICE.">
 <meta name="theme-color" content="#101014">
 <link rel="icon" href="https://djice022-hub.github.io/dj-ice/logo.webp">
-<link rel="stylesheet" href="game-center.css?v=trim3">
-<script defer src="game-center.js?v=trim3"></script>
+<link rel="stylesheet" href="game-center.css?v=regie8">
+<script defer src="game-center.js?v=regie8"></script>
 </head>
 <body>
 <header class="topbar">
-  <a class="brand" href="./" aria-label="DJ ICE Game Center"><img src="https://djice022-hub.github.io/dj-ice/logo.webp" alt="Logo DJ ICE"><span><strong>DJ ICE</strong><small>GAME CENTER</small></span></a>
+  <a class="brand" id="hub-brand" href="./" aria-label="DJ ICE Game Center"><img src="https://djice022-hub.github.io/dj-ice/logo.webp" alt="Logo DJ ICE"><span><strong>DJ ICE</strong><small>GAME CENTER</small></span></a>
   <nav class="navigation" aria-label="Navigation">
-    <button class="nav-button active" data-page="home">Mes jeux</button>
+    <button type="button" class="nav-button active" id="home-nav">Mes jeux</button>
+    <button type="button" class="nav-button" data-dialog="questions-dialog">Questions</button>
+    <button type="button" class="nav-button" data-dialog="team-dialog">Équipes</button>
+    <button type="button" class="nav-button" data-dialog="settings-dialog">Réglages</button>
   </nav>
   <div class="top-actions">
+    <button id="show-waiting" class="button secondary" type="button">Écran d’attente</button>
     <button id="open-display" class="button secondary" type="button"><span class="screen-icon" aria-hidden="true"></span> Écran public</button>
     <button id="fullscreen" class="button secondary fullscreen-button" type="button" aria-label="Activer le plein écran"><span aria-hidden="true" class="expand-icon">⛶</span><span class="fs-label">Plein écran</span></button>
   </div>
@@ -28,7 +32,8 @@
       <h1>Place au <em>jeu.</em></h1>
       <p>Un seul espace pour faire jouer, chanter et vibrer tes invités.</p>
       <form class="event-form" id="event-form"><label for="event-name">Nom de l'événement</label><div class="event-input"><input id="event-name" maxlength="60" placeholder="Soirée DJ ICE" required><button class="button primary" type="submit">Enregistrer</button></div></form>
-      <div class="local-info"><span class="online-dot"></span> Session enregistrée sur cet appareil</div>
+      <div class="local-info"><span class="online-dot"></span> Session enregistrée sur cet appareil · <span id="network-status"></span></div>
+      <button class="button secondary resume-button" id="resume-game" type="button" hidden>Reprendre</button>
     </div>
     <div class="hero-art" aria-hidden="true">
       <div class="art-glow"></div><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
@@ -42,35 +47,63 @@
     <div class="cards">
       <article class="game-card">
         <div class="card-art karaoke-art" aria-hidden="true"><div class="art-light"></div><div class="microphone"><div class="mic-head"></div><div class="mic-stem"></div></div><div class="music-note n1">♪</div><div class="music-note n2">♫</div><div class="art-grid"></div></div>
-        <div class="card-content"><p class="category">CHANT · EN LIGNE</p><h3>Karaoké</h3><p>Inscription par QR code, file d'attente et grand écran.</p><a class="button primary card-button" href="../?regie=1&amp;from=game-center&amp;v=party1">Lancer le karaoké <span aria-hidden="true">→</span></a></div>
+        <div class="card-content"><p class="category">CHANT · EN LIGNE</p><h3>Karaoké</h3><p>Inscription par QR code, file d'attente et grand écran.</p><a class="button primary card-button" data-launch="karaoke" href="../?regie=1&amp;from=game-center&amp;v=party1">Lancer le karaoké <span aria-hidden="true">→</span></a></div>
       </article>
       <article class="game-card">
         <div class="card-art quiz-art" aria-hidden="true"><div class="quiz-board"><div></div><div></div><div></div><div></div><div></div><div></div></div><div class="quiz-symbol">?</div><div class="art-grid"></div></div>
-        <div class="card-content"><p class="category">QUIZ · PLATEAU TV</p><h3>Master Quiz</h3><p>Questions, buzzers, points et manche finale avec régie animateur.</p><a class="button primary card-button" id="launch-master-quiz" href="master-quiz/?from=game-center&v=party1#host-window">Lancer le Master Quiz <span aria-hidden="true">→</span></a></div>
+        <div class="card-content"><p class="category">QUIZ · PLATEAU TV</p><h3>Master Quiz</h3><p>Questions, buzzers, points et manche finale avec régie animateur.</p><a class="button primary card-button" id="launch-master-quiz" data-launch="master-quiz" href="master-quiz/?from=game-center&v=party1#host-window">Lancer le Master Quiz <span aria-hidden="true">→</span></a></div>
       </article>
       <article class="game-card">
         <div class="card-art blind-art" aria-hidden="true"><div class="blind-record"><b>♫</b></div><div class="blind-wave"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="art-grid"></div></div>
-        <div class="card-content"><p class="category">MUSIQUE · ÉQUIPES</p><h3>Blind Test</h3><p>Fais deviner tes extraits, révèle les réponses et compte les points.</p><a class="button primary card-button" id="launch-blind-test" href="blind-test/?from=game-center&amp;v=party1#host-window">Lancer le Blind Test <span aria-hidden="true">→</span></a></div>
+        <div class="card-content"><p class="category">MUSIQUE · ÉQUIPES</p><h3>Blind Test</h3><p>Fais deviner tes extraits, révèle les réponses et compte les points.</p><a class="button primary card-button" id="launch-blind-test" data-launch="blind-test" href="blind-test/?from=game-center&amp;v=party1#host-window">Lancer le Blind Test <span aria-hidden="true">→</span></a></div>
       </article>
-      <article class="game-card"><div class="card-art party-art emoji-art" aria-hidden="true"><div class="party-mini emoji-mini"><b>🎤</b><b>🔍</b><b>🎉</b><b>🧠</b></div><div class="art-grid"></div></div><div class="card-content"><p class="category">QUIZ · ÉQUIPES</p><h3>Quiz des emojis</h3><p>Déchiffre les emojis et fais gagner des points à ton équipe.</p><a class="button primary card-button" id="launch-emoji" href="party-games/?game=emoji&amp;from=game-center&amp;v=party3">Lancer le Quiz des emojis <span aria-hidden="true">→</span></a></div></article>
-      <article class="game-card"><div class="card-art party-art word-art" aria-hidden="true"><div class="party-mini word-mini"><b>M</b><b>?</b><b>T</b><b>?</b><b>I</b><b>C</b><b>E</b><b>?</b><b>★</b></div><div class="art-grid"></div></div><div class="card-content"><p class="category">MOTS · ÉQUIPES</p><h3>Le Mot mystère</h3><p>Révèle les lettres et devine le mot caché avant les autres.</p><a class="button primary card-button" id="launch-word" href="party-games/?game=word&amp;from=game-center&amp;v=party3">Lancer le Mot mystère <span aria-hidden="true">→</span></a></div></article>
+      <article class="game-card"><div class="card-art party-art emoji-art" aria-hidden="true"><div class="party-mini emoji-mini"><b>🎤</b><b>🔍</b><b>🎉</b><b>🧠</b></div><div class="art-grid"></div></div><div class="card-content"><p class="category">QUIZ · ÉQUIPES</p><h3>Quiz des emojis</h3><p>Déchiffre les emojis et fais gagner des points à ton équipe.</p><a class="button primary card-button" id="launch-emoji" data-launch="emoji" href="party-games/?game=emoji&amp;from=game-center&amp;v=party3">Lancer le Quiz des emojis <span aria-hidden="true">→</span></a></div></article>
+      <article class="game-card"><div class="card-art party-art word-art" aria-hidden="true"><div class="party-mini word-mini"><b>M</b><b>?</b><b>T</b><b>?</b><b>I</b><b>C</b><b>E</b><b>?</b><b>★</b></div><div class="art-grid"></div></div><div class="card-content"><p class="category">MOTS · ÉQUIPES</p><h3>Le Mot mystère</h3><p>Révèle les lettres et devine le mot caché avant les autres.</p><a class="button primary card-button" id="launch-word" data-launch="word" href="party-games/?game=word&amp;from=game-center&amp;v=party3">Lancer le Mot mystère <span aria-hidden="true">→</span></a></div></article>
     </div>
   </section>
 </section>
-<section id="master-quiz-panel" class="page quiz-projection-panel" aria-label="Master Quiz – écran public" hidden>
-  <div class="display-welcome"><h1>Master Quiz</h1><p>Ouverture du plateau…</p><a class="button primary" href="master-quiz/?projection=1&amp;from=game-center&amp;v=party1">Ouvrir le plateau</a></div>
+<section id="control-panel" class="page" hidden>
+  <div class="control-toolbar">
+    <div><small>RÉGIE ACTIVE</small><h2 id="active-title">Jeu</h2></div>
+    <label class="game-switch">Changer de jeu<select id="game-select"><option value="">Choisir un jeu</option><option value="karaoke">Karaoké</option><option value="master-quiz">Master Quiz</option><option value="blind-test">Blind Test</option><option value="emoji">Quiz des emojis</option><option value="word">Le Mot mystère</option></select></label>
+    <button id="broadcast-game" class="button primary" type="button">Diffuser ce jeu</button>
+    <button class="button secondary" type="button" data-dialog="sound-dialog">Effets sonores</button>
+  </div>
+  <iframe id="host-frame" title="Régie du jeu" allow="autoplay; fullscreen" allowfullscreen src="about:blank"></iframe>
 </section>
-<section id="blind-test-panel" class="page quiz-projection-panel" aria-label="Blind Test – écran public" hidden>
-  <div class="display-welcome"><h1>Blind Test</h1><p>Ouverture du jeu…</p><a class="button primary" href="blind-test/?projection=1&amp;from=game-center&amp;v=party1">Ouvrir le Blind Test</a></div>
-</section>
-<section id="karaoke-panel" class="page quiz-projection-panel" aria-label="Karaoké – écran public" hidden>
-  <div class="display-welcome"><h1>Karaoké</h1><p>Ouverture du grand écran…</p><a class="button primary" href="../?projection=1&amp;from=game-center&amp;v=party1">Ouvrir le karaoké</a></div>
-</section>
-<section id="emoji-panel" class="page quiz-projection-panel" aria-label="Quiz des emojis – écran public" hidden><div class="display-welcome"><h1>Quiz des emojis</h1><p>Ouverture du jeu…</p><a class="button primary" href="party-games/?game=emoji&amp;projection=1&amp;from=game-center&amp;v=party3">Ouvrir le jeu</a></div></section>
-<section id="word-panel" class="page quiz-projection-panel" aria-label="Le Mot mystère – écran public" hidden><div class="display-welcome"><h1>Le Mot mystère</h1><p>Ouverture du jeu…</p><a class="button primary" href="party-games/?game=word&amp;projection=1&amp;from=game-center&amp;v=party3">Ouvrir le jeu</a></div></section>
-<section id="welcome-panel" class="page display-welcome" hidden><img src="https://djice022-hub.github.io/dj-ice/logo.webp" alt="DJ ICE"><h1 id="display-event">Soirée DJ ICE</h1><p>Les jeux vont bientôt commencer !</p></section>
+<section id="welcome-panel" class="page display-welcome" hidden><img src="https://djice022-hub.github.io/dj-ice/logo.webp" alt="DJ ICE"><h1 id="display-event">Soirée DJ ICE</h1><p id="waiting-text">Les jeux vont bientôt commencer !</p></section>
+<iframe id="public-frame" title="Écran public du jeu" allow="autoplay; fullscreen" allowfullscreen src="about:blank" hidden></iframe>
 </main>
-<footer><span>DJ ICE · Game Center</span><span>Sauvegarde locale · Écran public sur le même navigateur</span></footer>
+<footer><span>DJ ICE · Game Center</span><span>Écran public : <strong id="live-label">Écran d’attente</strong> · Sauvegarde locale</span></footer>
+<dialog id="questions-dialog" class="gc-dialog">
+ <div class="dialog-head"><h2>Banques de questions</h2><button class="button secondary" type="button" data-close="questions-dialog" aria-label="Fermer">×</button></div>
+ <p>Ouvre directement la préparation de chaque jeu pour modifier ses contenus.</p>
+ <div class="dialog-list">
+ <button class="button secondary" type="button" data-switch="master-quiz" data-prepare="questions">Master Quiz · Questions</button>
+ <button class="button secondary" type="button" data-switch="blind-test" data-prepare="tracks">Blind Test · Extraits</button>
+ <button class="button secondary" type="button" data-switch="emoji" data-prepare="prepare">Quiz des emojis · Questions</button>
+ <button class="button secondary" type="button" data-switch="word" data-prepare="prepare">Le Mot mystère · Mots et indices</button>
+ </div>
+</dialog>
+<dialog id="team-dialog" class="gc-dialog">
+ <div class="dialog-head"><h2>Équipes de la soirée</h2><button class="button secondary" type="button" data-close="team-dialog" aria-label="Fermer">×</button></div>
+ <p>Personnalise les deux premières équipes des quiz. Les scores et les équipes supplémentaires sont conservés. Les réglages s’appliquent à la prochaine ouverture du jeu.</p>
+ <form id="team-form"><div id="team-fields"></div><p class="form-status" id="team-status" role="status"></p><button class="button primary" type="submit">Enregistrer les équipes</button></form>
+</dialog>
+<dialog id="sound-dialog" class="gc-dialog">
+ <div class="dialog-head"><h2>Effets sonores</h2><button class="button secondary" type="button" data-close="sound-dialog" aria-label="Fermer">×</button></div>
+ <p>Les sons sont joués sur l’appareil DJ, pas sur l’écran public.</p>
+ <label class="check-line"><input id="sound-enable" type="checkbox"> Activer les effets</label>
+ <label class="range-line">Volume <input type="range" id="sound-volume" min="0" max="100" step="5"></label>
+ <div class="sound-grid"><button class="button secondary" type="button" data-sound="buzzer">Buzzer</button><button class="button secondary" type="button" data-sound="correct">Bonne réponse</button><button class="button secondary" type="button" data-sound="error">Erreur</button><button class="button secondary" type="button" data-sound="win">Victoire</button><button class="button secondary" type="button" data-sound="applause">Applaudissements</button></div>
+</dialog>
+<dialog id="settings-dialog" class="gc-dialog">
+ <div class="dialog-head"><h2>Réglages de soirée</h2><button class="button secondary" type="button" data-close="settings-dialog" aria-label="Fermer">×</button></div>
+ <form id="waiting-form"><h3>Écran d’attente</h3><label for="waiting-message">Message affiché sous le nom de l’événement</label><input id="waiting-message" required maxlength="140"><button class="button primary" type="submit">Enregistrer le message</button></form>
+ <hr><h3>Effets sonores</h3><button class="button secondary" type="button" data-dialog="sound-dialog">Ouvrir les effets sonores</button>
+ <hr><h3>Mode hors connexion</h3><p>Prépare les quatre jeux locaux sur cet appareil avant la soirée. Importe également tes fichiers du Blind Test. Le karaoké par QR code doit rester connecté.</p>
+ <button class="button primary" id="offline-prepare" type="button">Préparer hors connexion</button><p id="offline-status" role="status">Une connexion Internet est nécessaire pour la première préparation.</p>
+</dialog>
 <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
 <noscript><p class="noscript">Active JavaScript pour utiliser les animations.</p></noscript>
 </body></html>
