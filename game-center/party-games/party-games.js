@@ -35,7 +35,6 @@ const emojiPack20261230=[
 ["Cuisine","🍫 ☕ 🔥","Chocolat chaud"],
 ["Métiers","🐶 🐱 🩺","Vétérinaire"],
 ["Voyage","🗽 🍎 🏙️","New York"],
-["Expressions","🧍 ⬇️ 🍎","Tomber dans les pommes"],
 ["Sports","🏀 ⛹️ 🏆","Basket-ball"],
 ["Fêtes","🌙 🍯 💍","Lune de miel"],
 ["Nature","🌋 🔥 🪨","Volcan"],
@@ -48,7 +47,6 @@ const emojiPack20261230=[
 ["Cuisine","🥕 🥔 🥣","Soupe de légumes"],
 ["Sports","✈️ 🪂","Parachutisme"],
 ["Fêtes","👩‍👧‍👦 💐 💝","Fête des mères"],
-["Nature","☀️ 🌑 🌘","Éclipse solaire"],
 ["Expressions","🐔 🦷 ⏳","Quand les poules auront des dents"],
 ["Loisirs","🗺️ ❌ 💰","Chasse au trésor"]
 ];
@@ -94,16 +92,27 @@ const lettersOf=s=>[...fold(s)].filter(c=>alpha.includes(c));
 const parsedBank=raw=>{if(!Array.isArray(raw))return null;const arr=raw.map(x=>Array.isArray(x)?[clean(x[0],60),clean(x[1],160),clean(x[2],isMonths?180:isWord?40:100)]:[]);if(arr.length<(isMonths?12:2)||arr.length>(isMonths?12:100)||arr.some(x=>x.length!==3||x.some(y=>!y)))return null;if(isWord&&arr.some(x=>lettersOf(x[2]).length<2||!/^[-'’ A-Za-zÀ-ÖØ-öø-ÿŒœ]+$/u.test(x[2])))return null;return arr.map((x,i)=>isMonths?[months[i],x[1],x[2]]:isWord?[x[0],x[1],x[2].toLocaleUpperCase('fr')]:x);};
 const parsedNames=raw=>{if(!Array.isArray(raw))return null;const a=raw.map(s=>clean(s,35));if(a.some(s=>!s)||new Set(a.map(s=>s.toLocaleLowerCase('fr'))).size!==a.length)return null;return isMonths?(a.length===13?a:null):(a.length>=2&&a.length<=6?a:null);};
 const readHubEvent=()=>clean(get(HUB)?.event,60)||'Soirée DJ ICE';
+// Réduction du pack à 48 : retirer les deux énigmes originales uniquement,
+// sans supprimer de version personnalisée ni interrompre une partie en cours.
+const retiredEmojiQuestions = [["Expressions","🧍 ⬇️ 🍎","Tomber dans les pommes"],["Nature","☀️ 🌑 🌘","Éclipse solaire"]];
 function installEmojiPack(r){
- if(!isEmoji||r.emojiPack20261230Installed||r.order.length)return;
- const key=x=>fold(x[2]).trim().replace(/[.!?]+$/, '').trim();
- const known=new Set(r.bank.map(key));
- const additions=emojiPack20261230.filter(row=>!known.has(key(row))).slice(0,Math.max(0,100-r.bank.length));
- r.bank=[...r.bank,...additions.map(row=>[...row])];
- r.emojiPack20261230Installed=true;
+ if(!isEmoji||r.order.length)return;
+ if(!r.emojiPack20261230Installed){
+  const key=x=>fold(x[2]).trim().replace(/[.!?]+$/, '').trim();
+  const known=new Set(r.bank.map(key));
+  const additions=emojiPack20261230.filter(row=>!known.has(key(row))).slice(0,Math.max(0,100-r.bank.length));
+  r.bank=[...r.bank,...additions.map(row=>[...row])];
+  r.emojiPack20261230Installed=true;
+ }
+ if(!r.emojiBank48Applied){
+  const retired=new Set(retiredEmojiQuestions.map(row=>JSON.stringify(row)));
+  const remaining=r.bank.filter(row=>!retired.has(JSON.stringify(row)));
+  if(remaining.length>=2)r.bank=remaining;
+  r.emojiBank48Applied=true;
+ }
 }
 function initial(){return {event:readHubEvent(),bank:bankCopy(),names:baseNames(),duration:cfg.duration,shuffle:false,order:[],index:0,phase:'ready',remaining:cfg.duration*1000,until:0,letters:[],wrong:[],points:baseNames().map(()=>0),eliminated:[],awarded:[],view:'welcome',stamp:0};}
-function restore(){const d=get(PREF),r=initial();if(!d||typeof d!=='object'){installEmojiPack(r);return r;}if(isEmoji)r.emojiPack20261230Installed=d.emojiPack20261230Installed===true;r.event=clean(d.event,60)||r.event;r.bank=parsedBank(d.bank)||r.bank;r.names=parsedNames(d.names)||r.names;r.duration=N(d.duration,10,180,cfg.duration);r.shuffle=!isMonths&&d.shuffle===true;r.remaining=r.duration*1000;if(Array.isArray(d.order)&&d.order.length===r.bank.length&&new Set(d.order).size===r.bank.length&&d.order.every(i=>Number.isInteger(i)&&i>=0&&i<r.bank.length)){
+function restore(){const d=get(PREF),r=initial();if(!d||typeof d!=='object'){installEmojiPack(r);return r;}if(isEmoji){r.emojiPack20261230Installed=d.emojiPack20261230Installed===true;r.emojiBank48Applied=d.emojiBank48Applied===true;}r.event=clean(d.event,60)||r.event;r.bank=parsedBank(d.bank)||r.bank;r.names=parsedNames(d.names)||r.names;r.duration=N(d.duration,10,180,cfg.duration);r.shuffle=!isMonths&&d.shuffle===true;r.remaining=r.duration*1000;if(Array.isArray(d.order)&&d.order.length===r.bank.length&&new Set(d.order).size===r.bank.length&&d.order.every(i=>Number.isInteger(i)&&i>=0&&i<r.bank.length)){
 r.order=d.order;r.index=N(d.index,0,r.order.length-1,0);r.phase=['ready','playing','paused','timeup','revealed','finished'].includes(d.phase)?d.phase:'ready';r.until=N(d.until,0,Date.now()+180000,0);r.remaining=N(d.remaining,0,r.duration*1000,r.duration*1000);if(r.phase==='playing'){r.remaining=Math.max(0,Math.min(r.duration*1000,r.until-Date.now()));r.phase=r.remaining?'paused':'timeup';r.until=0;}
 r.letters=Array.isArray(d.letters)?[...new Set(d.letters.filter(x=>typeof x==='string'&&x.length===1&&alpha.includes(x)))]:[];r.wrong=Array.isArray(d.wrong)?[...new Set(d.wrong.filter(x=>typeof x==='string'&&x.length===1&&alpha.includes(x)))]:[];
 r.points=r.names.map((_,i)=>N(d.points?.[i],0,999,0));r.awarded=Array.isArray(d.awarded)?[...new Set(d.awarded.filter(i=>Number.isInteger(i)&&i>=0&&i<r.order.length))]:[];
