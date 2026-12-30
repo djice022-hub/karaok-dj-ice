@@ -29,6 +29,30 @@ const defaultMonths=[
 const defaultEmoji=[
 ['Objets','🦷 🪥','Brosse à dents'],['Expressions','🐘 🧠','Une mémoire d’éléphant'],['Cuisine','🥔 🍟','Frites'],['Expressions','🐈 👅','Donner sa langue au chat'],['Métiers','👩‍🚒 🔥 🚒','Pompier'],['Nature','🌧️ ☀️ 🌈','Arc-en-ciel'],['Fêtes','🎂 🕯️ 🎁','Anniversaire'],['Cuisine','🍅 🧀 🍞','Pizza'],['Sports','🏃 🏁 🏅','Course à pied'],['Expressions','🦋 💓','Avoir des papillons dans le ventre'],['Cuisine','🍎 🥧','Tarte aux pommes'],['Voyage','🚂 🧳 🎫','Voyage en train'],['Métiers','👩‍🍳 🍲','Cuisinier'],['Loisirs','🎤 🎶 👏','Karaoké'],['Nature','🐝 🌼 🍯','Miel'],['Expressions','🐟 💧','Être comme un poisson dans l’eau'],['Cuisine','🌽 🍿 🎬','Pop-corn'],['Métiers','📸 💡 👰','Photographe'],['Nature','❄️ ⛄ 🥕','Bonhomme de neige'],['Sports','🏓 🏓','Tennis de table'],['Loisirs','🎲 🎲 🎯','Jeu de dés'],['Objets','⏰ 🛏️ 🌅','Réveil'],['Voyage','🗼 🥐 🇫🇷','Paris'],['Fêtes','💍 👰 🤵','Mariage'],['Expressions','🌙 ⭐ 😴','Faire de beaux rêves'],['Cuisine','🥞 🍯','Crêpes'],['Métiers','🎧 🎚️ 🎵','DJ'],['Culture','📚 🤫 🪑','Bibliothèque'],['Voyage','🏖️ ☀️ 🕶️','Vacances à la plage'],['Nature','🌱 💧 ☀️','Une plante qui pousse']
 ];
+// DJ ICE : 20 énigmes supplémentaires, intégrées sans écraser les listes personnalisées.
+const emojiPack20261230=[
+["Expressions","🧑 ☁️ ☁️","Avoir la tête dans les nuages"],
+["Cuisine","🍫 ☕ 🔥","Chocolat chaud"],
+["Métiers","🐶 🐱 🩺","Vétérinaire"],
+["Voyage","🗽 🍎 🏙️","New York"],
+["Expressions","🧍 ⬇️ 🍎","Tomber dans les pommes"],
+["Sports","🏀 ⛹️ 🏆","Basket-ball"],
+["Fêtes","🌙 🍯 💍","Lune de miel"],
+["Nature","🌋 🔥 🪨","Volcan"],
+["Cuisine","🍓 🍦","Glace à la fraise"],
+["Expressions","💧 ➡️ 🍷","Mettre de l'eau dans son vin"],
+["Loisirs","⛺ 🌲 🔥","Camping"],
+["Métiers","🦷 👨‍⚕️ 🪥","Dentiste"],
+["Voyage","🇪🇬 🐪 🏜️","Égypte"],
+["Expressions","⚡ ❤️","Coup de foudre"],
+["Cuisine","🥕 🥔 🥣","Soupe de légumes"],
+["Sports","✈️ 🪂","Parachutisme"],
+["Fêtes","👩‍👧‍👦 💐 💝","Fête des mères"],
+["Nature","☀️ 🌑 🌘","Éclipse solaire"],
+["Expressions","🐔 🦷 ⏳","Quand les poules auront des dents"],
+["Loisirs","🗺️ ❌ 💰","Chasse au trésor"]
+];
+defaultEmoji.push(...emojiPack20261230);
 const defaultWords=[
 ['Musique','On le fait tourner pour diffuser une chanson.','VINYLE'],['Fête','Il accompagne souvent un anniversaire.','GÂTEAU'],['Objet','On s’en sert pour prendre une photo.','APPAREIL PHOTO'],['Nature','Il apparaît parfois après la pluie.','ARC-EN-CIEL'],['Cuisine','Une spécialité souvent garnie de fromage fondu.','PIZZA'],['Musique','Il règle les volumes de plusieurs sources sonores.','MIXEUR'],['Métier','Il fait danser les invités.','ANIMATEUR'],['Vacances','On la remplit avant de partir en voyage.','VALISE'],['Fête','On les gonfle pour décorer la salle.','BALLONS'],['Jeu','On le tient pour répondre le plus vite possible.','BUZZER'],['Nature','Elle brille la nuit dans le ciel.','ÉTOILE'],['Musique','On chante sur une piste instrumentale.','KARAOKÉ'],['Cuisine','Une pâtisserie fine que l’on retourne dans la poêle.','CRÊPE'],['Sport','On y envoie une balle à l’aide d’une raquette.','TENNIS'],['Fête','On le lance parfois pour célébrer les mariés.','CONFETTI'],['Objet','Il indique l’heure.','HORLOGE'],['Voyage','Un moyen de transport sur des rails.','TRAIN'],['Fête','Un moment unique à garder en mémoire.','SOUVENIR'],['Art','On y projette des films sur un grand écran.','CINÉMA'],['Musique','Instrument à cordes que l’on gratte.','GUITARE'],['Nature','Il est composé de flocons.','NEIGE'],['Cuisine','Il se boit souvent au petit déjeuner.','CHOCOLAT CHAUD'],['Fête','Elle réunit des amis autour de la musique.','SOIRÉE'],['Objet','Il permet de garder les mains libres au téléphone.','CASQUE'],['Loisirs','On la fait pour s’amuser sur la piste.','DANSE'],['Musique','Les personnes réunies chantent au même moment.','CHORALE'],['Cuisine','Le fruit vert et crémeux utilisé pour le guacamole.','AVOCAT'],['Nature','Un arbre dont les fruits sont des pommes.','POMMIER'],['Fête','Un ensemble de fleurs offert en cadeau.','BOUQUET'],['Loisirs','Une activité où l’on assemble des pièces.','PUZZLE']
 ];
@@ -70,14 +94,22 @@ const lettersOf=s=>[...fold(s)].filter(c=>alpha.includes(c));
 const parsedBank=raw=>{if(!Array.isArray(raw))return null;const arr=raw.map(x=>Array.isArray(x)?[clean(x[0],60),clean(x[1],160),clean(x[2],isMonths?180:isWord?40:100)]:[]);if(arr.length<(isMonths?12:2)||arr.length>(isMonths?12:100)||arr.some(x=>x.length!==3||x.some(y=>!y)))return null;if(isWord&&arr.some(x=>lettersOf(x[2]).length<2||!/^[-'’ A-Za-zÀ-ÖØ-öø-ÿŒœ]+$/u.test(x[2])))return null;return arr.map((x,i)=>isMonths?[months[i],x[1],x[2]]:isWord?[x[0],x[1],x[2].toLocaleUpperCase('fr')]:x);};
 const parsedNames=raw=>{if(!Array.isArray(raw))return null;const a=raw.map(s=>clean(s,35));if(a.some(s=>!s)||new Set(a.map(s=>s.toLocaleLowerCase('fr'))).size!==a.length)return null;return isMonths?(a.length===13?a:null):(a.length>=2&&a.length<=6?a:null);};
 const readHubEvent=()=>clean(get(HUB)?.event,60)||'Soirée DJ ICE';
+function installEmojiPack(r){
+ if(!isEmoji||r.emojiPack20261230Installed||r.order.length)return;
+ const key=x=>fold(x[2]).trim().replace(/[.!?]+$/, '').trim();
+ const known=new Set(r.bank.map(key));
+ const additions=emojiPack20261230.filter(row=>!known.has(key(row))).slice(0,Math.max(0,100-r.bank.length));
+ r.bank=[...r.bank,...additions.map(row=>[...row])];
+ r.emojiPack20261230Installed=true;
+}
 function initial(){return {event:readHubEvent(),bank:bankCopy(),names:baseNames(),duration:cfg.duration,shuffle:false,order:[],index:0,phase:'ready',remaining:cfg.duration*1000,until:0,letters:[],wrong:[],points:baseNames().map(()=>0),eliminated:[],awarded:[],view:'welcome',stamp:0};}
-function restore(){const d=get(PREF),r=initial();if(!d||typeof d!=='object')return r;r.event=clean(d.event,60)||r.event;r.bank=parsedBank(d.bank)||r.bank;r.names=parsedNames(d.names)||r.names;r.duration=N(d.duration,10,180,cfg.duration);r.shuffle=!isMonths&&d.shuffle===true;r.remaining=r.duration*1000;if(Array.isArray(d.order)&&d.order.length===r.bank.length&&new Set(d.order).size===r.bank.length&&d.order.every(i=>Number.isInteger(i)&&i>=0&&i<r.bank.length)){
+function restore(){const d=get(PREF),r=initial();if(!d||typeof d!=='object'){installEmojiPack(r);return r;}if(isEmoji)r.emojiPack20261230Installed=d.emojiPack20261230Installed===true;r.event=clean(d.event,60)||r.event;r.bank=parsedBank(d.bank)||r.bank;r.names=parsedNames(d.names)||r.names;r.duration=N(d.duration,10,180,cfg.duration);r.shuffle=!isMonths&&d.shuffle===true;r.remaining=r.duration*1000;if(Array.isArray(d.order)&&d.order.length===r.bank.length&&new Set(d.order).size===r.bank.length&&d.order.every(i=>Number.isInteger(i)&&i>=0&&i<r.bank.length)){
 r.order=d.order;r.index=N(d.index,0,r.order.length-1,0);r.phase=['ready','playing','paused','timeup','revealed','finished'].includes(d.phase)?d.phase:'ready';r.until=N(d.until,0,Date.now()+180000,0);r.remaining=N(d.remaining,0,r.duration*1000,r.duration*1000);if(r.phase==='playing'){r.remaining=Math.max(0,Math.min(r.duration*1000,r.until-Date.now()));r.phase=r.remaining?'paused':'timeup';r.until=0;}
 r.letters=Array.isArray(d.letters)?[...new Set(d.letters.filter(x=>typeof x==='string'&&x.length===1&&alpha.includes(x)))]:[];r.wrong=Array.isArray(d.wrong)?[...new Set(d.wrong.filter(x=>typeof x==='string'&&x.length===1&&alpha.includes(x)))]:[];
 r.points=r.names.map((_,i)=>N(d.points?.[i],0,999,0));r.awarded=Array.isArray(d.awarded)?[...new Set(d.awarded.filter(i=>Number.isInteger(i)&&i>=0&&i<r.order.length))]:[];
 if(isMonths&&Array.isArray(d.eliminated)){const seen=new Set();r.eliminated=d.eliminated.filter((x,i)=>x&&Number.isInteger(x.player)&&x.player>=0&&x.player<13&&!seen.has(x.player)&&x.round===i&&(seen.add(x.player)||true)).slice(0,12);if(r.eliminated.length!==r.index+(r.phase==='revealed'||r.phase==='finished'?1:0)){r.order=[];r.index=0;r.phase='ready';r.eliminated=[];r.remaining=r.duration*1000;}}
 }
-r.view=['welcome','rules','game','final'].includes(d.view)?d.view:'welcome';r.stamp=N(d.stamp,0,Date.now()+60000,0);return r;}
+r.view=['welcome','rules','game','final'].includes(d.view)?d.view:'welcome';r.stamp=N(d.stamp,0,Date.now()+60000,0);installEmojiPack(r);return r;}
 let s=isPublic?null:restore();
 if(s&&fromHub)s.event=readHubEvent();
 if(s&&fromHub)window.DJICEBridge?.apply(game,preset=>{const names=preset.map(t=>t.name),extra=s.names.slice(2);if(extra.some(x=>names.some(y=>x.toLowerCase()===y.toLowerCase())))return false;s.names=[...names,...extra];});
@@ -108,7 +140,7 @@ function assignMonth(i){if(!isMonths||!s.order.length||s.phase==='ready'||s.phas
 function award(i){if(isMonths||s.phase!=='revealed'||s.awarded.includes(s.index)||!Number.isInteger(i)||i<0||i>=s.names.length)return;s.points[i]=Math.min(999,s.points[i]+1);s.awarded.push(s.index);status('Point attribué à '+s.names[i]+'.','ok');publish();}
 function adjust(i,delta){if(isMonths||!s.names[i])return;s.points[i]=Math.max(0,Math.min(999,s.points[i]+delta));publish();}
 function guess(letter){if(!isWord||!lock()||!canShow()||s.phase==='revealed'||s.letters.includes(letter)||s.wrong.includes(letter)||!alpha.includes(letter))return;const all=lettersOf(current()[2]);if(all.includes(letter)){s.letters.push(letter);if(all.every(c=>s.letters.includes(c))){s.phase='revealed';s.remaining=0;s.until=0;status('Mot complet ! Attribue le point à l’équipe qui a trouvé.','ok');}else status('La lettre '+letter+' est présente.','ok');}else{s.wrong.push(letter);status('La lettre '+letter+' n’est pas présente.');}s.view='game';publish();}
-function reset(){if(!confirm('Recommencer cette partie ? Les noms, questions et réglages seront conservés. Les scores et la progression seront remis à zéro.'))return;s.order=[];s.index=0;s.phase='ready';s.remaining=s.duration*1000;s.until=0;s.letters=[];s.wrong=[];s.points=s.names.map(()=>0);s.eliminated=[];s.awarded=[];s.view='welcome';status('Nouvelle partie prête.','ok');publish();fillSettings();}
+function reset(){if(!confirm('Recommencer cette partie ? Les noms, questions et réglages seront conservés. Les scores et la progression seront remis à zéro.'))return;s.order=[];installEmojiPack(s);s.index=0;s.phase='ready';s.remaining=s.duration*1000;s.until=0;s.letters=[];s.wrong=[];s.points=s.names.map(()=>0);s.eliminated=[];s.awarded=[];s.view='welcome';status('Nouvelle partie prête.','ok');publish();fillSettings();}
 function wordBoard(data){const board=node('div','word-board');let group=node('div','word-group');for(const t of Array.isArray(data)?data:[]){if(t?.type==='space'){if(group.childElementCount)board.append(group);board.append(node('span','word-gap'));group=node('div','word-group');continue;}if(!t||!['letter','punct'].includes(t.type))continue;const tile=node('span','word-tile'+(t.type==='punct'?' punct':!t.char?' hidden-letter':''),t.char||'·');group.append(tile);}if(group.childElementCount)board.append(group);return board;}
 function metric(label,value){const x=node('div','metric');x.append(node('small','',label),node('strong','',value));return x;}
 function fillSelect(sel,options){const before=sel.value;sel.replaceChildren();for(const x of options){const o=node('option','',x.name);o.value=x.i;sel.append(o);}if(options.some(x=>String(x.i)===before))sel.value=before;}
