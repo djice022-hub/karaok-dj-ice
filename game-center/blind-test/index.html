@@ -60,7 +60,7 @@ const send=(channel,data)=>{try{channel?.postMessage(data);}catch{}};
 const setHubMode=mode=>{const value={...hub(),mode};save(HUB,value);send(hubBus,value);};
 function fullscreen(){try{const p=document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();p?.catch(()=>alert('Utilise F11 pour le plein écran.'));}catch{alert('Utilise F11 pour le plein écran.');}}
 $('public-fs').onclick=fullscreen;$('host-fs').onclick=fullscreen;
-function exitPublic(data){if(!publicMode||!fromHub||!data||!['home','wheel','scores','master-quiz'].includes(data.mode))return;location.replace(new URL('../?ecran=1&v=blind1',location.href).href);}
+function exitPublic(data){if(!publicMode||!fromHub||!data||!['home','wheel','scores','master-quiz','karaoke'].includes(data.mode))return;location.replace(new URL('../?ecran=1&v=kara2',location.href).href);}
 if(hubBus)hubBus.onmessage=e=>exitPublic(e.data);
 window.addEventListener('storage',e=>{if(e.key===HUB&&e.newValue){try{exitPublic(JSON.parse(e.newValue));}catch{}}});
 const defaultTeams=()=>[{id:'a',name:'Équipe A',points:0},{id:'b',name:'Équipe B',points:0}];
