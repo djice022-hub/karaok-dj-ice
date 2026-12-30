@@ -7,6 +7,7 @@
     <link rel="icon" href="https://djice022-hub.github.io/dj-ice/logo.webp">
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
+    <script src="../game-bridge.js?v=regie8"></script>
     <!-- FontAwesome icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <!-- Google Fonts -->
@@ -322,6 +323,7 @@
         body.mq-projection #quiz-fullscreen span { display:none!important; }
         body.mq-projection #main-container { padding-top:max(56px,3vw)!important; }
     </style>
+<style>.gc-embedded.gc-host #mq-return-game-center,.gc-embedded.gc-host #mq-open-public,.gc-embedded.gc-host #quiz-fullscreen{display:none!important}.gc-embedded.gc-public #quiz-fullscreen{display:none!important}.gc-embedded.gc-public body.mq-projection #main-container{padding-top:16px!important}</style>
 </head>
 <body class="h-full tv-background text-slate-100 flex flex-col justify-between overflow-x-hidden">
 
@@ -876,6 +878,7 @@
         }
 
         function openQuizPublicScreen() {
+            if (window.DJICEBridge?.open()) { syncState(); return; }
             const saved = publishGameCenterMode('master-quiz');
             const url = new URL('./', location.href);
             url.searchParams.set('projection','1');
@@ -1327,6 +1330,14 @@
         function updateUI() {
             updateViewDOM();
 
+            for (const [i, id, team] of [[0,'a',gameState.teamA],[1,'b',gameState.teamB]]) {
+                const c=window.DJICEBridge?.color(team.name,i);
+                if(c){
+                    window.DJICEBridge.paint(document.getElementById('card-team-'+id),team.name,i);
+                    document.getElementById('team-'+id+'-name-display').style.setProperty('color',c,'important');
+                    document.getElementById('score-team-'+id).style.setProperty('color',c,'important');
+                }
+            }
             document.getElementById('score-team-a').textContent = gameState.teamA.score;
             document.getElementById('score-team-b').textContent = gameState.teamB.score;
             document.getElementById('game-title-display').childNodes[0].nodeValue = gameState.title + ' ';
@@ -1406,7 +1417,7 @@
             }
         });
         function handleGameCenterMode(data) {
-            if (!isProjection || !fromGameCenter || !data || !['home','wheel','scores','blind-test','karaoke','bingo','months','emoji','word'].includes(data.mode)) return;
+            if (window.DJICEBridge?.embedded || !isProjection || !fromGameCenter || !data || !['home','wheel','scores','blind-test','karaoke','bingo','months','emoji','word'].includes(data.mode)) return;
             const url = new URL('../',location.href);
             url.searchParams.set('ecran','1'); url.searchParams.set('v','party1');
             location.replace(url.href);
@@ -1455,6 +1466,12 @@
         });
         if (isHostWindow && fromGameCenter) publishGameCenterMode('master-quiz');
         restoreQuizState();
+        if (isHostWindow && fromGameCenter) window.DJICEBridge?.apply('master-quiz',teams=>{
+            gameState.teamA.name=teams[0].name;gameState.teamB.name=teams[1].name;
+        });
+        if (isHostWindow && new URLSearchParams(location.search).get('gcTab')==='questions') {
+            gameState.activeView='questions';
+        }
         checkHostWindowMode();
         updateUI();
         if (isHostWindow) syncState();
