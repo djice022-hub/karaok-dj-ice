@@ -23,7 +23,7 @@
  function receive(raw){state=normalize(raw);render()}
  if(bus)bus.onmessage=e=>receive(e.data);
  addEventListener('storage',e=>{if(e.key===KEY)receive(read(KEY,{}))});
- function gameUrl(key,which,tab){const u=new URL(games[key][which],location.href);u.searchParams.set('from','game-center');u.searchParams.set('gcFrame','1');u.searchParams.set('v','regie8');if(tab)u.searchParams.set('gcTab',tab);return u.href}
+ function gameUrl(key,which,tab){const u=new URL(games[key][which],location.href);u.searchParams.set('from','game-center');u.searchParams.set('gcFrame','1');u.searchParams.set('v','karaoffline1');if(tab)u.searchParams.set('gcTab',tab);return u.href}
  function render(){
    if(isPublic){
      $('display-event').textContent=state.event;$('waiting-text').textContent=state.waiting;
@@ -45,7 +45,7 @@
  }
  function openPublic(){
    if(publicWindow&&!publicWindow.closed){try{publicWindow.focus();notify('Écran public déjà ouvert.');return}catch{}}
-   const u=new URL('./',location.href);u.search='?ecran=1&v=regie8';publicWindow=window.open(u.href,'djice-game-center-public');
+   const u=new URL('./',location.href);u.search='?ecran=1&v=karaoffline1';publicWindow=window.open(u.href,'djice-game-center-public');
    if(publicWindow){try{publicWindow.focus()}catch{}notify('Écran public ouvert. Place-le sur le vidéoprojecteur.')}
    else notify('Autorise les fenêtres de ce site dans le navigateur.');
  }
@@ -108,10 +108,8 @@
  async function prepareOffline(){
    if(!('serviceWorker' in navigator)||!('caches' in window)){offlineStatus.textContent='Ce navigateur ne permet pas la préparation hors connexion.';return}
    offlineBtn.disabled=true;offlineStatus.textContent='Téléchargement des jeux et de leurs ressources…';
-   try{const reg=await navigator.serviceWorker.register('./sw.js?v=regie8');await navigator.serviceWorker.ready;const worker=reg.active||reg.waiting||reg.installing;if(!worker)throw Error('Service indisponible');
-     const result=await new Promise((resolve,reject)=>{const channel=new MessageChannel(),timer=setTimeout(()=>reject(Error('Délai dépassé')),90000);channel.port1.onmessage=e=>{clearTimeout(timer);channel.port1.close();resolve(e.data)};worker.postMessage({type:'prepare'},[channel.port2])});
-     if(!result.ok)throw Error('Ressources manquantes : '+result.failed.join(', '));
-     prefs.offlineReady=true;save(PREF,prefs);offlineStatus.textContent='Jeux préparés. Fais un essai sans Internet avant ta prestation. Le karaoké et le QR code nécessitent toujours Internet.';
+   try{await window.DJICEOffline.prepare(false);
+     prefs.offlineReady=true;save(PREF,prefs);offlineStatus.textContent='Jeux préparés. Fais un essai sans Internet avant ta prestation. Le karaoké est disponible en mode local ; le QR code nécessite Internet.';
    }catch(err){prefs.offlineReady=false;save(PREF,prefs);offlineStatus.textContent='Préparation incomplète. Réessaie en ligne. '+err.message}
    finally{offlineBtn.disabled=false}
  }
@@ -119,3 +117,4 @@
  function renderHealth(){if(!storageOK)notify('Stockage local bloqué. Les parties ne pourront pas être reprises.')}
  render();renderHealth();
 })();
+
