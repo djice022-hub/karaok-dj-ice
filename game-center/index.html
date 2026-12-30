@@ -6,8 +6,8 @@
 <meta name="description" content="Les animations et jeux de soirée DJ ICE.">
 <meta name="theme-color" content="#101014">
 <link rel="icon" href="https://djice022-hub.github.io/dj-ice/logo.webp">
-<link rel="stylesheet" href="game-center.css?v=blind1">
-<script defer src="game-center.js?v=kara2"></script>
+<link rel="stylesheet" href="game-center.css?v=bingo1">
+<script defer src="game-center.js?v=bingo1"></script>
 </head>
 <body>
 <header class="topbar">
@@ -61,12 +61,15 @@
         <div class="card-art blind-art" aria-hidden="true"><div class="blind-record"><b>♫</b></div><div class="blind-wave"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="art-grid"></div></div>
         <div class="card-content"><p class="category">MUSIQUE · ÉQUIPES</p><h3>Blind Test</h3><p>Fais deviner tes extraits, révèle les réponses et compte les points.</p><a class="button primary card-button" id="launch-blind-test" href="blind-test/?from=game-center&amp;v=blind1#host-window">Lancer le Blind Test <span aria-hidden="true">→</span></a></div>
       </article>
+      <article class="game-card">
+        <div class="card-art bingo-art" aria-hidden="true"><div class="bingo-mini-board"><i>♪</i><i>✓</i><i>♫</i><i>✓</i><i>♪</i><i>✓</i><i>♫</i><i>✓</i><i>♪</i></div><div class="art-grid"></div></div>
+        <div class="card-content"><p class="category">MUSIQUE · GRILLES</p><h3>Bingo musical</h3><p>Reconnais les titres, complète ta grille et crie BINGO !</p><a class="button primary card-button" id="launch-bingo" href="bingo-musical/?from=game-center&amp;v=bingo1#host-window">Lancer le Bingo musical <span aria-hidden="true">→</span></a></div>
+      </article>
     </div>
   </section>
   <section class="future" aria-labelledby="future-title">
     <div class="section-title"><h2 id="future-title">Prochains jeux</h2></div>
     <div class="future-grid">
-      <article><span class="future-icon">▦</span><div><h3>Bingo musical</h3><p>Grilles à compléter</p></div><small>À venir</small></article>
       <article><span class="future-icon">♡</span><div><h3>Quiz des mariés</h3><p>Questions sur le couple</p></div><small>À venir</small></article>
     </div>
   </section>
@@ -95,6 +98,9 @@
 </section>
 <section id="karaoke-panel" class="page quiz-projection-panel" aria-label="Karaoké – écran public" hidden>
   <div class="display-welcome"><h1>Karaoké</h1><p>Ouverture du grand écran…</p><a class="button primary" href="../?projection=1&amp;from=game-center&amp;v=kara2">Ouvrir le karaoké</a></div>
+</section>
+<section id="bingo-panel" class="page quiz-projection-panel" aria-label="Bingo musical – écran public" hidden>
+  <div class="display-welcome"><h1>Bingo musical</h1><p>Ouverture du jeu…</p><a class="button primary" href="bingo-musical/?projection=1&amp;from=game-center&amp;v=bingo1">Ouvrir le Bingo musical</a></div>
 </section>
 <section id="welcome-panel" class="page display-welcome" hidden><img src="https://djice022-hub.github.io/dj-ice/logo.webp" alt="DJ ICE"><h1 id="display-event">Soirée DJ ICE</h1><p>Les jeux vont bientôt commencer !</p></section>
 </main>
