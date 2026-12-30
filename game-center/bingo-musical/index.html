@@ -30,6 +30,12 @@
 <script>
 'use strict';
 (()=>{
+const retiredQuery=new URLSearchParams(location.search);
+const retiredPublic=retiredQuery.get('projection')==='1';
+try{const k='djice-game-center-v1',previous=JSON.parse(localStorage.getItem(k));if(previous&&['bingo','months'].includes(previous.mode)){const next={...previous,mode:'home'};localStorage.setItem(k,JSON.stringify(next));try{const c=new BroadcastChannel(k);c.postMessage(next);c.close();}catch{}}}catch{}
+location.replace(new URL('../?'+(retiredPublic?'ecran=1&':'')+'v=trim1',location.href).href);
+return;
+
 const $=id=>document.getElementById(id);
 const HUB='djice-game-center-v1',STATE='djice-bingo-public-v1',CONFIG='djice-bingo-config-v1',DB='djice-bingo-audio-v1';
 const publicMode=new URLSearchParams(location.search).get('projection')==='1',fromHub=new URLSearchParams(location.search).get('from')==='game-center';
