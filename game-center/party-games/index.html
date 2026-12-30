@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#141219">
+<title>Jeux DJ ICE</title>
+<link rel="stylesheet" href="party-games.css?v=party1">
+</head>
+<body>
+<div id="host" hidden>
+<header class="topbar"><a href="../?v=party1" class="brand" id="brand-back"><img src="https://djice022-hub.github.io/dj-ice/logo.webp" alt="Logo DJ ICE"><span><strong>DJ ICE</strong><small id="brand-game">RÉGIE</small></span></a><nav class="top-actions"><a class="button" href="../?v=party1" id="back">← Game Center</a><button type="button" class="button" id="open-display">▣ Écran public</button><button type="button" class="button" id="host-full" title="Plein écran">⛶</button></nav></header>
+<main class="host-main">
+<section class="intro"><div><p class="eyebrow">ANIMATION DJ ICE</p><h1 id="host-title"></h1><p class="muted" id="host-desc"></p></div><div class="session"><span class="dot"></span> Sauvegarde sur cet appareil</div></section>
+<div class="metrics" id="metrics"></div>
+<nav class="tabs" aria-label="Régie"><button class="button active" type="button" data-tab="play" aria-pressed="true">Partie</button><button class="button" type="button" data-tab="prepare" aria-pressed="false">Préparation</button></nav>
+<section id="play-tab" class="layout">
+<div class="left">
+<section class="panel stage"><div class="panel-head"><div><h2 id="stage-heading"></h2><p id="stage-subtitle" class="muted"></p></div><span class="pill" id="phase">EN ATTENTE</span></div>
+<div class="stage-preview"><div class="round-info"><span id="round-label" class="eyebrow"></span><span id="clock" class="clock">—</span></div><p id="category" class="eyebrow"></p><div id="prompt"></div><div id="host-answer" class="answer-private"></div><div class="progressbar"><i id="progress"></i></div></div>
+<div class="controls"><button type="button" class="button gold" id="start">▶ Lancer la manche</button><button type="button" class="button" id="pause">Pause</button><button type="button" class="button" id="reveal">Révéler</button><button type="button" class="button" id="next">Suivante →</button></div>
+<div id="special-controls"></div><p class="status" id="status" role="status"></p></section>
+<section class="panel" id="result-panel"><div class="panel-head"><div><h2 id="result-heading"></h2><p id="result-description" class="muted"></p></div></div><div id="result-controls"></div><div id="history"></div></section>
+</div>
+<aside class="right"><section class="panel"><div class="panel-head"><div><h2>Écran public</h2><p class="muted">Choisis l’affichage du vidéoprojecteur.</p></div></div><div class="view-picker"><button type="button" class="button" data-view="welcome" aria-pressed="true">Accueil</button><button type="button" class="button" data-view="rules" aria-pressed="false">Règles</button><button type="button" class="button" data-view="game" aria-pressed="false">Partie</button><button type="button" class="button" data-view="final" aria-pressed="false">Résultats</button></div><form id="event-form" class="field"><label for="event-name">Nom de l'événement</label><input id="event-name" maxlength="60" required><button class="button small" type="submit">Enregistrer</button></form></section>
+<section class="panel"><div class="panel-head"><div><h2 id="roster-heading"></h2><p id="roster-desc" class="muted"></p></div></div><div id="roster"></div></section>
+<section class="panel"><h2>Nouvelle partie</h2><p class="muted">Les questions et réglages restent enregistrés. La progression sera remise à zéro.</p><button type="button" class="button danger" id="reset">Recommencer</button></section>
+</aside></section>
+<section id="prepare-tab" class="layout" hidden>
+<div class="left"><section class="panel"><div class="panel-head"><div><h2 id="bank-heading"></h2><p id="bank-help" class="muted"></p></div></div><form id="bank-form" class="field"><label for="bank-input" id="bank-label"></label><textarea id="bank-input" rows="14" maxlength="30000" spellcheck="false" required></textarea><p class="hint" id="bank-example"></p><div class="controls"><button class="button gold" type="submit" id="save-bank">Enregistrer la liste</button><button class="button" type="button" id="default-bank">Liste par défaut</button></div><p class="status" id="bank-status" role="status"></p></form></section></div>
+<aside class="right"><section class="panel"><h2>Réglages de la partie</h2><form id="settings-form" class="field"><label for="names" id="names-label"></label><textarea id="names" rows="7" maxlength="1000" required></textarea><p class="hint" id="names-help"></p><label for="duration">Durée d’une manche (secondes)</label><input type="number" id="duration" min="10" max="180" step="1" required><label id="shuffle-label" class="check"><input type="checkbox" id="shuffle"> Mélanger les questions au départ</label><button class="button gold" type="submit" id="save-settings">Enregistrer les réglages</button><p class="status" id="settings-status" role="status"></p></form></section><section class="panel"><h2>Conseil animateur</h2><p class="muted" id="tip"></p></section></aside>
+</section>
+</main><footer>DJ ICE · Game Center <span>Régie et écran public sur le même navigateur</span></footer>
+</div>
+<div id="public" hidden>
+<button type="button" id="public-full" class="public-full" aria-label="Plein écran">⛶</button>
+<main class="public-main">
+<section id="pub-welcome" class="public-card welcome">
+<div class="welcome-copy"><img src="https://djice022-hub.github.io/dj-ice/logo.webp" alt="DJ ICE" class="logo"><p class="eyebrow" id="welcome-event">SOIRÉE DJ ICE</p><h1 id="welcome-title"></h1><p id="welcome-desc" class="welcome-desc"></p><span class="pill"><span class="dot"></span> Le jeu va bientôt commencer</span></div><div class="welcome-visual" id="welcome-art" aria-hidden="true"></div>
+</section>
+<section id="pub-rules" class="public-card rules" hidden><div class="rules-top"><div><p class="eyebrow" id="rules-game"></p><h1>Les règles <em>du jeu.</em></h1></div><img src="https://djice022-hub.github.io/dj-ice/logo.webp" alt="DJ ICE" class="logo"></div><div class="rule-grid" id="rule-grid"></div><p id="rule-note" class="rule-note"></p></section>
+<section id="pub-game" class="public-card public-game" hidden><div class="public-round"><div><p class="eyebrow" id="pub-event"></p><h2 id="pub-round"></h2></div><span id="pub-phase" class="pill">EN ATTENTE</span></div><div class="public-stage"><div><p id="pub-category" class="eyebrow"></p><div id="pub-prompt"></div><p class="public-subtitle" id="pub-subtitle"></p></div><div class="timer-circle"><strong id="public-clock">—</strong><small>SECONDES</small><div class="progressbar"><i id="public-progress"></i></div></div></div><div id="public-results"></div><div id="public-roster" class="public-roster"></div></section>
+<section id="pub-final" class="public-card final" hidden><img src="https://djice022-hub.github.io/dj-ice/logo.webp" alt="DJ ICE" class="logo"><p class="eyebrow">DJ ICE · RÉSULTATS</p><div class="trophy" aria-hidden="true">✦</div><h1 id="winner-title">Bravo !</h1><p id="winner-subtitle" class="winner-subtitle"></p><div id="final-results" class="final-results"></div></section>
+</main></div>
+<noscript>Active JavaScript pour utiliser les jeux DJ ICE.</noscript>
+<script src="party-games.js?v=party1"></script>
+</body></html>
