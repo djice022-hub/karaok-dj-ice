@@ -36,7 +36,7 @@ const send=(channel,data)=>{try{channel?.postMessage(data);}catch{}};
 function mode(value){const s={...hub(),mode:value};save(HUB,s);send(hubBus,s);}
 function fs(){try{const p=document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();p?.catch(()=>alert('Utilise F11 pour le plein écran.'));}catch{alert('Utilise F11 pour le plein écran.');}}
 $('public-fs').onclick=fs;$('host-fs').onclick=fs;
-function exitPublic(data){if(!publicMode||!fromHub||!data||!['home','wheel','scores','master-quiz','blind-test'].includes(data.mode))return;location.replace(new URL('./game-center/?ecran=1&v=kara2',location.href).href);}
+function exitPublic(data){if(!publicMode||!fromHub||!data||!['home','wheel','scores','master-quiz','blind-test','bingo'].includes(data.mode))return;location.replace(new URL('./game-center/?ecran=1&v=bingo1',location.href).href);}
 if(hubBus)hubBus.onmessage=e=>exitPublic(e.data);window.addEventListener('storage',e=>{if(e.key===HUB&&e.newValue){try{exitPublic(JSON.parse(e.newValue));}catch{}}});
 const formats=['en_attente','en_cours','chante'], labels={en_attente:'En attente',en_cours:'Sur scène',chante:'Chantée'};
 const prefs=read(PREF,{})||{};let eventName=clean(prefs.event,60)||clean(hub().event,60)||'Soirée DJ ICE';
