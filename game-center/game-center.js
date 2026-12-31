@@ -11,25 +11,58 @@
  };
  const validGame=key=>Object.prototype.hasOwnProperty.call(games,key);
  const launcherEmbedded=(()=>{try{return !isPublic&&q.get('launcher')==='1'&&parent!==window&&parent.location.origin===location.origin}catch{return false}})();
+ const sidebarCommands=(()=>{try{return launcherEmbedded&&parent.document.documentElement.classList.contains('launcher-game-commands')}catch{return false}})();
  if(launcherEmbedded){
    document.documentElement.classList.add('launcher-embedded');
-   // The game is same-origin. Hide only the viewport scrollbar; scrolling still works.
+   if(sidebarCommands)document.documentElement.classList.add('launcher-sidebar-commands');
+   // Remove only redundant host chrome, never the projected or standalone screens.
    $('host-frame').addEventListener('load',()=>{
      try{
        const doc=$('host-frame').contentDocument;
-       if(!doc?.head||doc.getElementById('launcher-scrollbar-style'))return;
+       if(!active||!doc?.head||doc.getElementById('launcher-scrollbar-style'))return;
        const style=doc.createElement('style');style.id='launcher-scrollbar-style';
-       style.textContent='html,body{scrollbar-width:none!important}html::-webkit-scrollbar,body::-webkit-scrollbar{display:none!important}';
-       doc.head.append(style);
+       let css='html,body{scrollbar-width:none!important}html::-webkit-scrollbar,body::-webkit-scrollbar{display:none!important}';
+       if(active==='karaoke'){
+         css+='#regie>header.top{display:none!important}';
+         // The lock is still available in the existing settings card.
+         const lock=doc.getElementById('lock'), pin=doc.getElementById('change-pin');
+         if(lock&&pin?.parentElement)pin.parentElement.append(lock);
+       }else if(active==='master-quiz'){
+         if(sidebarCommands){
+           css+='header.mq-header{display:none!important} #host-tabs-container{flex-wrap:wrap;align-self:flex-start;margin:0 0 16px;max-width:100%}';
+           // These are actual game navigation tabs, not a duplicate header.
+           const tabs=doc.getElementById('host-tabs-container'), main=doc.getElementById('main-container');
+           if(tabs&&main)main.prepend(tabs);
+         }else{
+           // Older cached launchers retain essential quiz buttons until refreshed.
+           css+='.mq-header-brand{display:none!important}';
+         }
+       }else if(active==='blind-test'){
+         css+='header.top{display:none!important}';
+       }else if(active==='emoji'||active==='word'){
+         css+='header.topbar{display:none!important}';
+       }
+       style.textContent=css;doc.head.append(style);
+       tellLauncher();
      }catch{}
    });
  }
 
- let lastLauncherGame;
+ let lastLauncherState;
+ function getControls(){
+   let masterEffects=null;
+   if(active==='master-quiz')try{
+     const pressed=$('host-frame').contentDocument?.getElementById('bgm-btn')?.getAttribute('aria-pressed');
+     if(pressed==='true'||pressed==='false')masterEffects=pressed==='true';
+   }catch{}
+   return {game:active,waiting:!!active&&state.mode!==active,masterEffects};
+ }
  function tellLauncher(){
-   if(!launcherEmbedded||lastLauncherGame===active)return;
-   lastLauncherGame=active;
-   try{parent.postMessage({type:'DJICE_LAUNCHER_GAME',game:active},location.origin)}catch{}
+   if(!launcherEmbedded)return;
+   const controls=getControls(), signature=JSON.stringify(controls);
+   if(lastLauncherState===signature)return;
+   lastLauncherState=signature;
+   try{parent.postMessage({type:'DJICE_LAUNCHER_GAME',...controls},location.origin)}catch{}
  }
 
  const clean=(v,max=60)=>typeof v==='string'?v.trim().slice(0,max):'';
@@ -92,7 +125,20 @@
  function showActive(){if(active){publish({mode:active});notify('Jeu affiché sur l’écran public.')}}
  // Bridge for the existing, same-origin game controls, without opening new projections.
  function selectGame(key){if(key===null){if(active!==null)goHome();return;}if(validGame(key)&&active!==key)launch(key);}
- window.DJICEGameCenter=Object.freeze({openPublic,goHome,showActive,notify,selectGame});
+ function command(name){
+   const ids={waiting:'show-waiting',public:'open-display',fullscreen:'fullscreen',questions:'questions-dialog',teams:'team-dialog',settings:'settings-dialog'};
+   if(name==='rename'||name==='effects'){
+     if(active==='master-quiz')try{
+       $('host-frame').contentDocument?.getElementById(name==='rename'?'game-title-display':'bgm-btn')?.click();
+       tellLauncher();
+     }catch{}
+     return;
+   }
+   if(!Object.prototype.hasOwnProperty.call(ids,name))return;
+   if(['questions','teams','settings'].includes(name))document.querySelector('[data-dialog="'+ids[name]+'"]')?.click();
+   else $(ids[name]).click();
+ }
+ window.DJICEGameCenter=Object.freeze({openPublic,goHome,showActive,notify,selectGame,command,getControls});
  function onMessage(e){if(e.origin!==location.origin||e.source!==$('host-frame').contentWindow)return;if(e.data?.type==='djice-home')goHome()}
  addEventListener('message',onMessage);
  async function fullscreen(){try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch{notify('Utilise F11 pour le plein écran.')}}

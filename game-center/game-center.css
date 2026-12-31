@@ -49,3 +49,7 @@ html.launcher-embedded body:has(#control-panel:not([hidden])) #main{flex:1;displ
 html.launcher-embedded #control-panel:not([hidden]){flex:1;display:flex;flex-direction:column;min-height:0}
 html.launcher-embedded #host-frame{flex:1;min-height:0;height:100%;width:100%;border-radius:10px}
 html.launcher-embedded body:has(#control-panel:not([hidden])) footer{flex-shrink:0;width:100%;padding:7px 12px}
+
+/* The Launcher provides these commands in its sidebar; no duplicate game header. */
+html.launcher-sidebar-commands .topbar{display:none!important}
+html.launcher-sidebar-commands body:has(#control-panel:not([hidden])) #main{padding-top:0}
