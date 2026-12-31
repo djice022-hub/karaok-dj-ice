@@ -53,3 +53,5 @@ html.launcher-embedded body:has(#control-panel:not([hidden])) footer{flex-shrink
 /* The Launcher provides these commands in its sidebar; no duplicate game header. */
 html.launcher-sidebar-commands .topbar{display:none!important}
 html.launcher-sidebar-commands body:has(#control-panel:not([hidden])) #main{padding-top:0}
+
+.home-public-button{margin-top:12px;width:100%;max-width:440px;justify-content:center}

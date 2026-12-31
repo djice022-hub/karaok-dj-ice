@@ -78,7 +78,7 @@
  function receive(raw){state=normalize(raw);render()}
  if(bus)bus.onmessage=e=>receive(e.data);
  addEventListener('storage',e=>{if(e.key===KEY)receive(read(KEY,{}))});
- function gameUrl(key,which,tab){const u=new URL(games[key][which],location.href);u.searchParams.set('from','game-center');u.searchParams.set('gcFrame','1');u.searchParams.set('v','karaoffline1');if(tab)u.searchParams.set('gcTab',tab);return u.href}
+ function gameUrl(key,which,tab){const u=new URL(games[key][which],location.href);u.searchParams.set('from','game-center');u.searchParams.set('gcFrame','1');u.searchParams.set('v',launcherEmbedded&&key==='karaoke'&&which==='host'?'launcher21':'karaoffline1');if(tab)u.searchParams.set('gcTab',tab);return u.href}
  function render(){
    if(isPublic){
      $('display-event').textContent=state.event;$('waiting-text').textContent=state.waiting;
@@ -150,7 +150,7 @@
  }
  $('event-form').onsubmit=e=>{e.preventDefault();const name=clean($('event-name').value);if(name){publish({event:name});notify('Nom de l’événement enregistré.')}};
  $('waiting-form').onsubmit=e=>{e.preventDefault();const text=clean($('waiting-message').value,140);if(!text)return;publish({waiting:text});notify('Message d’attente enregistré.')};
- $('open-display').onclick=openPublic;$('show-waiting').onclick=()=>{if(launcherEmbedded&&active&&state.mode!==active)showActive();else showWaiting();};$('broadcast-game').onclick=showActive;
+ $('open-display').onclick=openPublic;$('home-open-display').onclick=()=>{publish({mode:'home'});openPublic();};$('show-waiting').onclick=()=>{if(launcherEmbedded&&active&&state.mode!==active)showActive();else showWaiting();};$('broadcast-game').onclick=showActive;
  $('home-nav').onclick=goHome;$('hub-brand').onclick=e=>{e.preventDefault();goHome()};
  $('resume-game').onclick=()=>launch(prefs.lastGame);
  $('game-select').onchange=e=>{if(e.target.value)launch(e.target.value)};
