@@ -11,6 +11,20 @@
  };
  const validGame=key=>Object.prototype.hasOwnProperty.call(games,key);
  const launcherEmbedded=(()=>{try{return !isPublic&&q.get('launcher')==='1'&&parent!==window&&parent.location.origin===location.origin}catch{return false}})();
+ if(launcherEmbedded){
+   document.documentElement.classList.add('launcher-embedded');
+   // The game is same-origin. Hide only the viewport scrollbar; scrolling still works.
+   $('host-frame').addEventListener('load',()=>{
+     try{
+       const doc=$('host-frame').contentDocument;
+       if(!doc?.head||doc.getElementById('launcher-scrollbar-style'))return;
+       const style=doc.createElement('style');style.id='launcher-scrollbar-style';
+       style.textContent='html,body{scrollbar-width:none!important}html::-webkit-scrollbar,body::-webkit-scrollbar{display:none!important}';
+       doc.head.append(style);
+     }catch{}
+   });
+ }
+
  let lastLauncherGame;
  function tellLauncher(){
    if(!launcherEmbedded||lastLauncherGame===active)return;
@@ -48,6 +62,13 @@
    $('resume-game').hidden=!validGame(prefs.lastGame);
    $('resume-game').textContent=validGame(prefs.lastGame)?'Reprendre · '+games[prefs.lastGame].name:'Reprendre';
    $('broadcast-game').disabled=!active||state.mode===active;
+   // The top action restores the game after the waiting screen, replacing the hidden toolbar button.
+   if(launcherEmbedded){
+     const resume=!!active&&state.mode!==active;
+     $('show-waiting').textContent=resume?'Diffuser le jeu':'Écran d’attente';
+     $('show-waiting').title=resume?'Réafficher le jeu sur l’écran public':'Afficher l’écran d’attente sur le vidéoprojecteur';
+   }
+
    for(const b of document.querySelectorAll('[data-switch]')){const on=b.dataset.switch===active;b.classList.toggle('active',on);b.setAttribute('aria-pressed',String(on))}
    $('game-select').value=active||'';
    tellLauncher();
@@ -83,7 +104,7 @@
  }
  $('event-form').onsubmit=e=>{e.preventDefault();const name=clean($('event-name').value);if(name){publish({event:name});notify('Nom de l’événement enregistré.')}};
  $('waiting-form').onsubmit=e=>{e.preventDefault();const text=clean($('waiting-message').value,140);if(!text)return;publish({waiting:text});notify('Message d’attente enregistré.')};
- $('open-display').onclick=openPublic;$('show-waiting').onclick=showWaiting;$('broadcast-game').onclick=showActive;
+ $('open-display').onclick=openPublic;$('show-waiting').onclick=()=>{if(launcherEmbedded&&active&&state.mode!==active)showActive();else showWaiting();};$('broadcast-game').onclick=showActive;
  $('home-nav').onclick=goHome;$('hub-brand').onclick=e=>{e.preventDefault();goHome()};
  $('resume-game').onclick=()=>launch(prefs.lastGame);
  $('game-select').onchange=e=>{if(e.target.value)launch(e.target.value)};
@@ -127,5 +148,6 @@
  function renderHealth(){if(!storageOK)notify('Stockage local bloqué. Les parties ne pourront pas être reprises.')}
  render();renderHealth();
 })();
+
 
 
