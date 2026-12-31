@@ -10,6 +10,14 @@
   word:{name:'Le Mot mystère',host:'party-games/?game=word',public:'party-games/?game=word&projection=1'}
  };
  const validGame=key=>Object.prototype.hasOwnProperty.call(games,key);
+ const launcherEmbedded=(()=>{try{return !isPublic&&q.get('launcher')==='1'&&parent!==window&&parent.location.origin===location.origin}catch{return false}})();
+ let lastLauncherGame;
+ function tellLauncher(){
+   if(!launcherEmbedded||lastLauncherGame===active)return;
+   lastLauncherGame=active;
+   try{parent.postMessage({type:'DJICE_LAUNCHER_GAME',game:active},location.origin)}catch{}
+ }
+
  const clean=(v,max=60)=>typeof v==='string'?v.trim().slice(0,max):'';
  let storageOK=true, toastTimer, active=null, publicGame=null, publicWindow=null, audioCtx=null;
  function read(key,fallback){try{return JSON.parse(localStorage.getItem(key))??fallback}catch{storageOK=false;return fallback}}
@@ -42,6 +50,7 @@
    $('broadcast-game').disabled=!active||state.mode===active;
    for(const b of document.querySelectorAll('[data-switch]')){const on=b.dataset.switch===active;b.classList.toggle('active',on);b.setAttribute('aria-pressed',String(on))}
    $('game-select').value=active||'';
+   tellLauncher();
  }
  function openPublic(){
    if(publicWindow&&!publicWindow.closed){try{publicWindow.focus();notify('Écran public déjà ouvert.');return}catch{}}
@@ -61,7 +70,8 @@
  function showWaiting(){publish({mode:'home'});notify('Écran d’attente affiché. La régie reste ouverte.')}
  function showActive(){if(active){publish({mode:active});notify('Jeu affiché sur l’écran public.')}}
  // Bridge for the existing, same-origin game controls, without opening new projections.
- window.DJICEGameCenter=Object.freeze({openPublic,goHome,showActive,notify});
+ function selectGame(key){if(key===null){if(active!==null)goHome();return;}if(validGame(key)&&active!==key)launch(key);}
+ window.DJICEGameCenter=Object.freeze({openPublic,goHome,showActive,notify,selectGame});
  function onMessage(e){if(e.origin!==location.origin||e.source!==$('host-frame').contentWindow)return;if(e.data?.type==='djice-home')goHome()}
  addEventListener('message',onMessage);
  async function fullscreen(){try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch{notify('Utilise F11 pour le plein écran.')}}
@@ -117,4 +127,5 @@
  function renderHealth(){if(!storageOK)notify('Stockage local bloqué. Les parties ne pourront pas être reprises.')}
  render();renderHealth();
 })();
+
 
