@@ -151,6 +151,9 @@
         .mq-host-tabs button { font-size:12px; min-height:35px; padding:8px 11px!important; color:#aa9eb5; }
         .mq-host-tabs button[aria-current="page"] { color:#22170d!important; background:linear-gradient(112deg,#f3d49a,#d6ac6c)!important; box-shadow:none!important; }
         .mq-host-tabs button:not([aria-current="page"]):hover { color:#f1e7f2!important; background:#302638; }
+        .mq-host-tabs #mq-reset-game { border:1px solid #884c5c; border-radius:8px; background:#39232e; color:#f5bcc8; white-space:nowrap; margin-left:5px; font-weight:800; }
+        .mq-host-tabs #mq-reset-game:hover { background:#623341; border-color:#d68296; color:#fff1f4!important; }
+        body:not(.mq-host) #mq-reset-game { display:none!important; }
         #main-container { max-width:1510px!important; padding:clamp(18px,3vw,38px) clamp(16px,3vw,44px); justify-content:center; min-width:0; }
         .mq-host #main-container { justify-content:flex-start; }
         .mq-host .mq-header-inner { max-width:1660px!important; }
@@ -356,6 +359,9 @@
                 </button>
                 <button id="tab-finale" onclick="switchView('finale')" class="px-3.5 py-1.5 rounded-lg font-bold transition-all text-slate-400 hover:text-white">
                     <i class="fa-solid fa-stopwatch mr-1.5"></i> Finale
+                </button>
+                <button id="mq-reset-game" type="button" onclick="resetGame()" title="Réinitialiser la partie" aria-label="Reset — Réinitialiser la partie">
+                    <i class="fa-solid fa-rotate-left mr-1" aria-hidden="true"></i> Reset
                 </button>
             </div>
 
@@ -878,26 +884,48 @@
             try { localStorage.setItem('master_quiz_questions', JSON.stringify(presetQuestions)); } catch (e) { alert('Sauvegarde locale impossible : les questions seront perdues à la fermeture.'); }
         }
 
-        let gameState = {
-            activeView: 'welcome',
-            publicView: 'welcome',
-            title: "Le Master Quiz",
-            teamA: { name: "Équipe A", score: 0 },
-            teamB: { name: "Équipe B", score: 0 },
-            roundBank: 0,
-            strikes: 0,
-            currentQuestion: freshQuestion(presetQuestions[0]),
-            roundTitle: "Manche 1",
-            round: 1,
-            multiplier: 1,
-            finalTimer: 20,
-            finalData: Array(5).fill(null).map(() => ({
-                c1Text: '', c1Pts: 0, c1Rev: false,
-                c2Text: '', c2Pts: 0, c2Rev: false
-            }))
-        };
+        function newQuizState(title = "Le Master Quiz", teamA = "Équipe A", teamB = "Équipe B") {
+            return {
+                activeView: 'welcome',
+                publicView: 'welcome',
+                title,
+                teamA: { name: teamA, score: 0 },
+                teamB: { name: teamB, score: 0 },
+                roundBank: 0,
+                strikes: 0,
+                currentQuestion: freshQuestion(presetQuestions[0]),
+                roundTitle: "Manche 1",
+                round: 1,
+                multiplier: 1,
+                finalTimer: 20,
+                finalData: Array(5).fill(null).map(() => ({
+                    c1Text: '', c1Pts: 0, c1Rev: false,
+                    c2Text: '', c2Pts: 0, c2Rev: false
+                }))
+            };
+        }
+        let gameState = newQuizState();
 
         let timerInterval = null;
+        let buzzerTimeout = null;
+
+        function clearBuzzerBanner() {
+            if (buzzerTimeout !== null) clearTimeout(buzzerTimeout);
+            buzzerTimeout = null;
+            document.getElementById('buzzer-banner').classList.add('opacity-0');
+        }
+
+        function resetGame() {
+            if (!isHostWindow) return;
+            if (!confirm("Réinitialiser la partie ? Les scores, la cagnotte, les fautes et la finale seront effacés. Les noms des équipes, le titre et la banque de questions seront conservés.")) return;
+            pauseFinalTimer();
+            clearBuzzerBanner();
+            const revision = Math.max(Date.now(), (Number(gameState.resetRevision) || 0) + 1);
+            gameState = newQuizState(gameState.title, gameState.teamA.name, gameState.teamB.name);
+            gameState.resetRevision = revision;
+            updateUI();
+            syncState();
+        }
 
         function publishGameCenterMode(mode) {
             let state = {};
@@ -1423,7 +1451,11 @@
                 QUIZ_VIEWS.includes(state.activeView);
         }
         function receiveState(state) {
-            if (!isHostWindow && validQuizState(state)) { gameState = state; updateUI(); }
+            if (!isHostWindow && validQuizState(state)) {
+                if (state.resetRevision && state.resetRevision !== gameState.resetRevision) clearBuzzerBanner();
+                gameState = state;
+                updateUI();
+            }
         }
         function restoreQuizState() {
             try {
@@ -1488,8 +1520,9 @@
                 card.className = "bg-red-600 text-white font-black text-2xl md:text-4xl px-8 py-3 rounded-2xl shadow-2xl border-2 border-white uppercase tracking-widest flex items-center gap-3 animate-bounce";
             }
 
+            clearBuzzerBanner();
             banner.classList.remove('opacity-0');
-            setTimeout(() => banner.classList.add('opacity-0'), 2500);
+            buzzerTimeout = setTimeout(clearBuzzerBanner, 2500);
         }
 
         document.body.classList.toggle('mq-host', isHostWindow);

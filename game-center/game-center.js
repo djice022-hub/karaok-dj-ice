@@ -78,7 +78,7 @@
  function receive(raw){state=normalize(raw);render()}
  if(bus)bus.onmessage=e=>receive(e.data);
  addEventListener('storage',e=>{if(e.key===KEY)receive(read(KEY,{}))});
- function gameUrl(key,which,tab){const u=new URL(games[key][which],location.href);u.searchParams.set('from','game-center');u.searchParams.set('gcFrame','1');u.searchParams.set('v',launcherEmbedded&&key==='karaoke'&&which==='host'?'launcher21':'karaoffline1');if(tab)u.searchParams.set('gcTab',tab);return u.href}
+ function gameUrl(key,which,tab){const u=new URL(games[key][which],location.href);u.searchParams.set('from','game-center');u.searchParams.set('gcFrame','1');u.searchParams.set('v',launcherEmbedded&&key==='karaoke'&&which==='host'?'launcher21':key==='master-quiz'?'masterreset1':'karaoffline1');if(tab)u.searchParams.set('gcTab',tab);return u.href}
  function render(){
    if(isPublic){
      $('display-event').textContent=state.event;$('waiting-text').textContent=state.waiting;
