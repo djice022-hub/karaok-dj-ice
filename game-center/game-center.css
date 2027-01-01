@@ -121,3 +121,8 @@ body.public-mode:not(.live-public) #waiting-text{
 }
 @keyframes public-vinyl-spin{to{transform:rotate(360deg)}}
 @media (prefers-reduced-motion:reduce){.public-vinyl-platter{animation:none!important}}
+
+/* Integrated fallback for standalone users and older Launcher versions. */
+#gc-public-preview{position:fixed;inset:0;z-index:9000;background:#0b0910;overflow:hidden}
+#gc-preview-frame{display:block;position:absolute;inset:0;border:0;width:100%;height:100%}
+#gc-public-back{position:absolute;z-index:1;top:14px;left:14px}

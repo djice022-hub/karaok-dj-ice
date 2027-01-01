@@ -3,7 +3,7 @@
 const CACHE='djice-game-center-offline-karaoke1';
 const scope=new URL(self.registration.scope);
 const karaoke=['./','./index.html','./game-center/game-bridge.js?v=regie8','./game-center/karaoke-local.js?v=karaoffline1','./game-center/offline-prepare.js?v=karaoffline1'];
-const gameCenter=['./game-center/','./game-center/index.html','./game-center/game-center.css?v=vinyl1','./game-center/game-center.js?v=vinyl1','./game-center/master-quiz/','./game-center/master-quiz/index.html','./game-center/blind-test/','./game-center/blind-test/index.html','./game-center/party-games/','./game-center/party-games/index.html','./game-center/party-games/party-games.css?v=party1','./game-center/party-games/party-games.js?v=regie8'];
+const gameCenter=['./game-center/','./game-center/index.html','./game-center/game-center.css?v=vinyl2','./game-center/game-center.js?v=vinyl2','./game-center/master-quiz/','./game-center/master-quiz/index.html','./game-center/blind-test/','./game-center/blind-test/index.html','./game-center/party-games/','./game-center/party-games/index.html','./game-center/party-games/party-games.css?v=party1','./game-center/party-games/party-games.js?v=regie8'];
 const logo=new URL('/dj-ice/logo.webp',scope.origin).href;
 const styleAssets=['https://cdn.tailwindcss.com/','https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css','https://fonts.googleapis.com/css2?family=Teko:wght@600;700&family=Montserrat:wght@500;700;800;900&family=Share+Tech+Mono&display=swap'];
 const sdk=['https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js','https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js'];

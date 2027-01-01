@@ -106,9 +106,22 @@
    $('game-select').value=active||'';
    tellLauncher();
  }
- // Use a standard out-of-Launcher link, not an app-style popup.
- // The public page shares the same local game session even without an opener.
- function openPublic(){if(!isPublic)$('open-display').click();}
+ // The Launcher opens its integrated projection. Old versions use the local preview.
+ let publicReturnFocus=null;
+ function openPublic(){
+   if(isPublic)return;
+   if(launcherEmbedded)try{
+     if(typeof parent.DJICELauncherPublic?.open==='function'){parent.DJICELauncherPublic.open();return;}
+   }catch{}
+   if(!$('gc-public-preview').hidden)return;
+   publicReturnFocus=document.activeElement;
+   const url=new URL('./',location.href);url.searchParams.set('ecran','1');url.searchParams.set('v','vinyl2');
+   $('gc-preview-frame').src=url.href;$('gc-public-preview').hidden=false;$('gc-public-back').focus();
+ }
+ function closePublic(){
+   $('gc-public-preview').hidden=true;$('gc-preview-frame').src='about:blank';
+   publicReturnFocus?.focus();publicReturnFocus=null;
+ }
  function launch(key,tab=''){
    if(!validGame(key))return;
    if(active===key&&!tab){publish({mode:key});return}
@@ -143,11 +156,12 @@
  document.addEventListener('fullscreenchange',()=>{$('fullscreen').querySelector('.fs-label').textContent=document.fullscreenElement?'Quitter le plein écran':'Plein écran'});
  document.body.classList.toggle('public-mode',isPublic);
  if(isPublic){
-   document.title='Écran public | DJ ICE Game Center';document.querySelector('.brand').href='?ecran=1&v=vinyl1';render();return;
+   document.title='Écran public | DJ ICE Game Center';document.querySelector('.brand').href='?ecran=1&v=vinyl2';render();return;
  }
  $('event-form').onsubmit=e=>{e.preventDefault();const name=clean($('event-name').value);if(name){publish({event:name});notify('Nom de l’événement enregistré.')}};
  $('waiting-form').onsubmit=e=>{e.preventDefault();const text=clean($('waiting-message').value,140);if(!text)return;publish({waiting:text});notify('Message d’attente enregistré.')};
- $('open-display').onclick=()=>{notify('Écran public : ouvre l’onglet sur ton vidéoprojecteur.');};$('home-open-display').onclick=()=>{publish({mode:'home'});notify('Écran public : ouvre l’onglet sur ton vidéoprojecteur.');};$('show-waiting').onclick=()=>{if(launcherEmbedded&&active&&state.mode!==active)showActive();else showWaiting();};$('broadcast-game').onclick=showActive;
+ $('gc-public-back').onclick=closePublic;
+ $('open-display').onclick=openPublic;$('home-open-display').onclick=()=>{publish({mode:'home'});openPublic();};$('show-waiting').onclick=()=>{if(launcherEmbedded&&active&&state.mode!==active)showActive();else showWaiting();};$('broadcast-game').onclick=showActive;
  $('home-nav').onclick=goHome;$('hub-brand').onclick=e=>{e.preventDefault();goHome()};
  $('resume-game').onclick=()=>launch(prefs.lastGame);
  $('game-select').onchange=e=>{if(e.target.value)launch(e.target.value)};

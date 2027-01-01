@@ -7,9 +7,9 @@
 <meta name="theme-color" content="#101014">
 <link rel="icon" href="https://djice022-hub.github.io/dj-ice/logo.webp">
 <script>if(new URLSearchParams(location.search).get('ecran')==='1')document.documentElement.classList.add('public-entry');</script>
-<link rel="stylesheet" href="game-center.css?v=vinyl1">
+<link rel="stylesheet" href="game-center.css?v=vinyl2">
 <script defer src="offline-prepare.js?v=karaoffline1"></script>
-<script defer src="game-center.js?v=vinyl1"></script>
+<script defer src="game-center.js?v=vinyl2"></script>
 </head>
 <body>
 <header class="topbar">
@@ -22,7 +22,7 @@
   </nav>
   <div class="top-actions">
     <button id="show-waiting" class="button secondary" type="button">Écran d’attente</button>
-    <a id="open-display" class="button secondary" href="./?ecran=1&amp;v=vinyl1" target="_blank" rel="noopener noreferrer"><span class="screen-icon" aria-hidden="true"></span> Écran public</a>
+    <button id="open-display" class="button secondary" type="button"><span class="screen-icon" aria-hidden="true"></span> Écran public</button>
     <button id="fullscreen" class="button secondary fullscreen-button" type="button" aria-label="Activer le plein écran"><span aria-hidden="true" class="expand-icon">⛶</span><span class="fs-label">Plein écran</span></button>
   </div>
 </header>
@@ -34,7 +34,7 @@
       <h1>Place au <em>jeu.</em></h1>
       <p>Un seul espace pour faire jouer, chanter et vibrer tes invités.</p>
       <form class="event-form" id="event-form"><label for="event-name">Nom de l'événement</label><div class="event-input"><input id="event-name" maxlength="60" placeholder="Soirée DJ ICE" required><button class="button primary" type="submit">Enregistrer</button></div></form>
-      <a class="button secondary home-public-button" id="home-open-display" href="./?ecran=1&amp;v=vinyl1" target="_blank" rel="noopener noreferrer"><span class="screen-icon" aria-hidden="true"></span> Écran public des invités</a>
+      <button class="button secondary home-public-button" id="home-open-display" type="button"><span class="screen-icon" aria-hidden="true"></span> Écran public des invités</button>
       <div class="local-info"><span class="online-dot"></span> Session enregistrée sur cet appareil · <span id="network-status"></span></div>
       <button class="button secondary resume-button" id="resume-game" type="button" hidden>Reprendre</button>
     </div>
@@ -113,6 +113,7 @@
  <hr><h3>Mode hors connexion</h3><p>Prépare les cinq jeux sur cet appareil avant la soirée. Importe aussi tes fichiers du Blind Test. Le karaoké fonctionne en local ; le QR code des invités nécessite Internet.</p>
  <button class="button primary" id="offline-prepare" type="button">Préparer hors connexion</button><p id="offline-status" role="status">Une connexion Internet est nécessaire pour la première préparation.</p>
 </dialog>
+<section id="gc-public-preview" hidden aria-label="Écran public des invités"><iframe id="gc-preview-frame" title="Écran public des invités" src="about:blank" allow="autoplay; fullscreen" allowfullscreen></iframe><button type="button" class="button secondary" id="gc-public-back">← Retour régie</button></section>
 <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
 <noscript><p class="noscript">Active JavaScript pour utiliser les animations.</p></noscript>
 </body></html>

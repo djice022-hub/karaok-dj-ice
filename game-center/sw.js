@@ -2,7 +2,7 @@
 const CACHE='djice-game-center-offline-regie8';
 const scope=new URL(self.registration.scope);
 const assets=[
- './','./index.html','./game-center.css?v=vinyl1','./game-center.js?v=vinyl1','./game-bridge.js?v=regie8',
+ './','./index.html','./game-center.css?v=vinyl2','./game-center.js?v=vinyl2','./game-bridge.js?v=regie8',
  './master-quiz/','./master-quiz/index.html','./blind-test/','./blind-test/index.html',
  './party-games/','./party-games/index.html','./party-games/party-games.css?v=party1','./party-games/party-games.js?v=regie8',
  'https://djice022-hub.github.io/dj-ice/logo.webp',
