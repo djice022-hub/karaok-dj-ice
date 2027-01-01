@@ -66,7 +66,7 @@
  }
 
  const clean=(v,max=60)=>typeof v==='string'?v.trim().slice(0,max):'';
- let storageOK=true, toastTimer, active=null, publicGame=null, publicWindow=null, audioCtx=null;
+ let storageOK=true, toastTimer, active=null, publicGame=null, audioCtx=null;
  function read(key,fallback){try{return JSON.parse(localStorage.getItem(key))??fallback}catch{storageOK=false;return fallback}}
  function save(key,data){try{localStorage.setItem(key,JSON.stringify(data));return true}catch{storageOK=false;return false}}
  function normalize(value){const s=value&&typeof value==='object'&&!Array.isArray(value)?value:{};return {...s,event:clean(s.event)||'Soirée DJ ICE',mode:validGame(s.mode)?s.mode:'home',waiting:clean(s.waiting,140)||'Les jeux vont bientôt commencer !'}}
@@ -106,12 +106,9 @@
    $('game-select').value=active||'';
    tellLauncher();
  }
- function openPublic(){
-   if(publicWindow&&!publicWindow.closed){try{publicWindow.focus();notify('Écran public déjà ouvert.');return}catch{}}
-   const u=new URL('./',location.href);u.search='?ecran=1&v=karaoffline1';publicWindow=window.open(u.href,'djice-game-center-public');
-   if(publicWindow){try{publicWindow.focus()}catch{}notify('Écran public ouvert. Place-le sur le vidéoprojecteur.')}
-   else notify('Autorise les fenêtres de ce site dans le navigateur.');
- }
+ // Use a standard out-of-Launcher link, not an app-style popup.
+ // The public page shares the same local game session even without an opener.
+ function openPublic(){if(!isPublic)$('open-display').click();}
  function launch(key,tab=''){
    if(!validGame(key))return;
    if(active===key&&!tab){publish({mode:key});return}
@@ -146,11 +143,11 @@
  document.addEventListener('fullscreenchange',()=>{$('fullscreen').querySelector('.fs-label').textContent=document.fullscreenElement?'Quitter le plein écran':'Plein écran'});
  document.body.classList.toggle('public-mode',isPublic);
  if(isPublic){
-   document.title='Écran public | DJ ICE Game Center';document.querySelector('.brand').href='?ecran=1&v=regie8';render();return;
+   document.title='Écran public | DJ ICE Game Center';document.querySelector('.brand').href='?ecran=1&v=vinyl1';render();return;
  }
  $('event-form').onsubmit=e=>{e.preventDefault();const name=clean($('event-name').value);if(name){publish({event:name});notify('Nom de l’événement enregistré.')}};
  $('waiting-form').onsubmit=e=>{e.preventDefault();const text=clean($('waiting-message').value,140);if(!text)return;publish({waiting:text});notify('Message d’attente enregistré.')};
- $('open-display').onclick=openPublic;$('home-open-display').onclick=()=>{publish({mode:'home'});openPublic();};$('show-waiting').onclick=()=>{if(launcherEmbedded&&active&&state.mode!==active)showActive();else showWaiting();};$('broadcast-game').onclick=showActive;
+ $('open-display').onclick=()=>{notify('Écran public : ouvre l’onglet sur ton vidéoprojecteur.');};$('home-open-display').onclick=()=>{publish({mode:'home'});notify('Écran public : ouvre l’onglet sur ton vidéoprojecteur.');};$('show-waiting').onclick=()=>{if(launcherEmbedded&&active&&state.mode!==active)showActive();else showWaiting();};$('broadcast-game').onclick=showActive;
  $('home-nav').onclick=goHome;$('hub-brand').onclick=e=>{e.preventDefault();goHome()};
  $('resume-game').onclick=()=>launch(prefs.lastGame);
  $('game-select').onchange=e=>{if(e.target.value)launch(e.target.value)};

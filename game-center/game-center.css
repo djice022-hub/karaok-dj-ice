@@ -55,3 +55,69 @@ html.launcher-sidebar-commands .topbar{display:none!important}
 html.launcher-sidebar-commands body:has(#control-panel:not([hidden])) #main{padding-top:0}
 
 .home-public-button{margin-top:12px;width:100%;max-width:440px;justify-content:center}
+
+/* Guest display only — a full-screen turntable with the original readable logo. */
+html.public-entry #home-panel,html.public-entry #control-panel,html.public-entry footer,
+html.public-entry .topbar .brand,html.public-entry .navigation,html.public-entry #show-waiting,
+html.public-entry #open-display{display:none!important}
+html.public-entry body:not(.public-mode) .topbar{display:none}
+body.public-mode:not(.live-public){min-height:100vh;min-height:100svh;overflow:hidden;background:#0b0910}
+body.public-mode:not(.live-public) #main{
+  position:relative;isolation:isolate;width:100%;max-width:none!important;margin:0;padding:0;
+  min-height:100vh;min-height:100svh;display:grid;place-items:center;
+  background:radial-gradient(ellipse at 50% 35%,#352139 0%,#1a1223 36%,#0b0910 78%);
+}
+body.public-mode:not(.live-public) #main::before{
+  content:"";position:absolute;z-index:-1;inset:0;pointer-events:none;
+  background:radial-gradient(ellipse at 24% 14%,#b52e8a12,transparent 37%),radial-gradient(ellipse at 76% 74%,#dfb26c12,transparent 36%);
+}
+body.public-mode:not(.live-public) .topbar{
+  position:fixed;top:14px;right:14px;padding:0;min-height:0;border:0;background:transparent;z-index:5;
+}
+body.public-mode:not(.live-public) .topbar .brand{display:none}
+body.public-mode:not(.live-public) #fullscreen{
+  min-width:44px;min-height:44px;padding:9px 12px;border-color:#554050;background:#17151eaa;
+}
+body.public-mode:not(.live-public) #fullscreen .fs-label{display:none}
+body.public-mode:not(.live-public) #welcome-panel{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(14px,2.4vh,30px);
+  width:100%;min-height:100vh;min-height:100svh;padding:clamp(16px,3vh,36px) 5vw;text-align:center;
+}
+.public-vinyl{
+  position:relative;display:grid;place-items:center;isolation:isolate;
+  width:min(52vh,72vw,600px);width:min(52svh,72vw,600px);aspect-ratio:1;
+  border-radius:50%;margin:0 auto 4px;box-shadow:0 20px 60px #000b,0 0 110px #a5409a30,0 0 45px #d2a35a19;
+}
+.public-vinyl-platter{
+  position:absolute;inset:0;border-radius:50%;border:1px solid #6b526388;
+  background:
+    repeating-radial-gradient(circle at center,transparent 0 3px,#ffffff0c 4px,#0004 5px,transparent 6px),
+    conic-gradient(from 25deg,#161319 0deg,#514750 23deg,#242028 45deg,#121015 72deg,#1d1922 112deg,#302831 142deg,#141116 180deg,#493e48 208deg,#231d26 232deg,#100e13 263deg,#25202c 310deg,#161319 360deg);
+  box-shadow:inset 0 0 25px #000a,inset 0 0 0 11px #09080b66;
+  animation:public-vinyl-spin 13s linear infinite;
+}
+.public-vinyl-platter::before{
+  content:"";position:absolute;inset:5%;border-radius:50%;border:1px solid #f1c47b20;box-shadow:0 0 0 4px #0a080c55;
+}
+.public-vinyl-platter::after{
+  content:"";position:absolute;inset:17%;border-radius:50%;border:1px solid #a87a9f28;
+}
+.public-vinyl-label{
+  z-index:1;display:grid;place-items:center;width:45%;height:45%;border-radius:50%;
+  border:3px solid transparent;
+  background:linear-gradient(#111015,#111015) padding-box,linear-gradient(145deg,#e1b976,#75387c) border-box;
+  box-shadow:0 0 34px #dca35f30,0 0 10px #000c;overflow:hidden;
+}
+body.public-mode #welcome-panel .public-vinyl-label img{
+  display:block;width:90%;height:90%;object-fit:contain;filter:none;margin:0;border-radius:50%;
+}
+body.public-mode:not(.live-public) #display-event{
+  margin:0;max-width:min(90vw,1400px);font-size:clamp(28px,min(6vw,7.2vh),92px);
+  color:#f3d9a1;letter-spacing:-.035em;line-height:1.04;text-shadow:0 5px 25px #0009;
+}
+body.public-mode:not(.live-public) #waiting-text{
+  margin:0;max-width:min(88vw,1200px);font-size:clamp(15px,min(2.6vw,3vh),32px);
+  line-height:1.25;color:#c9c1d1;overflow-wrap:anywhere;
+}
+@keyframes public-vinyl-spin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.public-vinyl-platter{animation:none!important}}

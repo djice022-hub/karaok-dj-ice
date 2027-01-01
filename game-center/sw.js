@@ -2,7 +2,7 @@
 const CACHE='djice-game-center-offline-regie8';
 const scope=new URL(self.registration.scope);
 const assets=[
- './','./index.html','./game-center.css?v=regie8','./game-center.js?v=regie8','./game-bridge.js?v=regie8',
+ './','./index.html','./game-center.css?v=vinyl1','./game-center.js?v=vinyl1','./game-bridge.js?v=regie8',
  './master-quiz/','./master-quiz/index.html','./blind-test/','./blind-test/index.html',
  './party-games/','./party-games/index.html','./party-games/party-games.css?v=party1','./party-games/party-games.js?v=regie8',
  'https://djice022-hub.github.io/dj-ice/logo.webp',
@@ -27,10 +27,11 @@ self.addEventListener('fetch',e=>{
  e.respondWith((async()=>{
   const cache=await caches.open(CACHE);
   const k=key(u);
-  try{const response=await fetch(e.request);if(response.ok||response.type==='opaque'){try{await cache.put(k,response.clone())}catch{}}return response}catch{
+  try{const freshHub=own(u)&&/\/game-center\/(?:index\.html|game-center\.(?:js|css))?$/.test(u.pathname);const response=await fetch(e.request,freshHub?{cache:'no-store'}:undefined);if(response.ok||response.type==='opaque'){try{await cache.put(k,response.clone())}catch{}}return response}catch{
    const hit=await cache.match(k);if(hit)return hit;
    if(own(u)&&e.request.mode==='navigate'){const alias=u.pathname.endsWith('/')?u.pathname+'index.html':u.pathname.endsWith('/index.html')?u.pathname.slice(0,-10):null;if(alias){const fallback=await cache.match(new URL(alias,scope.origin).href);if(fallback)return fallback}}
    return Response.error();
   }
  })());
 });
+
